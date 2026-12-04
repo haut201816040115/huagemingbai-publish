@@ -1,15 +1,13 @@
 name: 投稿到B站
 
-# 正常流程：Claude 把一期素材打成 zip，作为草稿 Release 推上来；
-# 账号主人说「发」之后，Claude 把草稿发布，这里就自动开始投稿。
-# 也可以在 Actions 页面手动运行（可只做预检）。
+# 流程：Claude 把一期素材推到单独的分支（如 ep-20261204-ai-small-tasks，文件放在 episode/ 下），
+# 这一步不会投稿。账号主人说「发」之后，Claude 手动运行这个工作流并填上分支名，才开始投稿。
+# 成功后在 main 的 records/ 下记一份投稿记录，并删掉这一期的分支。
 on:
-  release:
-    types: [published]
   workflow_dispatch:
     inputs:
-      tag:
-        description: Release 标签，比如 ep-20261205-yunzhen
+      episode:
+        description: 这一期的分支名，比如 ep-20261204-ai-small-tasks
         required: true
       dry_run:
         description: 只预检，不上传
@@ -32,19 +30,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      EPISODE: ${{ inputs.episode }}
       GH_TOKEN: ${{ github.token }}
-      EP: ep
     steps:
-      - uses: actions/checkout@v4
+      - name: 取 main（脚本和投稿记录）
+        uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: 防止重复投稿
         if: ${{ !inputs.force }}
         run: |
-          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx publish-record.json; then
-            echo "::error::这期 ($TAG) 已经投过了。确实要重投，请手动运行并勾选 force。"
+          if [ -f "records/$EPISODE.json" ]; then
+            echo "::error::这期 ($EPISODE) 已经投过了：$(cat "records/$EPISODE.json")。确实要重投请勾选 force。"
             exit 1
           fi
+
+      - name: 取这一期的素材
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+          path: epsrc
 
       - uses: actions/setup-python@v5
         with:
@@ -69,36 +75,33 @@ jobs:
           echo "BILIUP=$(realpath "$BIN")" >> "$GITHUB_ENV"
           "$BIN" --version || true
 
-      - name: 写入B站登录信息
+      - name: 写入B站登录信息并检查
         env:
           COOKIES: ${{ secrets.BILIUP_COOKIES }}
         run: |
           test -n "$COOKIES" || { echo "::error::没有设置 Secret：BILIUP_COOKIES"; exit 1; }
           printf '%s' "$COOKIES" > "$RUNNER_TEMP/cookies.json"
-          python -c "import json,sys; json.load(open(sys.argv[1]))" "$RUNNER_TEMP/cookies.json" \
-            || { echo "::error::BILIUP_COOKIES 不是合法的 JSON，请把 cookies.json 的全部内容原样粘进去"; exit 1; }
           python check_login.py "$RUNNER_TEMP/cookies.json"
-
-      - name: 下载本期素材
-        run: |
-          mkdir -p "$EP/$TAG" && cd "$EP/$TAG"
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern '*.zip'
-          for z in *.zip; do python -m zipfile -e "$z" . && rm "$z"; done
-          ls -la
 
       - name: 投稿
         run: |
+          D="$RUNNER_TEMP/ep" && mkdir -p "$D" && cp -r epsrc/episode/. "$D/" && ls -la "$D"
           if [ "${{ inputs.dry_run }}" = "true" ]; then GO=""; else GO="--go"; fi
-          python bili_publish.py "$EP/$TAG" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP" $GO
+          python bili_publish.py "$D" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP" $GO
+          if [ -f "$D/投稿记录.json" ]; then cp "$D/投稿记录.json" "$RUNNER_TEMP/record.json"; fi
 
-      - name: 回写投稿结果
+      - name: 记录结果并删掉这一期的分支
         if: ${{ success() && !inputs.dry_run }}
         run: |
-          REC="$EP/$TAG/投稿记录.json"
-          test -f "$REC" || exit 0
-          cp "$REC" publish-record.json
-          BV=$(python -c "import json; print(json.load(open('publish-record.json')).get('bvid') or '')")
-          gh release upload "$TAG" publish-record.json --clobber -R "$GITHUB_REPOSITORY"
+          test -f "$RUNNER_TEMP/record.json" || { echo "::warning::没有投稿记录"; exit 0; }
+          mkdir -p records && cp "$RUNNER_TEMP/record.json" "records/$EPISODE.json"
+          BV=$(python -c "import json; print(json.load(open('records/$EPISODE.json')).get('bvid') or '')")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "records/$EPISODE.json"
+          git commit -m "投稿记录：$EPISODE ${BV}"
+          git push origin HEAD:main
+          git push origin --delete "$EPISODE" || echo "::warning::分支删除失败，可手动删除"
           if [ -n "$BV" ]; then LINK="https://www.bilibili.com/video/$BV"; else LINK="（没取到 BV 号，去创作中心确认）"; fi
-          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --notes "已投稿：$LINK　$(TZ=Asia/Shanghai date '+%F %R')"
           echo "### 已投稿：$LINK" >> "$GITHUB_STEP_SUMMARY"
+          echo "BVID=$BV"
