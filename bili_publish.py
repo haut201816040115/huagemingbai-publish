@@ -180,6 +180,13 @@ def check_meta(meta, folder):
     else:
         warns.append("没设封面，B站会自动截帧当封面")
 
+    if not re.search(r"AI|人工智能", desc):
+        warns.append("简介里没有 AI 声明，建议加一行「本视频由 AI 辅助制作」")
+
+    extra = meta.get("extra_fields")
+    if extra is not None and not isinstance(extra, dict):
+        errs.append("extra_fields 必须是键值对（会原样传给 biliup --extra-fields）")
+
     tid = int(meta.get("tid") or 201)
     copyright_ = int(meta.get("copyright") or 1)
     if copyright_ == 2 and not meta.get("source"):
@@ -189,6 +196,7 @@ def check_meta(meta, folder):
         title=title, tags=tags, desc=desc, cover=cover, tid=tid,
         copyright=copyright_, source=str(meta.get("source") or ""),
         dynamic=str(meta.get("dynamic") or ""), dtime=parse_dtime(meta.get("dtime")),
+        extra=extra if isinstance(extra, dict) and extra else None,
     ), errs, warns
 
 
@@ -213,6 +221,8 @@ def build_cmd(biliup, cookie, video, m, line):
         cmd += ["--dynamic", m["dynamic"]]
     if m["dtime"]:
         cmd += ["--dtime", str(int(m["dtime"].timestamp()))]
+    if m["extra"]:
+        cmd += ["--extra-fields", json.dumps(m["extra"], ensure_ascii=False)]
     cmd.append(str(video))
     return cmd
 

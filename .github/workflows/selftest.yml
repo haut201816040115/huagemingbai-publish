@@ -56,6 +56,6 @@ jobs:
           ffmpeg -v error -i full.mp4 -c copy -f segment -segment_time 2 -reset_timestamps 1 seg%d.mp4
           mv seg0.mp4 自检_横版_原画质_第1段.mp4 && mv seg1.mp4 自检_横版_原画质_第2段.mp4 && rm full.mp4
           ffmpeg -v error -f lavfi -i color=c=blue:s=1280x720 -frames:v 1 cover.png
-          printf 'title: 自检视频（不会上传）\ntid: 201\ncopyright: 1\ntags: [自检]\ncover: cover.png\ndesc: 自检\n' > 发布信息.yaml
+          printf 'title: 自检视频（不会上传）\ntid: 201\ncopyright: 1\ntags: [自检]\ncover: cover.png\ndesc: 自检，本视频由 AI 辅助制作\n' > 发布信息.yaml
           cd "$GITHUB_WORKSPACE"
           python bili_publish.py "$D" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP"
