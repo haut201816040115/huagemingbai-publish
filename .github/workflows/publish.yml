@@ -77,6 +77,7 @@ jobs:
           printf '%s' "$COOKIES" > "$RUNNER_TEMP/cookies.json"
           python -c "import json,sys; json.load(open(sys.argv[1]))" "$RUNNER_TEMP/cookies.json" \
             || { echo "::error::BILIUP_COOKIES 不是合法的 JSON，请把 cookies.json 的全部内容原样粘进去"; exit 1; }
+          python check_login.py "$RUNNER_TEMP/cookies.json"
 
       - name: 下载本期素材
         run: |

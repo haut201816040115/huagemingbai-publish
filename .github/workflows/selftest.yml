@@ -1,0 +1,61 @@
+name: 自检（不投稿）
+
+# 手动运行：检查 biliup 能否安装、B站登录是否有效，并用一段测试视频跑一遍投稿预检。
+# 不会上传任何东西。
+on:
+  workflow_dispatch:
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 ffmpeg、PyYAML、biliup
+        run: |
+          pip install -q pyyaml
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p "$RUNNER_TEMP/biliup" && cd "$RUNNER_TEMP/biliup"
+          gh release download -R biliup/biliup --pattern '*x86_64-linux*' \
+            || gh release download -R biliup/biliup-rs --pattern '*x86_64-linux*'
+          ls -la
+          for f in *; do
+            case "$f" in
+              *.tar.xz|*.tar.gz|*.tgz) tar xf "$f" ;;
+              *.zip) unzip -q -o "$f" ;;
+            esac
+          done
+          BIN=$(find . -type f -name biliup | head -1)
+          test -n "$BIN" || { echo "::error::没找到 biliup 可执行文件"; ls -laR; exit 1; }
+          chmod +x "$BIN"
+          echo "BILIUP=$(realpath "$BIN")" >> "$GITHUB_ENV"
+          "$BIN" --version || "$BIN" --help | head -5
+
+      - name: 写入B站登录信息
+        env:
+          COOKIES: ${{ secrets.BILIUP_COOKIES }}
+        run: |
+          test -n "$COOKIES" || { echo "::error::没有设置 Secret：BILIUP_COOKIES"; exit 1; }
+          printf '%s' "$COOKIES" > "$RUNNER_TEMP/cookies.json"
+
+      - name: 检查登录是否有效（只读）
+        run: python check_login.py "$RUNNER_TEMP/cookies.json"
+
+      - name: 用测试视频跑一遍投稿预检（不上传）
+        run: |
+          D="$RUNNER_TEMP/selftest" && mkdir -p "$D" && cd "$D"
+          ffmpeg -v error -f lavfi -i testsrc=size=1920x1080:rate=30:duration=4 -f lavfi -i sine=d=4 \
+            -c:v libx264 -g 30 -c:a aac -shortest full.mp4
+          ffmpeg -v error -i full.mp4 -c copy -f segment -segment_time 2 -reset_timestamps 1 seg%d.mp4
+          mv seg0.mp4 自检_横版_原画质_第1段.mp4 && mv seg1.mp4 自检_横版_原画质_第2段.mp4 && rm full.mp4
+          ffmpeg -v error -f lavfi -i color=c=blue:s=1280x720 -frames:v 1 cover.png
+          printf 'title: 自检视频（不会上传）\ntid: 201\ncopyright: 1\ntags: [自检]\ncover: cover.png\ndesc: 自检\n' > 发布信息.yaml
+          cd "$GITHUB_WORKSPACE"
+          python bili_publish.py "$D" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP"
