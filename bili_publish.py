@@ -125,8 +125,23 @@ def resolve_video(folder, meta):
 
 # ---------- 元数据 ----------
 
+DEFAULT_HOUR = 19  # B站晚高峰 18:00–21:00，默认定时到 19:00（账号主人 2026-12-05 要求）
+
+
+def default_dtime():
+    """最近一个离现在至少 2 小时 5 分的 19:00。"""
+    now = dt.datetime.now(TZ)
+    t = now.replace(hour=DEFAULT_HOUR, minute=0, second=0, microsecond=0)
+    while t < now + dt.timedelta(hours=2, minutes=5):
+        t += dt.timedelta(days=1)
+    return t
+
+
 def parse_dtime(value):
-    if not value:
+    # 不写 dtime：自动定时到最近的 19:00；写 now / false：审核通过后立即发布
+    if value is None or (isinstance(value, str) and not value.strip()):
+        return default_dtime()
+    if value is False or str(value).strip().lower() in ("now", "立即", "立即发布"):
         return None
     if isinstance(value, dt.datetime):
         t = value if value.tzinfo else value.replace(tzinfo=TZ)
