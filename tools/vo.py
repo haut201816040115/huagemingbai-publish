@@ -69,6 +69,11 @@ def trim(x, thr_db=-42, pad=0.03):
     a = max(0, on[0] * win - int(pad * SR)); b = min(len(x), (on[-1] + 1) * win + int(pad * SR))
     return x[a:b]
 
+# {念法|显示}：配音按前面念，字幕按后面显示，比如 {一九九二|1992}年
+ALT = re.compile(r'\{([^|{}]*)\|([^{}]*)\}')
+def spoken(t): return ALT.sub(r'\1', t)
+def shown(t): return ALT.sub(r'\2', t)
+
 PUNCT_SPLIT = re.compile(r'(?<=[，、；：。！？,;:!?…])')
 def clean(t):
     t = re.sub(r'\(([a-z]+\d)+\)', '', t)          # 拼音标注
@@ -112,7 +117,7 @@ def main():
         if not line: items.append(('para', PARA)); continue
         m = re.fullmatch(r'~\s*([\d.]+)', line)
         if m: items.append(('pause', float(m.group(1)))); continue
-        items.append(('say', line))
+        items.append(('say', line))  # 念的和显示的分开取，见 spoken() / shown()
     audio = [np.zeros(int(LEAD * SR), np.float32)]; t = LEAD; sents = []; used = set(); chars = 0; pending = 0.0
     for kind, v in items:
         if kind != 'say':
@@ -121,10 +126,11 @@ def main():
             gap = max(GAP, pending)
             audio.append(np.zeros(int(gap * SR), np.float32)); t += gap
         pending = 0.0
-        h = hashlib.sha1(f'{MODEL}|{VOICE}|{SPEED}|{v}'.encode()).hexdigest()[:16]
+        sv, v = spoken(v), shown(v)
+        h = hashlib.sha1(f'{MODEL}|{VOICE}|{SPEED}|{sv}'.encode()).hexdigest()[:16]
         cp = os.path.join(out, 'cache', h + '.mp3'); used.add(h + '.mp3')
         if not os.path.exists(cp):
-            mp3, info = synth(v); open(cp, 'wb').write(mp3)
+            mp3, info = synth(sv); open(cp, 'wb').write(mp3)
             print(f'合成 {len(sents) + 1:3d}: {clean(v)}  ({info.get("audio_length", "?")} ms)')
         x = trim(decode(open(cp, 'rb').read()))
         d = len(x) / SR; s0 = t; audio.append(x); t += d
