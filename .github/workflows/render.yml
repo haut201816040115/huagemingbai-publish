@@ -1,0 +1,211 @@
+name: 渲染成片
+
+# 一期的源文件在分支的 src/ 下：src/kit（动画套件）、src/audio/remix.mp3、src/ep（index.html、timeline.js、build.json）、
+# src/vo（「合成配音」的结果）、src/cover（可选，cover.html）。
+# mode=snap：横竖两版按 times 抽帧（带安全区参考线），拼联系表，连同封面提交到 src/snaps/，用来检查。
+# mode=full：分块渲染两版（90fps → 三帧合成 30fps 运动模糊），混音（旁白在前、BGM 压低、音效），
+#            切成每段小于 30 MiB 的原画质切片：横版进 episode/（投稿用），竖版进 deliver/。
+# mode=mux：只重新混音和编码，复用 reuse_run 那次 full 渲染好的画面。
+# 这一步不会投稿。
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: 这一期的分支名
+        required: true
+      mode:
+        description: snap / full / mux
+        type: choice
+        options: [snap, full, mux]
+        default: snap
+      times:
+        description: snap 抽帧的秒数，空格分隔
+        default: "1 5 9 14"
+      chunks:
+        description: full 时每个比例分几块并行渲染
+        default: "8"
+      reuse_run:
+        description: mode=mux 时，复用哪次 full 运行的编号
+        default: ""
+
+concurrency:
+  group: render-${{ inputs.episode }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  EPISODE: ${{ inputs.episode }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+          sparse-checkout: src/ep
+      - id: p
+        env:
+          CH: ${{ inputs.chunks }}
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          b = json.load(open('src/ep/build.json'))
+          C = int(os.environ.get('CH') or 8)
+          out = math.ceil(b['dur'] * 30)          # 30fps 成片帧数
+          m = []
+          for r in ('169', '916'):
+              for c in range(C):
+                  j0 = out * c // C; j1 = out * (c + 1) // C
+                  m.append({'r': r, 'c': c, 'f0': 3 * j0, 'f1': 3 * j1})
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write('matrix=' + json.dumps({'include': m}) + '\n')
+          PY
+
+  snap:
+    if: ${{ inputs.mode == 'snap' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 浏览器和字体
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-inter python3-pil
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i -s playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+          echo "PW=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: 抽帧
+        env:
+          TIMES: ${{ inputs.times }}
+        run: |
+          mkdir -p src/snaps && git rm -q -r --ignore-unmatch src/snaps && mkdir -p src/snaps
+          for R in 169 916; do
+            node src/kit/snap.js src/ep "$RUNNER_TEMP/s$R" $R guides $TIMES 2>&1 | tee "src/snaps/log_$R.txt"
+            python3 src/kit/sheet.py "$RUNNER_TEMP/s$R"
+            for f in "$RUNNER_TEMP/s$R"/sheet_*.png; do cp "$f" "src/snaps/${R}_$(basename "$f")"; done
+          done
+      - name: 封面
+        run: |
+          if [ -f src/cover/cover.html ]; then
+            node src/kit/cover.js src/cover/cover.html src/snaps/cover 2>&1 | tee src/snaps/log_cover.txt
+          fi
+      - name: 提交回分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/snaps
+          git commit -m "抽帧检查：$EPISODE" || echo "没有变化"
+          git push origin HEAD:"$EPISODE"
+
+  render:
+    needs: plan
+    if: ${{ inputs.mode == 'full' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 浏览器和字体
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-inter
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i -s playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+          echo "PW=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: 渲染这一块（两个进程）
+        env:
+          R: ${{ matrix.r }}
+          C: ${{ matrix.c }}
+          F0: ${{ matrix.f0 }}
+          F1: ${{ matrix.f1 }}
+        run: |
+          O="$RUNNER_TEMP/out"; mkdir -p "$O/up"
+          M=$(( (F0 + F1) / 6 * 3 ))
+          node src/kit/render.js src/ep "$O/a.mp4" $F0 $M 90 $R > "$O/la" 2>&1 &
+          node src/kit/render.js src/ep "$O/b.mp4" $M $F1 90 $R > "$O/lb" 2>&1
+          wait; grep -vhE '^\[.*\] [0-9]+/' "$O/la" "$O/lb" || true
+          if grep -q "PAGE ERRORS" "$O/la" "$O/lb"; then exit 1; fi
+          printf "file '%s'\nfile '%s'\n" "$O/a.mp4" "$O/b.mp4" > "$O/l.txt"
+          # 每 3 帧合成 1 帧：输出第 j 帧 = 第 3j、3j+1、3j+2 帧的平均（运动模糊），块边界对齐，可无缝拼接
+          OUTF="$O/up/chunk_${R}_$(printf %02d $C).mp4"
+          ffmpeg -v error -y -f concat -safe 0 -i "$O/l.txt" -vf "tmix=frames=3,select='eq(mod(n\,3)\,2)',setpts=N/30/TB" -r 30 \
+            -c:v libx264 -preset slow -crf 5 -pix_fmt yuv420p -profile:v high -tune animation -g 60 -keyint_min 60 -sc_threshold 0 "$OUTF"
+          echo "frames in $OUTF: $(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUTF") expected $(( (F1 - F0) / 3 ))"
+          if [ "$F0" = 0 ] && [ "$R" = 169 ]; then cp "$O/a.mp4.cues.json" "$O/up/cues.json"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.r }}-${{ matrix.c }}
+          path: ${{ runner.temp }}/out/up/
+          retention-days: 3
+          compression-level: 0
+
+  mux:
+    needs: [plan, render]
+    if: ${{ always() && (inputs.mode == 'mux' || (inputs.mode == 'full' && needs.render.result == 'success')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/ch
+          run-id: ${{ inputs.reuse_run || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: 混音、合成、切片
+        run: |
+          set -e
+          CH="$RUNNER_TEMP/ch"; O="$RUNNER_TEMP/o"; mkdir -p "$O"; ls -la "$CH"
+          read NAME DUR ORDER BGMVOL SFXVOL < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b['bgm_order'],b.get('bgm_vol',0.3),b.get('sfx_vol',0.35))")
+          python3 src/kit/extend_bgm.py src/audio/remix.mp3 "$O/bgm.wav" "$ORDER"
+          python3 src/kit/sfx.py "$CH/cues.json" $DUR "$O/sfx.wav"
+          FADE=$(python3 -c "print(max(0,$DUR-2.8))")
+          ffmpeg -v error -y -i src/vo/vo.wav -i "$O/bgm.wav" -i "$O/sfx.wav" -filter_complex \
+            "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,asplit=2[vo][key];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$BGMVOL[bg];[bg][key]sidechaincompress=threshold=0.012:ratio=12:attack=100:release=400:knee=3[bgd];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$SFXVOL[s];[vo][bgd][s]amix=inputs=3:normalize=0,afade=t=out:st=$FADE:d=2.8,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" \
+            -map "[a]" -c:a pcm_s16le -t $DUR "$O/mix.wav"
+          mkdir -p episode deliver
+          for R in 169 916; do
+            if [ $R = 169 ]; then TAG=横版; DEST=episode; else TAG=竖版; DEST=deliver; fi
+            ls "$CH"/chunk_${R}_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > "$O/l$R.txt"
+            ffmpeg -v error -y -f concat -safe 0 -i "$O/l$R.txt" -i "$O/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart "$O/${NAME}_${TAG}_HQ.mp4"
+            find "${DEST:?}" -maxdepth 1 -name "*_${TAG:?}_原画质_第*段.mp4" -delete
+            python3 src/kit/split.py "$O/${NAME}_${TAG}_HQ.mp4" "$DEST" "${NAME}_${TAG}_原画质" | tee -a "$O/report.txt"
+            ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "$O/${NAME}_${TAG}_HQ.mp4" | tee -a "$O/report.txt"
+          done
+          ffmpeg -hide_banner -i "$O/${NAME}_横版_HQ.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee -a "$O/report.txt"
+          mkdir -p src/snaps && cp "$O/report.txt" src/snaps/render_report.txt
+          { echo '```'; cat "$O/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: 提交回分支
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A episode deliver src/snaps/render_report.txt
+          git commit -m "成片：$EPISODE" || echo "没有变化"
+          git push origin HEAD:"$EPISODE"
