@@ -44,7 +44,7 @@
     const K = { C, V, W, H, SAFE, warnings: [], cues: [], name: o.name || '话个明白', B };
     // ---- narration (v2): o.vo = window.VO from vo.js. Content stays above the subtitle band.
     const VO = o.vo || null; K.VO = VO;
-    const SUBY = V ? { y0: 1280, y1: 1380, fs: 48 } : { y0: 860, y1: 930, fs: 44 };
+    const SUBY = V ? { y0: 1276, y1: 1392, fs: 58 } : { y0: 856, y1: 934, fs: 50 }; // 视频号: bigger, stronger subtitles
     if (VO) {
       const ymax = V ? 1262 : 842;
       for (const a of Object.values(AREA)) a[3] = Math.min(a[3], ymax);
@@ -315,7 +315,7 @@
     // ================= end card (fixed every episode) =================
     // the wordmark dot opens the end card: iris out of the HUD dot
     // Covers and cover-style frames (share, end) carry content only: no account name, no 评论/关注/点赞 prompts.
-    const NO_CTA = /评论|留言|关注|点赞|收藏|转发|转给|一键三连|三连|私信|下期见|话个明白|人机在画了/;
+    const NO_CTA = /评论|留言|关注|点赞|收藏|转发|转给|一键三连|三连|私信|下期见|话个明白|造个明白|人机在画了/;
     const lintCTA = (where, ...txt) => { const hit = txt.join(' ').match(NO_CTA); if (hit) K.warnings.push(`${where}: "${hit[0]}" — no account name / interaction prompts on cover-style frames (put them in 简介 / 置顶评论)`); };
     const EY = V ? { ch: 660, line: 900, src: 1150 } : { ch: 390, line: 610, src: 820 };
     K.end = (k0, eo = {}) => {
@@ -394,8 +394,8 @@
     if (VO) {
       // subtitles: ≤16 chars per cue, ≤9 chars/s, ink on the episode colour, numbers in the accent
       const subs = []; for (const x of VO.sentences) for (const c of x.subs || []) subs.push(c);
-      const cx = V ? (SAFE.x0 + SAFE.x1) / 2 : W / 2;
-      K.hud.insertAdjacentHTML('beforeend', `<div id="subs" style="position:absolute;left:${cx - 520}px;width:1040px;top:${SUBY.y0}px;height:${SUBY.y1 - SUBY.y0}px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:${SUBY.fs}px;line-height:1.25;letter-spacing:.01em;color:${C.ink}"></div>`);
+      const cx = W / 2;
+      K.hud.insertAdjacentHTML('beforeend', `<div id="subs" style="position:absolute;left:${cx - 520}px;width:1040px;top:${SUBY.y0}px;height:${SUBY.y1 - SUBY.y0}px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:${SUBY.fs}px;line-height:1.25;letter-spacing:.01em;color:${C.ink};text-shadow:0 0 3px ${C.dark},0 2px 0 ${C.dark},2px 0 0 ${C.dark},-2px 0 0 ${C.dark},0 -2px 0 ${C.dark}"></div>`);
       const subEl = $('subs'); let last = null;
       const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
       const fmt = (t) => esc(t).replace(/(\d[\d.,]*\s*(%|％)?)/g, `<span style="color:${C.acc};font-family:'Inter Display','Inter',sans-serif;font-weight:800">$1</span>`);
