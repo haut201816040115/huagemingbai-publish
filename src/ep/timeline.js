@@ -183,10 +183,10 @@ window.buildAll = function () {
   to($('blankF'), s(21, 0.05), 0.12, { scale: [1, 0.86] }, 'inQuad'); to($('blankF'), s(21, 0.17), 0.55, { scale: 1.9 }, 'outBack');
   show('burstF', s(21, 0.2), 0.1); to($('burstF'), s(21, 0.2), 0.6, { scale: [0.9, 1.06] }, 'outCubic'); fade('burstF', s(21, 0.9));
   K.cue(K.k(s(21, 0.15)), 'pop_big', 1);
-  K.say('f2', S(21), EE(21, 0.6), [{ t: '噗！', size: 'XL' }]);
+  K.say('f2', S(21), EE(21, 0.05), [{ t: '噗！', size: 'XL' }]);
   const c1 = K.char('c1', 2640, 1990, 56); hide('c1'); show('c1', s(22)); fade('c1', s(23, 0.3));
   c1.face(S(22), 'surprised').emo(S(22, 0.1), 'q', 2.5);
-  K.say('f3', S(22), EE(22, 0.7), [{ t: '为什么？', size: 'L' }]);
+  K.say('f3', S(22), EE(22, 0.4), [{ t: '为什么？', size: 'L' }]);
   K.shot(S(22));
 
   // F2 cross-section: soft slab, water dots → steam bubbles push it up
@@ -199,7 +199,7 @@ window.buildAll = function () {
   region('rF2', [[s(23), s(28, 0.4)]]); hide('arrF'); hide('keepF');
   K.cam(S(23), S(23, 1.0), [1720, 2560, 2780, 3100], 'right');
   to($('slabF'), s(23, 0.4), 0.8, { sy: [1, 0.86], sx: [1, 1.03] }, 'inOutSine'); to($('slabF'), s(23, 1.2), 0.6, { sy: 1, sx: 1 }, 'outBack');
-  K.say('f4', S(23), EE(23, 0.3), [{ t: '先变软', size: 'L' }]);
+  K.say('f4', S(23, 0.15), EE(23, 0.3), [{ t: '先变软', size: 'L' }]);
   // water dots become steam: they grow into hollow bubbles and the slab thickens
   dotsF.forEach((_, i) => { const t = s(24, 0.3 + i * 0.06); to($('wd' + i), t, 0.6, { scale: [1, 2.6] }, 'outBack'); });
   to($('slabF'), s(24, 0.6), 1.6, { sy: [1, 2.1] }, 'outBack'); show('arrF', s(24, 0.7));
