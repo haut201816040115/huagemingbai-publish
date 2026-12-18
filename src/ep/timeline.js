@@ -65,7 +65,7 @@ window.buildAll = function () {
   pop('riceA', s(3, 0.2));
   K.say('a3', S(3), EE(3, 0.3), [{ t: '从一粒米', size: 'M' }, { t: '到一块饼', size: 'L' }], { stagger: 0.5 });
   c0.face(S(3), 'determined');
-  K.tr.wipe(S(3, -0.2), EE(3, 0.5), INK, 1);
+  K.tr.wipe(EE(3, 0.05), S(4, 0.35), C.deeper, 1);
 
   // ============ B · 01 泡米 磨粉 ============
   const grainsB = Array.from({ length: 22 }, (_, i) => grain(1820 + (i % 8) * 50 + R(-10, 10), 470 + Math.floor(i / 8) * 46 + R(-8, 8), R(-60, 60), 0.95)).join('');
@@ -83,7 +83,7 @@ window.buildAll = function () {
   show('waterB', s(5, 0.3), 0.4); drawIn('waterB', s(5, 0.3), 1.0);
   to($('waterB'), s(5, 0.3), 2.5, { y: [0, -14] }, 'inOutSine');
   K.say('b1', S(5), EE(5, 0.3), [{ t: '泡透水', size: 'L' }]);
-  go(6, [2300, 140, 2720, 700], 1.0);
+  go(6, [1740, 140, 2720, 740], 1.0);
   show('mill', s(6)); show('powB', s(6, 0.9), 0.6);
   K.say('b2', S(6), EE(6, 0.4), [{ t: '碾成米粉', size: 'L' }]);
   E.onFrame((t) => { const r = Math.max(0, t - s(6)) * 260; $('rol1').setAttribute('transform', `translate(2440 300) rotate(${r.toFixed(1)})`); $('rol2').setAttribute('transform', `translate(2572 300) rotate(${(-r).toFixed(1)})`); });
@@ -106,7 +106,7 @@ window.buildAll = function () {
   ['stm0', 'stm1', 'stm2'].forEach((id, i) => { show(id, s(8, 0.8 + i * 0.25), 0.2); drawIn(id, s(8, 0.8 + i * 0.25), 0.9); });
   K.say('c1', S(8), EE(8, 0.3), [{ t: '揉团 上锅蒸', size: 'L' }]);
   go(9, [3780, 260, 4340, 760], 1.0);
-  show('board', s(9)); pop('doughC2', s(9, 0.2)); show('mallet', s(9, 0.3));
+  fade('steamer', s(9)); fade('doughC', s(9)); show('board', s(9)); pop('doughC2', s(9, 0.2)); show('mallet', s(9, 0.3));
   // pounding: the mallet comes down about once a second (s9 … s10), the dough squashes on each hit
   const hits = []; for (let t = s(9, 0.7); t < e(10, -0.3); t += 0.95) hits.push(t);
   hits.forEach((t) => { to($('malletArm'), t - 0.45, 0.4, { rotate: [0, -24] }, 'outCubic'); to($('malletArm'), t - 0.05, 0.12, { rotate: 6 }, 'inQuad'); to($('malletArm'), t + 0.1, 0.3, { rotate: 0 }, 'outCubic'); to($('doughC2'), t + 0.05, 0.12, { sx: [1, 1.12], sy: [1, 0.8] }, 'outCubic'); to($('doughC2'), t + 0.17, 0.5, { sx: 1, sy: 1 }, 'outBack'); K.cue(K.k(t + 0.05), 'thud', 0.45); });
@@ -186,7 +186,7 @@ window.buildAll = function () {
   K.say('f2', S(21), EE(21, 0.6), [{ t: '噗！', size: 'XL' }]);
   const c1 = K.char('c1', 2640, 1990, 56); hide('c1'); show('c1', s(22)); fade('c1', s(23, 0.3));
   c1.face(S(22), 'surprised').emo(S(22, 0.1), 'q', 2.5);
-  K.say('f3', S(22), EE(22, 0.5), [{ t: '为什么？', size: 'L' }]);
+  K.say('f3', S(22), EE(22, 0.7), [{ t: '为什么？', size: 'L' }]);
   K.shot(S(22));
 
   // F2 cross-section: soft slab, water dots → steam bubbles push it up
@@ -225,7 +225,7 @@ window.buildAll = function () {
   show('lumpF', s(29, 0.2));
   K.say('f9', S(29), EE(29, 0.4), [{ t: '不压', size: 'M' }, { t: '鼓泡 翘边', size: 'L' }], { stagger: 0.5 });
   K.cam(S(30), S(30, 1.0), [2200, 3780, 2760, 4300], 'right');
-  pop('topF', s(30, 0.2));
+  fade('pressF', s(30)); fade('flatF', s(30)); fade('lumpF', s(30)); pop('topF', s(30, 0.2));
   K.say('f10', S(30), EE(31, 0.3), [{ t: '格子纹', size: 'L' }, { t: '烤架的网格', size: 'M', col: 'acc' }], { stagger: stag(30, 31) });
   // flip: squeeze to an edge, swap to the plain side, open again
   to($('topF'), s(32, 0.05), 0.3, { sx: [1, 0.02] }, 'inCubic'); set($('gridF'), s(32, 0.35), { opacity: 0 }); to($('topF'), s(32, 0.36), 0.35, { sx: 1 }, 'outBack'); K.cue(K.k(s(32, 0.05)), 'swish', 0.5);
@@ -263,13 +263,13 @@ window.buildAll = function () {
   });
   K.say('g3', S(36), EE(36, 0.3), [{ t: '喷成细雾', size: 'L' }]);
   SG.forEach((_, i) => { const t = s(37, 0.2) + (e(38) - s(37, 0.2)) * i / SG.length; pop('sg' + i, t); });
-  K.say('g4', S(37), EE(38, 0.3), [{ t: '一干', size: 'M' }, { t: '小白点', size: 'L' }], { stagger: stag(37, 38) });
+  K.say('g4', S(37), EE(38, 0.05), [{ t: '一干', size: 'M' }, { t: '小白点', size: 'L' }], { stagger: stag(37, 38) });
   fade('nozG', e(38));
   K.cam(S(39), S(39, 0.8), [3640, 1560, 4280, 2200], 'right', { quiet: true });
-  K.say('g5', S(39), EE(39, 0.2), [{ t: '雪', size: 'XL', col: 'acc' }]);
+  K.say('g5', S(39), EE(39, 0.55), [{ t: '雪', size: 'XL', col: 'acc' }]);
   // share frame: the cover layout, while the label line is read
-  K.tr.dot(EE(39, -0.6), EE(39, 0.3), [3960, 1880]);
-  K.share(EE(39, 0.3), EE(40, 0.5), {
+  K.tr.dot(EE(39, 0.05), EE(39, 0.65), [3960, 1880]);
+  K.share(EE(39, 0.65), EE(40, 0.5), {
     hook: '是喷的', line: '白砂糖加明胶，喷成雾，一干就是雪', motif: (g, box, C) => {
       const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + 20, r = Math.min(x1 - x0, y1 - y0) * 0.36;
       g.strokeStyle = C.ink; g.lineWidth = Math.max(8, r * 0.05); g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.stroke();
