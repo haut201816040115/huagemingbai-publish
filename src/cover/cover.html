@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>雪饼仙贝</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #E6452F; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+  .t { position: absolute; color: #FFFFFF; font-family: 'Noto Sans CJK SC', sans-serif; font-weight: 900; white-space: nowrap; }
+  #hook { letter-spacing: -0.01em; line-height: 1.0; }
+  #line { line-height: 1.25; }
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="t" id="hook">不是撒的</div>
+<div class="t" id="line">雪饼上这层雪，是怎么上去的？</div>
+<script>
+  // 造个明白 cover · vermilion (年货零食 / 喜庆). One hook, one line-art hero, accent (black) only on the spray nozzle.
+  window.COVER_NAME = '雪饼仙贝';
+  const Q = new URLSearchParams(location.search), W = +Q.get('w') || 1080, H = +Q.get('h') || 1440;
+  const BG = '#E6452F', INK = '#FFFFFF', ACC = '#0B0B0C';
+  document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+  const cv = document.getElementById('c'); cv.width = W * 2; cv.height = H * 2; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.scale(2, 2); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  const tall = H > W, k43 = !tall && W / H < 1.5, oy = tall && H / W > 1.5 ? 240 : 0; // 9:16 = 3:4 layout in the centred 1440 band
+  const hook = document.getElementById('hook'), line = document.getElementById('line');
+
+  if (tall) { hook.style.left = '84px'; hook.style.top = 150 + oy + 'px'; hook.style.fontSize = '220px'; line.style.left = '90px'; line.style.top = 410 + oy + 'px'; line.style.fontSize = '64px'; }
+  else { const sc = k43 ? 0.8 : 1; hook.style.left = '96px'; hook.style.top = (k43 ? 330 : 350) + 'px'; hook.style.fontSize = 210 * sc + 'px'; line.style.left = '100px'; line.style.top = ((k43 ? 330 : 350) + 250 * sc) + 'px'; line.style.fontSize = 60 * sc + 'px'; }
+
+  // hero, in a unit box 1000 x 720: a rice cracker seen at an angle, snow dots on its top, a black nozzle spraying a fine mist onto it
+  const box = tall ? { x: 60, y: 600 + oy, s: 0.93 } : k43 ? { x: 790, y: 300, s: 0.62 } : { x: 1010, y: 250, s: 0.84 };
+  g.save(); g.translate(box.x, box.y); g.scale(box.s, box.s);
+  g.strokeStyle = INK; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 12;
+  const cx = 430, cy = 520, rx = 380, ry = 150, th = 56;
+  // side wall then top face
+  g.beginPath(); g.moveTo(cx - rx, cy); g.lineTo(cx - rx, cy + th); g.ellipse(cx, cy + th, rx, ry, 0, Math.PI, 0, true); g.lineTo(cx + rx, cy); g.stroke();
+  g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+  // snow: solid dots scattered on the top face (deterministic)
+  g.fillStyle = INK; let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 46; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 0.86; const x = cx + Math.cos(a) * rx * r, y = cy + Math.sin(a) * ry * r; g.beginPath(); g.arc(x, y, 9 + rnd() * 7, 0, 7); g.fill(); }
+  // mist: a cone of small dots from the nozzle down to the cracker
+  const nx = 790, ny = 70; // nozzle tip
+  for (let i = 0; i < 42; i++) { const t = 0.12 + rnd() * 0.82, spread = (rnd() - 0.5) * 2; const x = nx + (560 - nx) * t + spread * 150 * t, y = ny + (360 - ny) * t + spread * 40 * t; g.beginPath(); g.arc(x, y, 4 + 5 * t * rnd(), 0, 7); g.fill(); }
+  // nozzle (accent): a solid body angled down-left, with a short feed line
+  g.save(); g.translate(nx, ny); g.rotate(Math.atan2(360 - ny, 560 - nx));
+  g.fillStyle = ACC; g.beginPath(); g.moveTo(0, -16); g.lineTo(0, 16); g.lineTo(-150, 46); g.lineTo(-150, -46); g.closePath(); g.fill();
+  g.beginPath(); g.roundRect(-250, -58, 110, 116, 18); g.fill();
+  g.restore();
+  g.restore();
+
+  window.ready = (async () => { await document.fonts.load('900 100px "Noto Sans CJK SC"', '不是撒的雪饼上这层是怎么去？'); await document.fonts.ready; return true; })();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@ const fs = require('fs'), path = require('path');
 (async () => {
   const [src, out, nameArg] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--allow-file-access-from-files'] });
-  const sizes = [['3比4', 1080, 1440], ['4比3', 1440, 1080], ['16比9', 1920, 1080]];
+  const sizes = [['3比4', 1080, 1440], ['9比16', 1080, 1920], ['4比3', 1440, 1080], ['16比9', 1920, 1080]];
   const errs = [];
   for (const [tag, w, h] of sizes) {
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
