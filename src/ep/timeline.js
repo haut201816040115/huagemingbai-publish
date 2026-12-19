@@ -71,10 +71,10 @@ window.buildAll = function () {
   hide('waxB'); hide('lblB'); hide('dropB'); hide('potB'); hide('clothB');
   K.chapter(S(4), 1, 6, '去蜡');
   go(4, [1800, 160, 2300, 800], 1.0);
-  K.say('b0', S(4), EE(5, -0.6), [{ t: '第一步', size: 'M' }, { t: '去蜡', size: 'L' }], { stagger: 0.4 });
-  show('waxB', s(5, 0.3), 0.6); show('lblB', s(5, 0.5));
+  K.say('b0', S(4), S(5, 1.0), [{ t: '第一步', size: 'M' }, { t: '去蜡', size: 'L' }], { stagger: 0.4 });
+  show('waxB', s(5, 1.3), 0.6); show('lblB', s(5, 1.5));
   E.onFrame((t) => { if (t < s(5) || t > s(8)) return; $('waxB').setAttribute('stroke-dashoffset', f1(-(t - s(5)) * 30)); });
-  K.say('b1', S(5, 0.4), EE(5, 0.3), [{ t: '一层果蜡', size: 'L' }, { t: '锁住水分', size: 'M', col: 'sub' }], { stagger: 0.5 });
+  K.say('b1', S(5, 1.3), EE(5, 0.3), [{ t: '一层果蜡', size: 'L' }, { t: '锁住水分', size: 'M', col: 'sub' }], { stagger: 0.5 });
   // sugar drops land on the wax and slide off
   fade('lblB', s(6));
   show('dropB', s(6), 0.1);
@@ -151,7 +151,7 @@ window.buildAll = function () {
   fade('therD', s(17)); go(17, [4700, 60, 5320, 760], 1.0);
   K.say('e0', S(17), EE(17, 0.3), [{ t: '第四步', size: 'M' }, { t: '调色', size: 'L' }], { stagger: 0.4 });
   show('dropE', s(18), 0.1); to($('dyeE'), s(18, 0.05), 0.45, { y: [0, 330] }, 'inQuad'); fade('dropE', s(18, 0.5), 0.1); K.cue(K.k(s(18, 0.5)), 'drip', 0.7);
-  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(18, 0.5)) / 0.9)); if (t < s(18, 0.5)) { syr.setAttribute('fill', INK); syr.setAttribute('opacity', '.18'); return; } syr.setAttribute('fill', ACC); syr.setAttribute('opacity', (0.18 + 0.82 * u).toFixed(2)); });
+  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(18, 0.5)) / 0.9)); if (t < s(18, 0.5)) { syr.setAttribute('fill', INK); syr.style.opacity = '0.18'; return; } syr.setAttribute('fill', ACC); syr.style.opacity = (0.18 + 0.82 * u).toFixed(2); });
   K.say('e1', S(18), EE(18, 0.6), [{ t: '红得透亮', size: 'L', col: 'acc' }]);
 
   // ============ F · 05 蘸糖 · 06 冷却 ============
@@ -231,7 +231,7 @@ window.buildAll = function () {
   K.say('g6', S(30), EE(30, 0.2), [{ t: '一敲就裂', size: 'L' }]);
   // share frame: the cover layout, right after the glass reveal (during the pause after s30)
   K.tr.dot(EE(30, 0.05), EE(30, 0.45), [2230, 1780]);
-  K.share(EE(30, 0.45), S(31, 0.05), {
+  K.share(EE(30, 0.45), S(31, 0.15), {
     hook: '是玻璃', line: '糖分子来不及排队，就被冻成了玻璃', motif: (g, box, C) => {
       const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 10, r = Math.min(x1 - x0, y1 - y0) * 0.3;
       const ap = (k) => { const q = r * k; g.beginPath(); g.moveTo(cx, cy - 0.62 * q); g.bezierCurveTo(cx + 0.35 * q, cy - 0.95 * q, cx + 1.05 * q, cy - 0.8 * q, cx + q, cy - 0.05 * q); g.bezierCurveTo(cx + 0.98 * q, cy + 0.6 * q, cx + 0.55 * q, cy + q, cx, cy + 0.86 * q); g.bezierCurveTo(cx - 0.55 * q, cy + q, cx - 0.98 * q, cy + 0.6 * q, cx - q, cy - 0.05 * q); g.bezierCurveTo(cx - 1.05 * q, cy - 0.8 * q, cx - 0.35 * q, cy - 0.95 * q, cx, cy - 0.62 * q); g.closePath(); };
@@ -245,7 +245,7 @@ window.buildAll = function () {
     },
   });
   // additives: glucose syrup / acid sneak in between the molecules
-  K.cut(S(31, 0.2), [1760, 1400, 2820, 2200], 'right');
+  K.cut(S(31, 0.2), [1760, 1400, 2820, 2200], 'right'); set($('crackG'), s(31, 0.2), { opacity: 0 });
   show('dopG', s(31, 0.6), 0.1); [0, 1, 2, 3, 4].forEach((i) => to($('dp' + i), s(31, 0.6 + i * 0.12), 0.4, { opacity: [0, 1], scale: [0.3, 1] }, 'outBack'));
   K.say('g7', S(31, 0.2), EE(31, 0.3), [{ t: '葡萄糖浆', size: 'L', col: 'acc' }, { t: '或一点酸', size: 'M', col: 'sub' }], { stagger: 0.6 });
   E.onFrame((t) => { if (t < s(32) || t > e(32)) return; [0, 1, 2, 3, 4].forEach((i) => $('dp' + i).setAttribute('transform', `translate(${[2150, 2370, 2260, 2480, 2050][i]} ${[1610, 1720, 1840, 1630, 1890][i]}) rotate(${f1(Math.sin(t * 5 + i) * 18)})`)); });
@@ -257,7 +257,7 @@ window.buildAll = function () {
   // ============ H · 切块装杯 ============
   svg(`<g id="rH">
     <g id="cupH">${P('M3640 1620 L3700 2060 Q3706 2100 3746 2100 H4054 Q4094 2100 4100 2060 L4160 1620')}${P('M3600 1620 H4200', { w: SW })}</g>
-    <g id="chunkH">${[[3760, 1880], [3900, 1920], [4040, 1880], [3830, 1780], [3980, 1770], [3900, 1680]].map(([x, y], i) => G('ch' + i, x, y, `<path d="M-60 -40 H60 V40 H-60 Z" fill="${BG}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>${P('M-60 -40 H60', { w: 14, col: ACC })}`, ` data-r="${i}"`)).join('')}</g>
+    <g id="chunkH">${[[3770, 2010], [3900, 2010], [4030, 2010], [3835, 1916], [3965, 1916], [3900, 1822]].map(([x, y], i) => G('ch' + i, x, y, `<path d="M-60 -40 H60 V40 H-60 Z" fill="${BG}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>${P('M-60 -40 H60', { w: 14, col: ACC })}`, ` data-r="${i}"`)).join('')}</g>
     ${G('creamH', 3900, 1590, P('M-150 40 Q-160 -20 -90 -30 Q-110 -100 -20 -100 Q0 -170 70 -120 Q150 -110 120 -40 Q180 -20 150 40 Z', { w: SW, fill: BG }))}</g>`);
   region('rH', [[s(34, -0.2), s(36, 0.4)]]);
   hide('creamH'); [0, 1, 2, 3, 4, 5].forEach((i) => hide('ch' + i));
