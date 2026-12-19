@@ -1,4 +1,0 @@
-cover src/snaps/cover/封面_雪饼仙贝_3比4.png
-cover src/snaps/cover/封面_雪饼仙贝_9比16.png
-cover src/snaps/cover/封面_雪饼仙贝_4比3.png
-cover src/snaps/cover/封面_雪饼仙贝_16比9.png
