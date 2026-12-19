@@ -261,7 +261,7 @@ window.buildAll = function () {
     ${G('creamH', 3900, 1590, P('M-150 40 Q-160 -20 -90 -30 Q-110 -100 -20 -100 Q0 -170 70 -120 Q150 -110 120 -40 Q180 -20 150 40 Z', { w: SW, fill: BG }))}</g>`);
   region('rH', [[s(34, -0.2), s(36, 0.4)]]);
   hide('creamH'); [0, 1, 2, 3, 4, 5].forEach((i) => hide('ch' + i));
-  K.cam(S(34), S(34, 1.0), [3500, 1360, 4300, 2160], 'right');
+  K.cam(S(34), S(34, 1.0), [3580, 1440, 4220, 2130], 'right');
   [0, 1, 2, 3, 4, 5].forEach((i) => { const t0 = s(34, 0.5 + i * 0.22); to($('ch' + i), t0, 0.5, { opacity: [0, 1], y: [-260, 0] }, 'outBack'); K.cue(K.k(t0 + 0.4), 'pop', 0.35); });
   K.say('h0', S(34), EE(34, 0.4), [{ t: '今年冬天', size: 'M', col: 'sub' }, { t: '切块装杯', size: 'L' }], { stagger: 0.5 });
   pop('creamH', s(35, 0.2));
