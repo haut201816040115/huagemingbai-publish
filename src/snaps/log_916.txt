@@ -1,5 +1,6 @@
 PACING:
 say a2: on screen 2.3 s < 3 s
+say b0: on screen 2.7 s < 3 s
 say c0: on screen 2.0 s < 3 s
 say d3: on screen 2.6 s < 3 s
 say d4: on screen 2.9 s < 3 s
@@ -7,6 +8,6 @@ say e0: on screen 1.9 s < 3 s
 say f0: on screen 2.2 s < 3 s
 say f3: on screen 2.0 s < 3 s
 say g6: on screen 2.5 s < 3 s
-share frame holds 3.9 s < 4 s
+share frame holds 4.0 s < 4 s
 say h1: on screen 1.9 s < 3 s
 say i2: on screen 2.8 s < 3 s
