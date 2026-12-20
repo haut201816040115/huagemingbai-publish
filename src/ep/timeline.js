@@ -52,7 +52,7 @@ window.buildAll = function () {
   c0.face(S(0, 1.2), 'surprised').emo(S(0, 1.3), 'q', 2.5);
   K.cam(S(1), S(1, 0.9), [300, 120, 1360, 860], 'right');
   pop('bagA2', s(1, 1.4)); show('coldA', s(1, 1.8));
-  K.say('a1', S(1), EE(1, 0.3), [{ t: '撕开 就热', size: 'L' }, { t: '不拆 一直凉', size: 'M', col: 'sub' }], { stagger: e(1) - s(1) - 1.4 > 0.6 ? 1.3 : 0.6 });
+  K.say('a1', S(1), EE(1, -0.05), [{ t: '撕开 就热', size: 'L' }, { t: '不拆 一直凉', size: 'M', col: 'sub' }], { stagger: e(1) - s(1) - 1.4 > 0.6 ? 1.3 : 0.6 });
   K.say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 3 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
   K.say('a3', S(3), EE(3, 0.3), [{ t: '一包暖宝宝', size: 'M' }, { t: '怎么做出来？', size: 'L' }], { stagger: 0.5 });
   K.tr.wipe(EE(3, 0.05), S(4, 0.35), C.deeper, 1);
@@ -71,7 +71,7 @@ window.buildAll = function () {
   ['icFe', 'icW', 'icS', 'icC', 'icV', 'mixB'].forEach(hide);
   K.chapter(S(4), 1, 6, '配料');
   K.cam(S(4), S(4, 1.0), [1720, 120, 2380, 760], 'right');
-  K.say('b0', S(4), S(5, 0.9), [{ t: '第一步', size: 'M' }, { t: '配料', size: 'L' }], { stagger: 0.4 });
+  K.say('b0', S(4), S(5, 0.6), [{ t: '第一步', size: 'M' }, { t: '配料', size: 'L' }], { stagger: 0.4 });
   pop('icFe', s(5, 0.2));
   K.say('b1', S(5, 0.9), EE(5, 0.4), [{ t: '铁粉', size: 'M' }, { t: '约六成', size: 'L', col: 'acc' }], { stagger: 0.6 });
   pop('icW', s(6, 0.2)); pop('icS', s(6, 1.2)); pop('icC', s(6, 2.0));
@@ -98,7 +98,7 @@ window.buildAll = function () {
   hide('drumC'); hide('filC'); hide('magC');
   K.chapter(S(9), 2, 6, '定量');
   K.cam(S(9), S(9, 1.0), [3060, 120, 3560, 760], 'right');
-  K.say('c0', S(9), S(10, 0.8), [{ t: '第二步', size: 'M' }, { t: '定量', size: 'L' }], { stagger: 0.4 });
+  K.say('c0', S(9), S(10, 0.5), [{ t: '第二步', size: 'M' }, { t: '定量', size: 'L' }], { stagger: 0.4 });
   show('filC', s(9, 0.6)); pop('magC', s(10, 0.1)); K.cue(K.k(s(10, 0.1)), 'pop', 0.5);
   [...Array(9).keys()].forEach((i) => { const t0 = s(10, 0.7 + i * 0.06); to($('fc' + i), t0, 0.35, { x: (4 - i) * 34 * 0.6 + (i % 2 ? 6 : -6), y: -250 + (i % 3) * 14 }, 'inCubic'); K.cue(K.k(t0 + 0.3), 'tick', 0.25); });
   K.say('c1', S(10, 0.8), EE(10, 0.6), [{ t: '铁粉', size: 'M' }, { t: '能被磁铁吸住', size: 'L' }], { stagger: 0.5 });
@@ -125,7 +125,7 @@ window.buildAll = function () {
   hide('powD'); hide('dotsD'); hide('magD');
   K.chapter(S(13), 3, 6, '装袋');
   K.cam(S(13), S(13, 1.0), [4480, 60, 5040, 760], 'right');
-  K.say('d0', S(13), S(14, 0.9), [{ t: '第三步', size: 'M' }, { t: '装袋', size: 'L' }], { stagger: 0.4 });
+  K.say('d0', S(13), S(14, 0.6), [{ t: '第三步', size: 'M' }, { t: '装袋', size: 'L' }], { stagger: 0.4 });
   show('powD', s(14, 0.1), 0.1); to($('pd'), s(14, 0.2), 0.55, { y: [0, 330], scale: [1, 0.6] }, 'inQuad'); fade('powD', s(14, 0.7), 0.1); show('dotsD', s(14, 0.72), 0.15); K.cue(K.k(s(14, 0.72)), 'thud', 0.5);
   K.say('d1', S(14, 0.9), EE(14, 0.5), [{ t: '无纺布', size: 'M', col: 'sub' }, { t: '内袋', size: 'L' }], { stagger: 0.5 });
   K.cam(S(15, 0.6), S(15, 1.6), [4520, 40, 5340, 700], 'right');
@@ -145,10 +145,10 @@ window.buildAll = function () {
   hide('sealE'); hide('cutE'); hide('sepE');
   K.chapter(S(16), 4, 6, '封口');
   K.cam(S(16), S(16, 1.0), [5920, 60, 6880, 800], 'right');
-  K.say('e0', S(16), S(17, 0.2), [{ t: '第四步', size: 'M' }, { t: '封口 切开', size: 'L' }], { stagger: 0.4 });
+  K.say('e0', S(16), S(17, -0.1), [{ t: '第四步', size: 'M' }, { t: '封口 切开', size: 'L' }], { stagger: 0.4 });
   ['barE1', 'barE2'].forEach((id) => { to($(id), s(17, 0.1), 0.35, { y: [0, 200] }, 'inQuad'); to($(id), s(17, 1.1), 0.4, { y: 0 }, 'inOutCubic'); });
   K.cue(K.k(s(17, 0.45)), 'thud', 0.7); show('sealE', s(17, 0.45), 0.15);
-  K.say('e1', S(17, 0.2), S(17, 2.4), [{ t: '加热压紧', size: 'L' }], {});
+  K.say('e1', S(17, 0.2), S(17, 2.2), [{ t: '加热压紧', size: 'L' }], {});
   show('cutE', s(17, 2.2), 0.1); ['cl0', 'cl1'].forEach((id) => drawIn(id, s(17, 2.25), 0.4)); K.cue(K.k(s(17, 2.3)), 'swish', 0.6);
   set($('stripE'), s(17, 2.9), { opacity: 0 }); set($('sealE'), s(17, 2.9), { opacity: 0 }); set($('cutE'), s(17, 2.9), { opacity: 0 }); set($('sepE'), s(17, 2.9), { opacity: 1 });
   [1, 2, 3].forEach((k) => { to($('ep' + k), s(17, 2.95), 0.5, { x: (k - 2) * 40 }, 'outBack'); to($('es' + k), s(17, 2.95), 0.5, { x: (k - 2) * 40 }, 'outBack'); });
@@ -160,12 +160,12 @@ window.buildAll = function () {
     <g id="layF"><rect x="${FX0 - 280}" y="${FY - 60}" width="560" height="110" rx="24" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>${Array.from({ length: 14 }, (_, i) => `<circle cx="${FX0 - 240 + i * 37}" cy="${FY - 5 + (i % 2 ? 14 : -14)}" r="9" fill="${INK}"/>`).join('')}</g>
     ${P(`M${FX0 - 270} ${FY + 72} H${FX0 + 270}`, { w: 12, dash: '1 18', id: 'glueF', draw: 1 })}
     ${G('relF', FX0, FY + 104, `<rect x="-290" y="-12" width="580" height="24" rx="6" fill="${INK}"/>`)}
-    <g id="lblF">${T(FX0 + 330, FY + 82, '不干胶', 34, { w: 900, a: 'start' })}${T(FX0 + 330, FY + 140, '离型纸', 34, { w: 900, a: 'start' })}</g></g>`);
+    <g id="lblF">${T(FX0 + 310, FY + 86, '不干胶', 44, { w: 900, a: 'start' })}${T(FX0 + 310, FY + 150, '离型纸', 44, { w: 900, a: 'start' })}</g></g>`);
   region('rF', [[s(18), s(20, 0.4)]]);
   hide('relF'); hide('lblF');
   K.chapter(S(18), 5, 6, '背胶');
   K.cam(S(18), S(18, 1.0), [7440, 120, 8320, 720], 'right');
-  K.say('f0', S(18), S(19, 0.6), [{ t: '第五步', size: 'M' }, { t: '背胶', size: 'L' }], { stagger: 0.4 });
+  K.say('f0', S(18), S(19, 0.3), [{ t: '第五步', size: 'M' }, { t: '背胶', size: 'L' }], { stagger: 0.4 });
   drawIn('glueF', s(19, 0.2), 1.0);
   show('relF', s(19, 1.5), 0.1); to($('relF'), s(19, 1.5), 0.6, { x: [-700, 0] }, 'outCubic'); K.cue(K.k(s(19, 1.5)), 'swish', 0.5);
   show('lblF', s(19, 2.0));
@@ -182,7 +182,7 @@ window.buildAll = function () {
   hide('swG');
   K.chapter(S(20), 6, 6, '装外袋');
   K.cam(S(20), S(20, 1.0), [8880, 120, 9520, 800], 'right');
-  K.say('g0', S(20), S(21, 0.4), [{ t: '第六步', size: 'M' }, { t: '装外袋', size: 'L' }], { stagger: 0.4 });
+  K.say('g0', S(20), S(21, 0.1), [{ t: '第六步', size: 'M' }, { t: '装外袋', size: 'L' }], { stagger: 0.4 });
   to($('padG'), s(20, 0.6), 0.9, { y: [0, 600] }, 'inOutCubic');
   drawIn('topG', s(21, 0.6), 0.6); K.cue(K.k(s(21, 1.1)), 'thud', 0.6);
   K.say('g1', S(21, 0.4), EE(21, 0.5), [{ t: '不透气', size: 'L' }, { t: '封口', size: 'M', col: 'sub' }], { stagger: 0.6 });
@@ -205,7 +205,7 @@ window.buildAll = function () {
   region('rH1', [[s(23, -0.2), s(25, -0.4)]]);
   ['hO', 'hW', 'hAr', 'hRu', 'wvH', 'plusH'].forEach(hide);
   const c1 = K.char('c1', 260, 1990, 54); hide('c1');
-  K.cut(S(23, -0.1), [220, 1440, 1330, 2120], 'right');
+  K.cut(S(23, -0.1), [220, 1500, 1300, 2060], 'right');
   K.say('h0', S(23), EE(23, 0.3), [{ t: '靠的就是', size: 'M' }, { t: '生锈', size: 'XL', col: 'acc' }], { stagger: 0.7 });
   show('c1', s(23, 0.2)); c1.face(S(23, 0.3), 'surprised').emo(S(23, 0.5), 'ex', 2);
   show('plusH', s(24, 0.4)); pop('hO', s(24, 0.4)); pop('hW', s(24, 0.9)); show('hAr', s(24, 1.6)); pop('hRu', s(24, 2.1)); K.cue(K.k(s(24, 2.1)), 'pop', 0.5);
@@ -217,7 +217,7 @@ window.buildAll = function () {
     ${G('clkH', 2050, HY - 200, `<circle r="70" fill="none" stroke="${INK}" stroke-width="${SW}"/><path id="clkHand" d="M0 0 V-46" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`)}
     ${waves('wvN', 2050, HY - 40, 3, 80, 80)}</g>`);
   region('rH2', [[s(25, -0.1), s(26, -0.4)]]);
-  K.cut(S(25, -0.1), [1700, 1380, 2400, 2000], 'right');
+  K.cut(S(25, -0.1), [1760, 1400, 2340, 1920], 'right');
   [...Array(6).keys()].forEach((i) => { set($('ns' + i), -10, { opacity: 0 }); to($('ns' + i), s(25, 0.5 + i * 0.5), 0.6, { opacity: [0, 1] }, 'linear'); });
   E.onFrame((t) => { $('clkHand').setAttribute('transform', `rotate(${f1(Math.max(0, t - s(25)) * 200)})`); });
   set($('wvN'), -10, { opacity: 0 }); set($('wvN'), s(25, 1.2), { opacity: 0.35 }); ['wvN0', 'wvN1', 'wvN2'].forEach((id) => drawIn(id, s(25, 1.2), 1.0)); fade('wvN', s(25, 2.6), 0.8);
@@ -269,11 +269,11 @@ window.buildAll = function () {
     ${P(`M5900 ${HY + 120} H6700 Q6760 ${HY + 120} 6760 ${HY + 60} Q6760 ${HY - 20} 6620 ${HY - 40} L6420 ${HY - 80} Q6380 ${HY - 200} 6280 ${HY - 200} H5980 Q5900 ${HY - 200} 5900 ${HY - 120} Z`, { id: 'shoeH' })}
     ${G('insH', 6280, HY + 70, `<rect x="-300" y="-26" width="600" height="52" rx="26" fill="${BG}" stroke="${INK}" stroke-width="9"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${-240 + i * 54}" cy="0" r="11" fill="none" stroke="${ACC}" stroke-width="6"/>`).join('')}`)}</g>`);
   region('rH5', [[s(31, -0.1), null]]);
-  K.cut(S(31, -0.1), [5820, HY - 360, 6840, HY + 260], 'right');
+  K.cut(S(31, -0.1), [5860, HY - 260, 6800, HY + 160], 'right');
   K.say('h8', S(31), EE(31, 0.2), [{ t: '脚底暖贴', size: 'M' }, { t: '孔更多', size: 'L', col: 'acc' }, { t: '鞋里空气少', size: 'M', col: 'sub' }], { stagger: 1.0 });
   // share frame
-  K.tr.dot(EE(31, 0.25), EE(31, 0.65), [6280, HY + 70]);
-  K.share(EE(31, 0.65), S(32, 0.1), {
+  K.tr.dot(EE(31, 0.2), EE(31, 0.6), [6280, HY + 70]);
+  K.share(EE(31, 0.6), S(32, 0.4), {
     hook: '在生锈', line: '撕开外袋，空气进来，铁粉就开始生锈发热', motif: (g, box, C) => {
       const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.min(x1 - x0, (y1 - y0) * 1.3) * 0.62, h = w * 0.72;
       g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = C.ink; g.lineWidth = Math.max(9, w * 0.025);
@@ -287,10 +287,10 @@ window.buildAll = function () {
   // spent: all rusted, the heat is gone
   svg(`<g id="rH6">${G('padS', 7700, HY, pad(420, 300, { n: 24, pre: 'rs' }))}</g>`);
   region('rH6', [[s(32, 0.0), s(33, -0.3)]]);
-  K.cut(S(32, 0.1), [7380, HY - 330, 8020, HY + 330], 'right'); set($('rH5'), s(32, 0.1), { opacity: 0 });
+  K.cut(S(32, 0.4), [7380, HY - 330, 8020, HY + 330], 'right'); set($('rH5'), s(32, 0.4), { opacity: 0 });
   E.onFrame((t) => { for (let i = 0; i < 24; i++) $('rs' + i).setAttribute('fill', ACC); });
   const c2 = K.char('c2', 7980, HY + 230, 50); hide('c2'); show('c2', s(32, 0.4)); c2.face(S(32, 0.5), 'sleepy'); fade('c2', s(33));
-  K.say('h9', S(32, 0.1), EE(32, 0.6), [{ t: '锈完了', size: 'L' }, { t: '就凉了', size: 'M', col: 'sub' }], { stagger: 0.6 });
+  K.say('h9', S(32, 0.4), EE(32, 0.6), [{ t: '锈完了', size: 'L' }, { t: '就凉了', size: 'M', col: 'sub' }], { stagger: 0.6 });
 
   // ============ I · 低温烫伤 ============
   const IX = 9000;
@@ -303,15 +303,15 @@ window.buildAll = function () {
   region('rI', [[s(33, 0.0), s(36, -0.4)]]);
   hide('t44'); hide('skinI'); set($('thIf'), -10, { sy: 0.15 });
   const c3 = K.char('c3', IX + 280, HY + 200, 54); hide('c3');
-  K.cut(S(33, 0.0), [IX - 420, HY - 400, IX + 420, HY + 300], 'right');
+  K.cut(S(33, 0.0), [IX - 420, HY - 300, IX + 420, HY + 270], 'right');
   show('c3', s(33, 0.3)); c3.face(S(33, 0.3), 'happy'); c3.face(S(33, 2.6), 'worried').emo(S(33, 2.7), 'sweat', 2);
   to($('thIf'), s(33, 0.6), 2.0, { sy: [0.15, 0.55] }, 'inOutSine');
   K.say('i0', S(33), EE(33, 0.3), [{ t: '温温的', size: 'M', col: 'sub' }, { t: '最要小心', size: 'L' }], { stagger: 1.6 });
-  pop('t44', s(34, 1.0)); K.cue(K.k(s(34, 1.0)), 'pop_big', 0.6);
+  K.cue(K.k(s(34, 0.3)), 'pop_big', 0.6);
   to($('thIf'), s(34, 0.4), 1.2, { sy: 0.72 }, 'inOutSine');
   K.say('i1', S(34), EE(34, 0.4), [{ t: '44℃', size: 'XL', num: 1, col: 'acc' }, { t: '久贴会低温烫伤', size: 'M' }], { stagger: 1.2 });
   K.shot(S(34));
-  fade('thI', s(35)); fade('t44', s(35)); fade('c3', s(35));
+  fade('thI', s(35)); fade('c3', s(35));
   show('skinI', s(35, 0.1)); set($('burnI'), -10, { sy: 0.05 }); to($('burnI'), s(35, 0.8), 1.2, { sy: [0.05, 1] }, 'inOutCubic');
   K.say('i2', S(35), EE(35, 0.8), [{ t: '不觉得疼', size: 'M' }, { t: '伤得深', size: 'L', col: 'acc' }], { stagger: 0.9 });
   // I2: on the shirt, not on the skin; not while sleeping; 4 h
