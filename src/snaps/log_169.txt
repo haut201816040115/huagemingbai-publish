@@ -1,17 +1,20 @@
 PACING:
-say a2: on screen 2.5 s < 3 s
+say a2: on screen 1.7 s < 3 s
 say a3: on screen 2.8 s < 3 s
-say b0: on screen 2.3 s < 3 s
-say b1: on screen 2.4 s < 3 s
-say c0: on screen 2.2 s < 3 s
-say c1: on screen 2.4 s < 3 s
-say d0: on screen 2.3 s < 3 s
-say d1: on screen 2.2 s < 3 s
-say e1: on screen 2.0 s < 3 s
-say e2: on screen 2.9 s < 3 s
-say f0: on screen 2.2 s < 3 s
-say g0: on screen 1.8 s < 3 s
-say g1: on screen 2.8 s < 3 s
-say h0: on screen 2.8 s < 3 s
-say h9: on screen 2.8 s < 3 s
+say b0: on screen 2.1 s < 3 s
+say b1: on screen 1.8 s < 3 s
+say c0: on screen 2.0 s < 3 s
+say c1: on screen 1.6 s < 3 s
+say d0: on screen 2.2 s < 3 s
+say d1: on screen 1.5 s < 3 s
+say e1: on screen 1.7 s < 3 s
+say e2: on screen 2.7 s < 3 s
+say f0: on screen 2.0 s < 3 s
+say f1: on screen 2.8 s < 3 s
+say g0: on screen 1.6 s < 3 s
+say g1: on screen 2.5 s < 3 s
+say g2: on screen 2.8 s < 3 s
+say h0: on screen 2.3 s < 3 s
+say h9: on screen 2.4 s < 3 s
+say i2: on screen 2.8 s < 3 s
 shot at 130.6 s holds 2.8 s < 3 s
