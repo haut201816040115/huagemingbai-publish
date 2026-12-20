@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_暖宝宝_3比4.png
+cover src/snaps/cover/封面_暖宝宝_9比16.png
+cover src/snaps/cover/封面_暖宝宝_4比3.png
+cover src/snaps/cover/封面_暖宝宝_16比9.png
