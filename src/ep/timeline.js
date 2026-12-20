@@ -20,10 +20,10 @@ window.buildAll = function () {
   const pop = (id, t) => { const el = $(id); if (el.dataset.bt) to(el, t, 0.35, { opacity: [0, 1], scale: [0.6, 1] }, 'outBack'); else to(el, t, 0.35, { opacity: [0, 1], y: [24, 0] }, 'outBackSoft'); };
   const drawIn = (id, t, d = 0.8) => { set($(id), -10, { draw: 0 }); to($(id), t, d, { draw: [0, 1] }, 'outCubic'); };
   const region = (id, spans) => { const el = $(id); set(el, -10, { opacity: 0 }); for (const [a, b] of spans) { to(el, a, 0.3, { opacity: [0, 1] }, 'linear'); if (b != null) to(el, b, 0.3, { opacity: 0 }, 'linear'); } };
-  // captions are queued, then each one leaves 0.15 s before the next one rises (same slot), so two never stack
+  // captions are queued, then each one has left (0.38 s exit) before the next one rises (same slot), so two never stack
   const SAYS = [];
   const say = (id, kin, kout, lines, o) => SAYS.push([id, kin, kout, lines, o]);
-  const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.15) x[2] = { s: +(nx[1].s - 0.15).toFixed(3) }; K.say(...x); }); };
+  const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.45) x[2] = { s: +(nx[1].s - 0.45).toFixed(3) }; K.say(...x); }); };
   const rng = E.rng(20261220);
   const R = (a, b) => a + (b - a) * rng();
   const f1 = (v) => v.toFixed(1);
