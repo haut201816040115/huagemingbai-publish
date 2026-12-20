@@ -20,6 +20,10 @@ window.buildAll = function () {
   const pop = (id, t) => { const el = $(id); if (el.dataset.bt) to(el, t, 0.35, { opacity: [0, 1], scale: [0.6, 1] }, 'outBack'); else to(el, t, 0.35, { opacity: [0, 1], y: [24, 0] }, 'outBackSoft'); };
   const drawIn = (id, t, d = 0.8) => { set($(id), -10, { draw: 0 }); to($(id), t, d, { draw: [0, 1] }, 'outCubic'); };
   const region = (id, spans) => { const el = $(id); set(el, -10, { opacity: 0 }); for (const [a, b] of spans) { to(el, a, 0.3, { opacity: [0, 1] }, 'linear'); if (b != null) to(el, b, 0.3, { opacity: 0 }, 'linear'); } };
+  // captions are queued, then each one leaves 0.15 s before the next one rises (same slot), so two never stack
+  const SAYS = [];
+  const say = (id, kin, kout, lines, o) => SAYS.push([id, kin, kout, lines, o]);
+  const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.15) x[2] = { s: +(nx[1].s - 0.15).toFixed(3) }; K.say(...x); }); };
   const rng = E.rng(20261220);
   const R = (a, b) => a + (b - a) * rng();
   const f1 = (v) => v.toFixed(1);
@@ -48,13 +52,13 @@ window.buildAll = function () {
   to($('stripA'), 0.35, 0.7, { x: [0, 260], y: [0, -220], rotate: [0, 24] }, 'inCubic'); to($('stripA'), 0.85, 0.25, { opacity: 0 }, 'linear'); K.cue(K.k(0.35), 'swish', 0.9);
   rustIn('ra', 24, s(0, 1.4), 2.4);
   ['wvA0', 'wvA1', 'wvA2'].forEach((id, i) => { set($('wvA'), s(0, 1.0), { opacity: 1 }); drawIn(id, s(0, 1.0 + i * 0.15), 0.9); });
-  K.say('a0', S(0), EE(0, 0.5), [{ t: '暖宝宝', size: 'M' }, { t: '在生锈', size: 'L', col: 'acc' }], { stagger: 0.9 });
+  say('a0', S(0), EE(0, 0.5), [{ t: '暖宝宝', size: 'M' }, { t: '在生锈', size: 'L', col: 'acc' }], { stagger: 0.9 });
   c0.face(S(0, 1.2), 'surprised').emo(S(0, 1.3), 'q', 2.5);
   K.cam(S(1), S(1, 0.9), [300, 120, 1360, 860], 'right');
   pop('bagA2', s(1, 1.4)); show('coldA', s(1, 1.8));
-  K.say('a1', S(1), EE(1, -0.05), [{ t: '撕开 就热', size: 'L' }, { t: '不拆 一直凉', size: 'M', col: 'sub' }], { stagger: e(1) - s(1) - 1.4 > 0.6 ? 1.3 : 0.6 });
-  K.say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 3 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
-  K.say('a3', S(3), EE(3, 0.3), [{ t: '一包暖宝宝', size: 'M' }, { t: '怎么做出来？', size: 'L' }], { stagger: 0.5 });
+  say('a1', S(1), EE(1, -0.05), [{ t: '撕开 就热', size: 'L' }, { t: '不拆 一直凉', size: 'M', col: 'sub' }], { stagger: e(1) - s(1) - 1.4 > 0.6 ? 1.3 : 0.6 });
+  say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 3 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
+  say('a3', S(3), EE(3, 0.3), [{ t: '一包暖宝宝', size: 'M' }, { t: '怎么做出来？', size: 'L' }], { stagger: 0.5 });
   K.tr.wipe(EE(3, 0.05), S(4, 0.35), C.deeper, 1);
 
   // ============ B · 01 配料 ============
@@ -71,17 +75,17 @@ window.buildAll = function () {
   ['icFe', 'icW', 'icS', 'icC', 'icV', 'mixB'].forEach(hide);
   K.chapter(S(4), 1, 6, '配料');
   K.cam(S(4), S(4, 1.0), [1720, 120, 2380, 760], 'right');
-  K.say('b0', S(4), S(5, 0.6), [{ t: '第一步', size: 'M' }, { t: '配料', size: 'L' }], { stagger: 0.4 });
+  say('b0', S(4), S(5, 0.6), [{ t: '第一步', size: 'M' }, { t: '配料', size: 'L' }], { stagger: 0.4 });
   pop('icFe', s(5, 0.2));
-  K.say('b1', S(5, 0.9), EE(5, 0.4), [{ t: '铁粉', size: 'M' }, { t: '约六成', size: 'L', col: 'acc' }], { stagger: 0.6 });
+  say('b1', S(5, 0.9), EE(5, 0.4), [{ t: '铁粉', size: 'M' }, { t: '约六成', size: 'L', col: 'acc' }], { stagger: 0.6 });
   pop('icW', s(6, 0.2)); pop('icS', s(6, 1.2)); pop('icC', s(6, 2.0));
   [0, 1, 2].forEach((i) => K.cue(K.k(s(6, [0.2, 1.2, 2.0][i])), 'pop', 0.4));
-  K.say('b2', S(6), EE(6, 0.3), [{ t: '水 约两成', size: 'L' }, { t: '盐 活性炭', size: 'M', col: 'sub' }], { stagger: 0.9 });
+  say('b2', S(6), EE(6, 0.3), [{ t: '水 约两成', size: 'L' }, { t: '盐 活性炭', size: 'M', col: 'sub' }], { stagger: 0.9 });
   pop('icV', s(7, 1.5)); K.cue(K.k(s(7, 1.5)), 'pop', 0.4);
-  K.say('b3', S(7), EE(7, 0.4), [{ t: '很轻 很吸水', size: 'M', col: 'sub' }, { t: '蛭石', size: 'L' }], { stagger: 1.2 });
+  say('b3', S(7), EE(7, 0.4), [{ t: '很轻 很吸水', size: 'M', col: 'sub' }, { t: '蛭石', size: 'L' }], { stagger: 1.2 });
   ['icFe', 'icW', 'icS', 'icC', 'icV'].forEach((id, i) => { const t0 = s(8, 0.1 + i * 0.12); to($(id), t0, 0.55, { x: 2050 - ICX[i], y: 340, scale: [1, 0.3] }, 'inCubic'); to($(id), t0 + 0.45, 0.1, { opacity: 0 }, 'linear'); });
   show('mixB', s(8, 0.75), 0.4); K.cue(K.k(s(8, 0.7)), 'thud', 0.5);
-  K.say('b4', S(8), EE(8, 0.5), [{ t: '湿乎乎的', size: 'M' }, { t: '黑粉', size: 'L' }], { stagger: 0.6 });
+  say('b4', S(8), EE(8, 0.5), [{ t: '湿乎乎的', size: 'M' }, { t: '黑粉', size: 'L' }], { stagger: 0.6 });
 
   // ============ C · 02 定量: magnet, then the magnetic metering drum ============
   const DX = 3620, DY = 470, DR = 180;
@@ -98,10 +102,10 @@ window.buildAll = function () {
   hide('drumC'); hide('filC'); hide('magC');
   K.chapter(S(9), 2, 6, '定量');
   K.cam(S(9), S(9, 1.0), [3060, 120, 3560, 760], 'right');
-  K.say('c0', S(9), S(10, 0.5), [{ t: '第二步', size: 'M' }, { t: '定量', size: 'L' }], { stagger: 0.4 });
+  say('c0', S(9), S(10, 0.5), [{ t: '第二步', size: 'M' }, { t: '定量', size: 'L' }], { stagger: 0.4 });
   show('filC', s(9, 0.6)); pop('magC', s(10, 0.1)); K.cue(K.k(s(10, 0.1)), 'pop', 0.5);
   [...Array(9).keys()].forEach((i) => { const t0 = s(10, 0.7 + i * 0.06); to($('fc' + i), t0, 0.35, { x: (4 - i) * 34 * 0.6 + (i % 2 ? 6 : -6), y: -250 + (i % 3) * 14 }, 'inCubic'); K.cue(K.k(t0 + 0.3), 'tick', 0.25); });
-  K.say('c1', S(10, 0.8), EE(10, 0.6), [{ t: '铁粉', size: 'M' }, { t: '能被磁铁吸住', size: 'L' }], { stagger: 0.5 });
+  say('c1', S(10, 0.8), EE(10, 0.6), [{ t: '铁粉', size: 'M' }, { t: '能被磁铁吸住', size: 'L' }], { stagger: 0.5 });
   // match cut: the magnet becomes the drum
   show('drumC', s(11, 0.6), 0.15);
   K.tr.morph(S(11, 0.05), S(11, 0.9), 'magC', 'drum');
@@ -109,9 +113,9 @@ window.buildAll = function () {
   K.cam(S(11), S(11, 1.0), [3260, 80, 4040, 800], 'right');
   E.onFrame((t) => { if (t < s(11)) return; $('drumRot').setAttribute('transform', `rotate(${f1((t - s(11)) * 40)})`); });
   E.onFrame((t) => { if (t < s(11)) return; for (let i = 0; i < 6; i++) { const u = ((t - s(11)) * 0.12 + i / 6) % 1; $('bp' + i).setAttribute('transform', `translate(${f1(DX - 300 + u * 660)} ${DY + 226})`); $('bp' + i).setAttribute('opacity', (Math.min(1, u * 8, (1 - u) * 8)).toFixed(2)); } });
-  K.say('c2', S(11), EE(11, 0.4), [{ t: '磁铁滚筒', size: 'L' }, { t: '一份一份吸进格子', size: 'M', col: 'sub' }], { stagger: 1.2 });
+  say('c2', S(11), EE(11, 0.4), [{ t: '磁铁滚筒', size: 'L' }, { t: '一份一份吸进格子', size: 'M', col: 'sub' }], { stagger: 1.2 });
   to($('scrC'), s(12, 0.2), 0.12, { x: [0, -8] }, 'outCubic'); to($('scrC'), s(12, 0.32), 0.3, { x: 0 }, 'outBack'); K.cue(K.k(s(12, 0.2)), 'tick', 0.7);
-  K.say('c3', S(12), EE(12, 0.6), [{ t: '刮掉多余', size: 'M' }, { t: '每份一样多', size: 'L' }], { stagger: 0.7 });
+  say('c3', S(12), EE(12, 0.6), [{ t: '刮掉多余', size: 'M' }, { t: '每份一样多', size: 'L' }], { stagger: 0.7 });
 
   // ============ D · 03 装袋: powder into the non-woven inner bag; film with tiny holes ============
   const MX = 5120, MY = 250;
@@ -125,12 +129,12 @@ window.buildAll = function () {
   hide('powD'); hide('dotsD'); hide('magD');
   K.chapter(S(13), 3, 6, '装袋');
   K.cam(S(13), S(13, 1.0), [4480, 60, 5040, 760], 'right');
-  K.say('d0', S(13), S(14, 0.6), [{ t: '第三步', size: 'M' }, { t: '装袋', size: 'L' }], { stagger: 0.4 });
+  say('d0', S(13), S(14, 0.6), [{ t: '第三步', size: 'M' }, { t: '装袋', size: 'L' }], { stagger: 0.4 });
   show('powD', s(14, 0.1), 0.1); to($('pd'), s(14, 0.2), 0.55, { y: [0, 330], scale: [1, 0.6] }, 'inQuad'); fade('powD', s(14, 0.7), 0.1); show('dotsD', s(14, 0.72), 0.15); K.cue(K.k(s(14, 0.72)), 'thud', 0.5);
-  K.say('d1', S(14, 0.9), EE(14, 0.5), [{ t: '无纺布', size: 'M', col: 'sub' }, { t: '内袋', size: 'L' }], { stagger: 0.5 });
+  say('d1', S(14, 0.9), EE(14, 0.5), [{ t: '无纺布', size: 'M', col: 'sub' }, { t: '内袋', size: 'L' }], { stagger: 0.5 });
   K.cam(S(15, 0.6), S(15, 1.6), [4520, 40, 5340, 700], 'right');
   pop('magD', s(15, 1.0));
-  K.say('d2', S(15), EE(15, 0.5), [{ t: '一层膜', size: 'M' }, { t: '扎满小孔', size: 'L', col: 'acc' }], { stagger: 1.1 });
+  say('d2', S(15), EE(15, 0.5), [{ t: '一层膜', size: 'M' }, { t: '扎满小孔', size: 'L', col: 'acc' }], { stagger: 1.1 });
 
   // ============ E · 04 封口、切开 ============
   const EX = 6400, EY0 = 470;
@@ -145,14 +149,14 @@ window.buildAll = function () {
   hide('sealE'); hide('cutE'); hide('sepE');
   K.chapter(S(16), 4, 6, '封口');
   K.cam(S(16), S(16, 1.0), [5920, 60, 6880, 800], 'right');
-  K.say('e0', S(16), S(17, -0.1), [{ t: '第四步', size: 'M' }, { t: '封口 切开', size: 'L' }], { stagger: 0.4 });
+  say('e0', S(16), S(17, -0.1), [{ t: '第四步', size: 'M' }, { t: '封口 切开', size: 'L' }], { stagger: 0.4 });
   ['barE1', 'barE2'].forEach((id) => { to($(id), s(17, 0.1), 0.35, { y: [0, 200] }, 'inQuad'); to($(id), s(17, 1.1), 0.4, { y: 0 }, 'inOutCubic'); });
   K.cue(K.k(s(17, 0.45)), 'thud', 0.7); show('sealE', s(17, 0.45), 0.15);
-  K.say('e1', S(17, 0.2), S(17, 2.2), [{ t: '加热压紧', size: 'L' }], {});
+  say('e1', S(17, 0.2), S(17, 2.2), [{ t: '加热压紧', size: 'L' }], {});
   show('cutE', s(17, 2.2), 0.1); ['cl0', 'cl1'].forEach((id) => drawIn(id, s(17, 2.25), 0.4)); K.cue(K.k(s(17, 2.3)), 'swish', 0.6);
   set($('stripE'), s(17, 2.9), { opacity: 0 }); set($('sealE'), s(17, 2.9), { opacity: 0 }); set($('cutE'), s(17, 2.9), { opacity: 0 }); set($('sepE'), s(17, 2.9), { opacity: 1 });
   [1, 2, 3].forEach((k) => { to($('ep' + k), s(17, 2.95), 0.5, { x: (k - 2) * 40 }, 'outBack'); to($('es' + k), s(17, 2.95), 0.5, { x: (k - 2) * 40 }, 'outBack'); });
-  K.say('e2', S(17, 2.4), EE(17, 0.6), [{ t: '一片一片', size: 'M', col: 'sub' }, { t: '切开', size: 'L' }], { stagger: 0.4 });
+  say('e2', S(17, 2.4), EE(17, 0.6), [{ t: '一片一片', size: 'M', col: 'sub' }, { t: '切开', size: 'L' }], { stagger: 0.4 });
 
   // ============ F · 05 背胶: side view layers ============
   const FX0 = 7800, FY = 420;
@@ -165,11 +169,11 @@ window.buildAll = function () {
   hide('relF'); hide('lblF');
   K.chapter(S(18), 5, 6, '背胶');
   K.cam(S(18), S(18, 1.0), [7440, 120, 8320, 720], 'right');
-  K.say('f0', S(18), S(19, 0.3), [{ t: '第五步', size: 'M' }, { t: '背胶', size: 'L' }], { stagger: 0.4 });
+  say('f0', S(18), S(19, 0.3), [{ t: '第五步', size: 'M' }, { t: '背胶', size: 'L' }], { stagger: 0.4 });
   drawIn('glueF', s(19, 0.2), 1.0);
   show('relF', s(19, 1.5), 0.1); to($('relF'), s(19, 1.5), 0.6, { x: [-700, 0] }, 'outCubic'); K.cue(K.k(s(19, 1.5)), 'swish', 0.5);
   show('lblF', s(19, 2.0));
-  K.say('f1', S(19, 0.6), EE(19, 0.6), [{ t: '不干胶', size: 'L' }, { t: '盖离型纸', size: 'M', col: 'sub' }], { stagger: 1.0 });
+  say('f1', S(19, 0.6), EE(19, 0.6), [{ t: '不干胶', size: 'L' }, { t: '盖离型纸', size: 'M', col: 'sub' }], { stagger: 1.0 });
 
   // ============ G · 06 装外袋 + the switch ============
   const GX = 9200, GY = 470;
@@ -182,13 +186,13 @@ window.buildAll = function () {
   hide('swG');
   K.chapter(S(20), 6, 6, '装外袋');
   K.cam(S(20), S(20, 1.0), [8880, 120, 9520, 800], 'right');
-  K.say('g0', S(20), S(21, 0.1), [{ t: '第六步', size: 'M' }, { t: '装外袋', size: 'L' }], { stagger: 0.4 });
+  say('g0', S(20), S(21, 0.1), [{ t: '第六步', size: 'M' }, { t: '装外袋', size: 'L' }], { stagger: 0.4 });
   to($('padG'), s(20, 0.6), 0.9, { y: [0, 600] }, 'inOutCubic');
   drawIn('topG', s(21, 0.6), 0.6); K.cue(K.k(s(21, 1.1)), 'thud', 0.6);
-  K.say('g1', S(21, 0.4), EE(21, 0.5), [{ t: '不透气', size: 'L' }, { t: '封口', size: 'M', col: 'sub' }], { stagger: 0.6 });
+  say('g1', S(21, 0.4), EE(21, 0.5), [{ t: '不透气', size: 'L' }, { t: '封口', size: 'M', col: 'sub' }], { stagger: 0.6 });
   K.cam(S(22), S(22, 1.0), [8880, 120, 9640, 840], 'right');
   pop('swG', s(22, 0.6)); K.cue(K.k(s(22, 0.6)), 'pop_big', 0.6);
-  K.say('g2', S(22), EE(22, 0.9), [{ t: '外袋', size: 'M' }, { t: '才是开关', size: 'L', col: 'acc' }], { stagger: 0.6 });
+  say('g2', S(22), EE(22, 0.9), [{ t: '外袋', size: 'M' }, { t: '才是开关', size: 'L', col: 'acc' }], { stagger: 0.6 });
   K.shot(S(22));
 
   // ============ H · 原理: rust ============
@@ -206,11 +210,11 @@ window.buildAll = function () {
   ['hO', 'hW', 'hAr', 'hRu', 'wvH', 'plusH'].forEach(hide);
   const c1 = K.char('c1', 260, 1990, 54); hide('c1');
   K.cut(S(23, -0.1), [220, 1500, 1300, 2060], 'right');
-  K.say('h0', S(23), EE(23, 0.3), [{ t: '靠的就是', size: 'M' }, { t: '生锈', size: 'XL', col: 'acc' }], { stagger: 0.7 });
+  say('h0', S(23), EE(23, 0.3), [{ t: '靠的就是', size: 'M' }, { t: '生锈', size: 'XL', col: 'acc' }], { stagger: 0.7 });
   show('c1', s(23, 0.2)); c1.face(S(23, 0.3), 'surprised').emo(S(23, 0.5), 'ex', 2);
   show('plusH', s(24, 0.4)); pop('hO', s(24, 0.4)); pop('hW', s(24, 0.9)); show('hAr', s(24, 1.6)); pop('hRu', s(24, 2.1)); K.cue(K.k(s(24, 2.1)), 'pop', 0.5);
   set($('wvH'), s(24, 2.8), { opacity: 1 }); ['wvH0', 'wvH1', 'wvH2'].forEach((id, i) => drawIn(id, s(24, 2.8 + i * 0.15), 0.8));
-  K.say('h1', S(24), EE(24, 0.3), [{ t: '铁 + 氧气 + 水', size: 'M' }, { t: '铁锈 + 热', size: 'L' }], { stagger: 1.9 });
+  say('h1', S(24), EE(24, 0.3), [{ t: '铁 + 氧气 + 水', size: 'M' }, { t: '铁锈 + 热', size: 'L' }], { stagger: 1.9 });
   // H2: a nail rusting slowly
   svg(`<g id="rH2">
     ${G('nail', 2050, HY + 40, P('M-260 0 H200 L250 0', { w: 26 }) + P('M-260 -60 V60', { w: 34 }) + Array.from({ length: 6 }, (_, i) => `<circle id="ns${i}" cx="${-180 + i * 70}" cy="${(i % 2 ? -8 : 8)}" r="${10 + (i % 3) * 3}" fill="${ACC}"/>`).join(''))}
@@ -221,7 +225,7 @@ window.buildAll = function () {
   [...Array(6).keys()].forEach((i) => { set($('ns' + i), -10, { opacity: 0 }); to($('ns' + i), s(25, 0.5 + i * 0.5), 0.6, { opacity: [0, 1] }, 'linear'); });
   E.onFrame((t) => { $('clkHand').setAttribute('transform', `rotate(${f1(Math.max(0, t - s(25)) * 200)})`); });
   set($('wvN'), -10, { opacity: 0 }); set($('wvN'), s(25, 1.2), { opacity: 0.35 }); ['wvN0', 'wvN1', 'wvN2'].forEach((id) => drawIn(id, s(25, 1.2), 1.0)); fade('wvN', s(25, 2.6), 0.8);
-  K.say('h2', S(25), EE(25, 0.3), [{ t: '平时生锈', size: 'M' }, { t: '慢悠悠', size: 'L' }, { t: '摸不出热', size: 'M', col: 'sub' }], { stagger: 0.9 });
+  say('h2', S(25), EE(25, 0.3), [{ t: '平时生锈', size: 'M' }, { t: '慢悠悠', size: 'L' }, { t: '摸不出热', size: 'M', col: 'sub' }], { stagger: 0.9 });
   // H3: grains + salt water + carbon = tiny batteries; then spread apart by vermiculite
   const GX3 = 3100, GY3 = HY;
   const grains = Array.from({ length: 12 }, (_, i) => [GX3 - 250 + (i % 4) * 160 + (Math.floor(i / 4) % 2) * 50, GY3 - 150 + Math.floor(i / 4) * 150]);
@@ -234,15 +238,15 @@ window.buildAll = function () {
   region('rH3', [[s(26, -0.1), s(29, -0.4)]]);
   hide('batH'); hide('vermH'); hide('wvG');
   K.cut(S(26, -0.1), [GX3 - 420, GY3 - 380, GX3 + 500, GY3 + 300], 'right');
-  K.say('h3', S(26), EE(26, 0.2), [{ t: '盐水 活性炭', size: 'M', col: 'sub' }, { t: '挨着铁粉', size: 'L' }], { stagger: 0.8 });
+  say('h3', S(26), EE(26, 0.2), [{ t: '盐水 活性炭', size: 'M', col: 'sub' }, { t: '挨着铁粉', size: 'L' }], { stagger: 0.8 });
   show('batH', s(27, 0.2), 0.1); [...Array(9).keys()].forEach((i) => { to($('bt' + i), s(27, 0.2 + i * 0.07), 0.35, { opacity: [0, 1], scale: [0.3, 1] }, 'outBack'); });
   K.cue(K.k(s(27, 0.2)), 'pop', 0.5);
   E.onFrame((t) => { grains.forEach((_, i) => $('gr' + i).setAttribute('fill', t >= s(27, 1.6) + ((i * 0.618) % 1) * 1.2 && t < s(28, 0.2) + 99 ? ACC : INK)); });
-  K.say('h4', S(27), EE(27, 0.3), [{ t: '无数小电池', size: 'L' }, { t: '生锈快很多', size: 'M', col: 'acc' }], { stagger: 1.4 });
+  say('h4', S(27), EE(27, 0.3), [{ t: '无数小电池', size: 'L' }, { t: '生锈快很多', size: 'M', col: 'acc' }], { stagger: 1.4 });
   fade('batH', s(28)); show('vermH', s(28, 0.4));
   grains.forEach(([x, y], i) => to($('gr' + i), s(28, 0.4), 1.0, { x: (x - GX3) * 0.12, y: (y - GY3) * 0.12 }, 'inOutCubic'));
   set($('wvG'), s(28, 1.6), { opacity: 1 }); ['wvG0', 'wvG1', 'wvG2'].forEach((id, i) => drawIn(id, s(28, 1.6 + i * 0.3), 1.6));
-  K.say('h5', S(28), EE(28, 0.4), [{ t: '蛭石隔开', size: 'L' }, { t: '热量慢慢放', size: 'M', col: 'sub' }], { stagger: 1.4 });
+  say('h5', S(28), EE(28, 0.4), [{ t: '蛭石隔开', size: 'L' }, { t: '热量慢慢放', size: 'M', col: 'sub' }], { stagger: 1.4 });
   // H4: tear → air in → rust; holes decide heat; foot warmer
   const H4X = 4400;
   svg(`<g id="rH4">
@@ -257,20 +261,20 @@ window.buildAll = function () {
   to($('stripH'), s(29, 0.6), 0.6, { x: [0, 260], y: [0, -200], rotate: [0, 20] }, 'inCubic'); to($('stripH'), s(29, 1.1), 0.2, { opacity: 0 }, 'linear'); K.cue(K.k(s(29, 0.6)), 'swish', 0.8);
   show('airH', s(29, 1.2), 0.1); ['ar0', 'ar1', 'ar2'].forEach((id, i) => drawIn(id, s(29, 1.2 + i * 0.12), 0.6));
   rustIn('rh', 24, s(29, 2.0), 1.6);
-  K.say('h6', S(29), EE(29, 0.3), [{ t: '空气进来', size: 'L' }, { t: '生锈开始', size: 'M', col: 'acc' }], { stagger: 1.2 });
+  say('h6', S(29), EE(29, 0.3), [{ t: '空气进来', size: 'L' }, { t: '生锈开始', size: 'M', col: 'acc' }], { stagger: 1.2 });
   fade('airH', s(30)); K.cam(S(30), S(30, 1.0), [H4X - 300, HY - 380, H4X + 900, HY + 260], 'right');
   show('filmH', s(30, 0.6)); show('thH', s(30, 0.6));
   set($('thHf'), -10, { sy: 0.2 });
   E.onFrame((t) => { const n = t < s(30, 0.8) ? 6 : Math.round(6 + 19 * sm(s(30, 1.0), s(30, 2.6), t)); for (let i = 0; i < 25; i++) $('ho' + i).setAttribute('opacity', [0, 12, 4, 20, 8, 16, 2, 22, 10, 14, 6, 24, 1, 18, 11, 3, 21, 7, 15, 9, 23, 5, 13, 19, 17].indexOf(i) < n ? 1 : 0); });
   to($('thHf'), s(30, 1.0), 1.6, { sy: [0.2, 0.85] }, 'inOutSine');
-  K.say('h7', S(30), EE(30, 0.4), [{ t: '孔', size: 'L' }, { t: '决定进多少氧 多热', size: 'M', col: 'sub' }], { stagger: 0.8 });
+  say('h7', S(30), EE(30, 0.4), [{ t: '孔', size: 'L' }, { t: '决定进多少氧 多热', size: 'M', col: 'sub' }], { stagger: 0.8 });
   // foot warmer: a shoe
   svg(`<g id="rH5">
     ${P(`M5900 ${HY + 120} H6700 Q6760 ${HY + 120} 6760 ${HY + 60} Q6760 ${HY - 20} 6620 ${HY - 40} L6420 ${HY - 80} Q6380 ${HY - 200} 6280 ${HY - 200} H5980 Q5900 ${HY - 200} 5900 ${HY - 120} Z`, { id: 'shoeH' })}
     ${G('insH', 6280, HY + 70, `<rect x="-300" y="-26" width="600" height="52" rx="26" fill="${BG}" stroke="${INK}" stroke-width="9"/>${Array.from({ length: 10 }, (_, i) => `<circle cx="${-240 + i * 54}" cy="0" r="11" fill="none" stroke="${ACC}" stroke-width="6"/>`).join('')}`)}</g>`);
   region('rH5', [[s(31, -0.1), null]]);
   K.cut(S(31, -0.1), [5860, HY - 260, 6800, HY + 160], 'right');
-  K.say('h8', S(31), EE(31, 0.2), [{ t: '脚底暖贴', size: 'M' }, { t: '孔更多', size: 'L', col: 'acc' }, { t: '鞋里空气少', size: 'M', col: 'sub' }], { stagger: 1.0 });
+  say('h8', S(31), EE(31, 0.2), [{ t: '脚底暖贴', size: 'M' }, { t: '孔更多', size: 'L', col: 'acc' }, { t: '鞋里空气少', size: 'M', col: 'sub' }], { stagger: 1.0 });
   // share frame
   K.tr.dot(EE(31, 0.2), EE(31, 0.6), [6280, HY + 70]);
   K.share(EE(31, 0.6), S(32, 0.4), {
@@ -290,7 +294,7 @@ window.buildAll = function () {
   K.cut(S(32, 0.4), [7380, HY - 330, 8020, HY + 330], 'right'); set($('rH5'), s(32, 0.4), { opacity: 0 });
   E.onFrame((t) => { for (let i = 0; i < 24; i++) $('rs' + i).setAttribute('fill', ACC); });
   const c2 = K.char('c2', 7980, HY + 230, 50); hide('c2'); show('c2', s(32, 0.4)); c2.face(S(32, 0.5), 'sleepy'); fade('c2', s(33));
-  K.say('h9', S(32, 0.4), EE(32, 0.6), [{ t: '锈完了', size: 'L' }, { t: '就凉了', size: 'M', col: 'sub' }], { stagger: 0.6 });
+  say('h9', S(32, 0.4), EE(32, 0.6), [{ t: '锈完了', size: 'L' }, { t: '就凉了', size: 'M', col: 'sub' }], { stagger: 0.6 });
 
   // ============ I · 低温烫伤 ============
   const IX = 9000;
@@ -306,14 +310,14 @@ window.buildAll = function () {
   K.cut(S(33, 0.0), [IX - 420, HY - 300, IX + 420, HY + 270], 'right');
   show('c3', s(33, 0.3)); c3.face(S(33, 0.3), 'happy'); c3.face(S(33, 2.6), 'worried').emo(S(33, 2.7), 'sweat', 2);
   to($('thIf'), s(33, 0.6), 2.0, { sy: [0.15, 0.55] }, 'inOutSine');
-  K.say('i0', S(33), EE(33, 0.3), [{ t: '温温的', size: 'M', col: 'sub' }, { t: '最要小心', size: 'L' }], { stagger: 1.6 });
+  say('i0', S(33), EE(33, 0.3), [{ t: '温温的', size: 'M', col: 'sub' }, { t: '最要小心', size: 'L' }], { stagger: 1.6 });
   K.cue(K.k(s(34, 0.3)), 'pop_big', 0.6);
   to($('thIf'), s(34, 0.4), 1.2, { sy: 0.72 }, 'inOutSine');
-  K.say('i1', S(34), EE(34, 0.4), [{ t: '44℃', size: 'XL', num: 1, col: 'acc' }, { t: '久贴会低温烫伤', size: 'M' }], { stagger: 1.2 });
+  say('i1', S(34), EE(34, 0.4), [{ t: '44℃', size: 'XL', num: 1, col: 'acc' }, { t: '久贴会低温烫伤', size: 'M' }], { stagger: 1.2 });
   K.shot(S(34));
   fade('thI', s(35)); fade('c3', s(35));
   show('skinI', s(35, 0.1)); set($('burnI'), -10, { sy: 0.05 }); to($('burnI'), s(35, 0.8), 1.2, { sy: [0.05, 1] }, 'inOutCubic');
-  K.say('i2', S(35), EE(35, 0.8), [{ t: '不觉得疼', size: 'M' }, { t: '伤得深', size: 'L', col: 'acc' }], { stagger: 0.9 });
+  say('i2', S(35), EE(35, 0.8), [{ t: '不觉得疼', size: 'M' }, { t: '伤得深', size: 'L', col: 'acc' }], { stagger: 0.9 });
   // I2: on the shirt, not on the skin; not while sleeping; 4 h
   const JX = 10500;
   svg(`<g id="rJ">
@@ -327,12 +331,14 @@ window.buildAll = function () {
   hide('okJ'); hide('moonJ'); hide('noJ'); hide('clkJ');
   K.cut(S(36, 0.0), [JX - 440, HY - 340, JX + 440, HY + 320], 'right');
   pop('okJ', s(36, 1.6)); K.cue(K.k(s(36, 1.6)), 'pop', 0.5);
-  K.say('i3', S(36), EE(36, 0.4), [{ t: '贴衣服外面', size: 'L' }, { t: '别直接贴皮肤', size: 'M', col: 'acc' }], { stagger: 1.4 });
+  say('i3', S(36), EE(36, 0.4), [{ t: '贴衣服外面', size: 'L' }, { t: '别直接贴皮肤', size: 'M', col: 'acc' }], { stagger: 1.4 });
   K.cam(S(37), S(37, 1.0), [JX - 420, HY - 360, JX + 1000, HY + 320], 'right');
   pop('moonJ', s(37, 0.4)); show('noJ', s(37, 0.8), 0.1); to($('noJ'), s(37, 0.8), 0.3, { scale: [0.4, 1] }, 'outBack'); K.cue(K.k(s(37, 0.8)), 'thud', 0.5);
   pop('clkJ', s(37, 2.0));
-  K.say('i4', S(37), EE(37, 0.6), [{ t: '别贴着睡', size: 'L' }, { t: '超过 4 小时 风险大', size: 'M', col: 'sub' }], { stagger: 1.6 });
+  say('i4', S(37), EE(37, 0.6), [{ t: '别贴着睡', size: 'L' }, { t: '超过 4 小时 风险大', size: 'M', col: 'sub' }], { stagger: 1.6 });
   K.shot(S(37));
+
+  flushSay();
 
   // ============ end card ============
   K.end(EE(37, 1.0), {
