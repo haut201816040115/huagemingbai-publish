@@ -36,7 +36,7 @@
   [px + pw / 3, px + 2 * pw / 3].forEach((x) => { g.beginPath(); g.moveTo(x, py + 30); g.lineTo(x, py + ph - 30); g.stroke(); });
   g.setLineDash([]);
   // torn strip, lifted off the top right
-  g.save(); g.translate(px + pw - 40, py - 120); g.rotate(0.32);
+  g.save(); g.translate(px + pw + 30, py - 210); g.rotate(0.32);
   g.lineWidth = 12; g.beginPath(); g.moveTo(-300, -40); g.lineTo(60, -40); g.lineTo(60, 0);
   for (let i = 0; i < 18; i++) g.lineTo(60 - (i + 1) * 20, i % 2 ? 0 : 14);
   g.closePath(); g.fillStyle = BG; g.fill(); g.stroke(); g.restore();
