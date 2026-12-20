@@ -1,0 +1,27 @@
+parts: 2 | frames src 5205 rejoined 5205
+  暖宝宝_横版_原画质_第1段.mp4  20.2 MiB
+  暖宝宝_横版_原画质_第2段.mp4  20.7 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=173.500000
+parts: 2 | frames src 5205 rejoined 5205
+  暖宝宝_竖版_原画质_第1段.mp4  16.9 MiB
+  暖宝宝_竖版_原画质_第2段.mp4  17.7 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=173.500000
+[Parsed_ebur128_0 @ 0x7f4fe0001a40] Summary:
+
+  Integrated loudness:
+    I:         -15.1 LUFS
+    Threshold: -25.1 LUFS
+
+  Loudness range:
+    LRA:         3.0 LU
+    Threshold: -35.1 LUFS
+    LRA low:   -16.4 LUFS
+    LRA high:  -13.4 LUFS
+
+  True peak:
+    Peak:       -1.5 dBFS
+[out#0/null @ 0x5584b72033c0] video:2115KiB audio:32532KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
