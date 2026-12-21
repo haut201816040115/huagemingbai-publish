@@ -61,8 +61,10 @@ jobs:
           pip install -q pyyaml
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p "$RUNNER_TEMP/biliup" && cd "$RUNNER_TEMP/biliup"
-          gh release download -R biliup/biliup --pattern '*x86_64-linux*' \
-            || gh release download -R biliup/biliup-rs --pattern '*x86_64-linux*'
+          # 固定版本：2026-12-21 起最新版 v1.5.1 在非交互模式下要求 --yes 才肯上传，v1.3.8 实测可用
+          BILIUP_TAG=v1.3.8
+          gh release download "$BILIUP_TAG" -R biliup/biliup --pattern '*x86_64-linux*' \
+            || gh release download "$BILIUP_TAG" -R biliup/biliup-rs --pattern '*x86_64-linux*'
           for f in *; do
             case "$f" in
               *.tar.xz|*.tar.gz|*.tgz) tar xf "$f" ;;
