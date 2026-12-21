@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_速冻饺子_3比4.png
+cover src/snaps/cover/封面_速冻饺子_9比16.png
+cover src/snaps/cover/封面_速冻饺子_4比3.png
+cover src/snaps/cover/封面_速冻饺子_16比9.png
