@@ -51,7 +51,7 @@ window.buildAll = function () {
     ${G('dA4', 1130, 470, dump(320, { crack: 1, crackId: 'crA' }))}
     ${G('juA', 1130, 610, drop(0.9, INK))}</g>`);
   const c0 = K.char('c0', 980, 760, 50);
-  region('rA', [[-1, s(3, 0.4)]]); fade('c0', s(2, 0.2));
+  region('rA', [[-1, e(3, 0.2)]]); fade('c0', s(2, 0.2));
   hide('dA4'); hide('juA');
   K.cut(0, [300, 180, 900, 700], 'right');
   ['wvA0', 'wvA1', 'wvA2'].forEach((id, i) => drawIn(id, 0.2 + i * 0.18, 1.0));
@@ -96,7 +96,7 @@ window.buildAll = function () {
   const CX = 3450, CY = 470;
   svg(`<g id="rC">
     ${G('meatC', CX - 180, CY - 60, `<rect x="-110" y="-80" width="220" height="160" rx="40" fill="none" stroke="${INK}" stroke-width="${SW}"/>${P('M-60 -30 Q0 -60 60 -20 M-70 20 Q0 -10 70 30', { w: 8 })}`)}
-    <g id="barC"><rect x="${CX - 300}" y="${CY + 150}" width="600" height="60" rx="14" fill="none" stroke="${INK}" stroke-width="9"/><rect x="${CX - 300}" y="${CY + 150}" width="180" height="60" rx="14" fill="${INK}"/>${T(CX - 210, CY + 260, '肥 3', 34, { w: 900 })}${T(CX + 90, CY + 260, '瘦 7', 34, { w: 900 })}</g>
+    <g id="barC"><rect x="${CX - 300}" y="${CY + 150}" width="600" height="60" rx="14" fill="none" stroke="${INK}" stroke-width="9"/><rect x="${CX - 300}" y="${CY + 150}" width="180" height="60" rx="14" fill="${INK}"/>${T(CX - 210, CY + 280, '肥 3', 52, { w: 900 })}${T(CX + 90, CY + 280, '瘦 7', 52, { w: 900 })}</g>
     <g id="mnC">${Array.from({ length: 22 }, () => `<circle cx="${f1(R(CX - 300, CX - 60))}" cy="${f1(R(CY - 120, CY + 40))}" r="${f1(R(8, 12))}" fill="${INK}"/>`).join('')}</g>
     ${G('leafC', CX + 190, CY - 60, `<path d="M-90 60 Q-90 -90 90 -80 Q90 60 -90 60 Z" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${P('M-90 60 L40 -40', { w: 8 })}`)}
     <g id="chC">${Array.from({ length: 16 }, () => `<rect x="${f1(R(CX + 90, CX + 290))}" y="${f1(R(CY - 120, CY + 20))}" width="16" height="16" rx="3" fill="none" stroke="${INK}" stroke-width="5"/>`).join('')}</g>
@@ -123,11 +123,11 @@ window.buildAll = function () {
   // ============ D · 03 成型: rollers → sheet → filling drops → finger mold pinches → dumpling ============
   const DX = 5000, DY = 420;
   svg(`<g id="rD">
-    ${G('r1', DX - 330, DY - 70, `<circle r="70" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/><circle r="12" fill="${INK}"/>${P('M0 -70 V-40', { w: 8, id: 'r1s' })}`)}
+    <g id="mchD">${G('r1', DX - 330, DY - 70, `<circle r="70" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/><circle r="12" fill="${INK}"/>${P('M0 -70 V-40', { w: 8, id: 'r1s' })}`)}
     ${G('r2', DX - 330, DY + 80, `<circle r="70" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/><circle r="12" fill="${INK}"/>${P('M0 70 V40', { w: 8 })}`)}
     ${G('dgD', DX - 560, DY + 5, `<path d="M-90 -60 Q-100 60 0 60 Q80 50 80 10 V-10 Q80 -60 0 -60 Z" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>`)}
     ${P(`M${DX - 260} ${DY + 5} H${DX + 420}`, { w: 12, id: 'shD', draw: 1 })}
-    ${G('hopD', DX, DY - 280, `<path d="M-110 -70 H110 L36 30 H-36 Z" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>`)}
+    ${G('hopD', DX, DY - 280, `<path d="M-110 -70 H110 L36 30 H-36 Z" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>`)}</g>
     <g id="fillD">${[0, 1, 2].map((i) => G('fd' + i, DX, DY - 220, `<circle r="26" fill="${INK}"/>`)).join('')}</g>
     ${G('fgD', DX + 260, DY - 200, `<path d="M-70 0 V-90 M-25 0 V-110 M25 0 V-110 M70 0 V-90" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/><path d="M-90 0 H90" stroke="${INK}" stroke-width="${SW}" stroke-linecap="round"/>`)}
     ${G('dmD', DX + 260, DY - 10, dump(260))}
@@ -152,7 +152,7 @@ window.buildAll = function () {
   pop('fgD', s(14, 0.3)); to($('fgD'), s(14, 0.9), 0.25, { y: [0, 120] }, 'inQuad'); to($('fgD'), s(14, 1.2), 0.4, { y: 0 }, 'outCubic'); K.cue(K.k(s(14, 1.15)), 'thud', 0.6);
   pop('dmD', s(14, 1.2)); K.cue(K.k(s(14, 1.3)), 'pop_big', 0.5);
   say('d3', S(14), EE(14, 0.4), [{ t: '像手指的模具', size: 'M', col: 'sub' }, { t: '一捏一切', size: 'L' }], { stagger: 0.8 });
-  fade('dmD', s(15, -0.1)); fade('fgD', s(15, -0.1));
+  fade('dmD', s(15, -0.1)); fade('fgD', s(15, -0.1)); fade('mchD', s(15, -0.1));
   K.cam(S(15), S(15, 0.8), [4700, 260, 5560, 760], 'right');
   show('rowD', s(15, 0.1));
   E.onFrame((t) => { if (t < s(15)) return; const u = (t - s(15)) * 60; for (let i = 0; i < 4; i++) { let x = DX - 200 + i * 190 + u, y = DY + 170, rot = 0; if (i === 2 && t > s(15, 1.3)) { const v = Math.min(1, (t - s(15, 1.3)) / 0.6), ev = 1 - Math.pow(1 - v, 3); x = DX - 200 + i * 190 + 1.3 * 60 + ev * 60; y -= ev * 260; rot = -40 * ev; } $('rw' + i).setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})`); } });
@@ -176,10 +176,10 @@ window.buildAll = function () {
     ${P(`M${GX0} ${gy(12)} V${GY0} H${gx(32)}`, { w: 9 })}
     <rect id="bandE" x="${GX0}" y="${f1(gy(-1))}" width="${30 * PXM}" height="${f1(gy(-5) - gy(-1))}" fill="${C.light}"/>
     ${P(`M${GX0} ${f1(gy(-18))} H${gx(31)}`, { w: 6, dash: '2 14', id: 'm18' })}
-    <g id="m18t">${T(gx(31) + 16, gy(-18) + 14, '-18℃', 40, { w: 900, num: 1, a: 'start' })}</g>
+    <g id="m18t">${T(gx(31) + 16, gy(-18) + 18, '-18℃', 56, { w: 900, num: 1, a: 'start' })}</g>
     ${P(`M${gx(30)} ${GY0 - 14} V${GY0 + 14}`, { w: 8 })}
-    ${T(gx(30), GY0 + 64, '30 分钟', 36, { w: 900 })}${T(GX0, GY0 + 64, '0', 36, { w: 900, num: 1 })}
-    ${T(GX0 - 20, gy(0) + 12, '0℃', 34, { w: 900, num: 1, a: 'end' })}
+    ${T(gx(30), GY0 + 76, '30 分钟', 52, { w: 900 })}${T(GX0, GY0 + 76, '0', 52, { w: 900, num: 1 })}
+    ${T(GX0 - 20, gy(0) + 18, '0℃', 52, { w: 900, num: 1, a: 'end' })}
     ${P(smooth(fast), { w: 12, col: ACC, id: 'cvE' })}
     ${G('dotE', fast[0][0], fast[0][1], `<circle r="18" fill="${ACC}"/>`)}</g>`);
   region('rE', [[s(16), s(18, 2.2)]]); region('rE2', [[s(18, 1.9), s(21, -0.3)]]);
@@ -226,9 +226,9 @@ window.buildAll = function () {
   // ============ G · 06 冷链 ============
   const HX = 11300, HY0 = 470;
   svg(`<g id="rG">
-    ${G('stG', HX - 420, HY0, `<path d="M-130 110 V-50 L0 -130 L130 -50 V110 Z" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${flake(40, 8)}${T(0, 190, '冷库', 36, { w: 900 })}`)}
-    ${G('trG', HX, HY0, `<rect x="-150" y="-90" width="200" height="150" rx="14" fill="none" stroke="${INK}" stroke-width="${SW}"/><path d="M50 -40 H110 L150 10 V60 H50 Z" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/><circle cx="-90" cy="80" r="26" fill="${BG}" stroke="${INK}" stroke-width="9"/><circle cx="100" cy="80" r="26" fill="${BG}" stroke="${INK}" stroke-width="9"/>${T(0, 190, '运输', 36, { w: 900 })}`)}
-    ${G('frG', HX + 420, HY0, `<rect x="-130" y="-120" width="260" height="230" rx="16" fill="none" stroke="${INK}" stroke-width="${SW}"/>${P('M-130 -40 H130', { w: 8 })}${[-60, 0, 60].map((dx) => `<g transform="translate(${dx} 40)">${dump(48, { pleats: false, sw: 5 })}</g>`).join('')}${T(0, 190, '上架', 36, { w: 900 })}`)}
+    ${G('stG', HX - 420, HY0, `<path d="M-130 110 V-50 L0 -130 L130 -50 V110 Z" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${flake(40, 8)}${T(0, 200, '冷库', 54, { w: 900 })}`)}
+    ${G('trG', HX, HY0, `<rect x="-150" y="-90" width="200" height="150" rx="14" fill="none" stroke="${INK}" stroke-width="${SW}"/><path d="M50 -40 H110 L150 10 V60 H50 Z" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/><circle cx="-90" cy="80" r="26" fill="${BG}" stroke="${INK}" stroke-width="9"/><circle cx="100" cy="80" r="26" fill="${BG}" stroke="${INK}" stroke-width="9"/>${T(0, 200, '运输', 54, { w: 900 })}`)}
+    ${G('frG', HX + 420, HY0, `<rect x="-130" y="-120" width="260" height="230" rx="16" fill="none" stroke="${INK}" stroke-width="${SW}"/>${P('M-130 -40 H130', { w: 8 })}${[-60, 0, 60].map((dx) => `<g transform="translate(${dx} 40)">${dump(48, { pleats: false, sw: 5 })}</g>`).join('')}${T(0, 200, '上架', 54, { w: 900 })}`)}
     ${P(`M${HX - 260} ${HY0 - 10} h80 m-24 -24 l24 24 l-24 24 M${HX + 180} ${HY0 - 10} h80 m-24 -24 l24 24 l-24 24`, { w: 9, id: 'arG' })}
     ${G('m18G', HX, HY0 - 280, T(0, 0, '-18℃', 90, { w: 900, num: 1, col: ACC }))}</g>`);
   region('rG', [[s(23), s(25, -0.4)]]);
@@ -263,11 +263,11 @@ window.buildAll = function () {
   svg(`<g id="rH2">
     <rect x="${QX}" y="${f1(qy(-1))}" width="${QW}" height="${f1(qy(-5) - qy(-1))}" fill="${C.light}"/>
     ${P(`M${QX} ${qy(7)} V${qy(-12)} H${QX + QW + 30}`, { w: 9 })}
-    ${T(QX - 20, qy(-1) + 12, '-1℃', 34, { w: 900, num: 1, a: 'end' })}${T(QX - 20, qy(-5) + 12, '-5℃', 34, { w: 900, num: 1, a: 'end' })}
-    ${T(QX + QW + 30, qy(-12) + 56, '时间', 32, { w: 900, a: 'end' })}
+    ${T(QX - 20, qy(-1) + 16, '-1℃', 50, { w: 900, num: 1, a: 'end' })}${T(QX - 20, qy(-5) + 16, '-5℃', 50, { w: 900, num: 1, a: 'end' })}
+    ${T(QX + QW + 30, qy(-12) + 66, '时间', 46, { w: 900, a: 'end' })}
     ${P(smooth(slowQ), { w: 10, id: 'slQ', draw: 1, dash: '2 18' })}
     ${P(smooth(fastQ), { w: 12, col: ACC, id: 'faQ', draw: 1 })}
-    <g id="lbQ">${T(QX + 640, qy(-2.2) - 30, '慢', 44, { w: 900 })}${T(QX + 330, qy(-9) + 70, '快', 44, { w: 900, col: ACC })}</g></g>`);
+    <g id="lbQ">${T(QX + 640, qy(-2.2) - 40, '慢', 64, { w: 900 })}${T(QX + 330, qy(-9) + 90, '快', 64, { w: 900, col: ACC })}</g></g>`);
   region('rH2', [[s(27, -0.2), s(28, -0.3)]]);
   ['lbQ'].forEach(hide);
   K.cut(S(27, -0.1), [QX - 120, RY - 260, QX + QW + 60, RY + 280], 'right');
@@ -304,14 +304,14 @@ window.buildAll = function () {
   // H5: liquid nitrogen vs ordinary quick-freezing: fewer cracked skins
   const LX = 6000;
   svg(`<g id="rH5">
-    ${G('lnH', LX - 260, RY - 40, `<path d="M-50 -170 V-60 L-130 120 Q-140 150 -110 150 H110 Q140 150 130 120 L50 -60 V-170" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${P('M-70 -170 H70', { w: SW })}${T(0, 230, '液氮', 40, { w: 900 })}`)}
-    ${G('dLN', LX + 120, RY - 120, dump(240))}
-    ${G('dTU', LX + 120, RY + 180, dump(240, { crack: 1, crackCol: INK }))}
-    <g id="lbH5">${T(LX + 300, RY - 110, '液氮', 40, { w: 900, a: 'start' })}${T(LX + 300, RY + 190, '普通速冻', 40, { w: 900, a: 'start' })}</g>
-    ${G('okH5', LX + 120, RY - 290, `<circle r="40" fill="${ACC}"/>${P('M-18 2 L-5 15 L20 -14', { w: 9, col: BG })}`)}</g>`);
+    ${G('lnH', LX - 260, RY - 40, `<path d="M-50 -170 V-60 L-130 120 Q-140 150 -110 150 H110 Q140 150 130 120 L50 -60 V-170" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${P('M-70 -170 H70', { w: SW })}`)}
+    ${G('dLN', LX + 120, RY - 110, dump(280))}
+    ${G('dTU', LX + 120, RY + 210, dump(280, { crack: 1, crackCol: INK }))}
+    <g id="lbH5">${T(LX + 290, RY - 100, '液氮', 60, { w: 900, a: 'start' })}${T(LX + 290, RY + 220, '普通速冻', 60, { w: 900, a: 'start' })}</g>
+    ${G('okH5', LX + 120, RY - 300, `<circle r="40" fill="${ACC}"/>${P('M-18 2 L-5 15 L20 -14', { w: 9, col: BG })}`)}</g>`);
   region('rH5', [[s(31, -0.2), s(32, -0.3)]]);
   ['dLN', 'dTU', 'lbH5', 'okH5'].forEach(hide);
-  K.cut(S(31, -0.1), [LX - 460, RY - 380, LX + 560, RY + 340], 'right');
+  K.cut(S(31, -0.1), [LX - 420, RY - 380, LX + 560, RY + 360], 'right');
   pop('lnH', s(31, 0.2)); pop('dLN', s(31, 1.2)); pop('dTU', s(31, 1.6)); show('lbH5', s(31, 1.8)); pop('okH5', s(31, 2.6)); K.cue(K.k(s(31, 2.6)), 'pop', 0.5);
   say('h6', S(31), EE(31, 0.3), [{ t: '液氮急冻', size: 'M' }, { t: '冻裂更少', size: 'L', col: 'acc' }], { stagger: 1.1 });
   // H6: the conclusion
@@ -322,7 +322,6 @@ window.buildAll = function () {
   ['wvZ0', 'wvZ1', 'wvZ2'].forEach((id, i) => drawIn(id, s(32, 0.4 + i * 0.15), 0.9));
   const c4 = K.char('c4', ZX + 300, RY + 200, 50); hide('c4'); show('c4', s(32, 0.2)); c4.face(S(32, 1.0), 'happy').emo(S(32, 1.2), 'spark', 2);
   say('h7', S(32), EE(32, 0.6), [{ t: '不是冻得久', size: 'M', col: 'sub' }, { t: '是冻得快', size: 'XL', col: 'acc' }], { stagger: 1.4 });
-  K.shot(S(32));
   // share frame
   K.tr.dot(EE(32, 0.3), EE(32, 0.7), [ZX, RY]);
   K.share(EE(32, 0.7), S(33, 0.4), {
@@ -361,7 +360,6 @@ window.buildAll = function () {
   say('i1', S(34), EE(34, 0.4), [{ t: '硬邦邦', size: 'L' }, { t: '一个个分得开', size: 'M', col: 'acc' }], { stagger: 0.8 });
   pop('bgB', s(35, 0.3)); pop('wnI', s(35, 2.0)); K.cue(K.k(s(35, 2.0)), 'thud', 0.5);
   say('i2', S(35), EE(35, 0.4), [{ t: '有冰碴 粘成坨', size: 'L' }, { t: '可能化过又冻上', size: 'M', col: 'sub' }], { stagger: 1.4 });
-  K.shot(S(35));
   // freezer at home
   const JX = 10400;
   svg(`<g id="rJ">${G('fzJ', JX, RY, `<rect x="-180" y="-260" width="360" height="520" rx="26" fill="none" stroke="${INK}" stroke-width="${SW}"/>${P('M-180 -60 H180 M120 -200 V-120 M120 0 V80', { w: 9 })}<g transform="translate(-40 -160)">${flake(46, 8, ACC)}</g>`)}</g>`);
