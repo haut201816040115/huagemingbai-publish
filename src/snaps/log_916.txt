@@ -17,5 +17,4 @@ say h1: on screen 1.1 s < 3 s
 say "h1" visible 2.0 beats < 2.4
 say h4: on screen 2.4 s < 3 s
 say i0: on screen 1.8 s < 3 s
-shot at 119.0 s holds 0.1 s < 3 s
 shot at 128.0 s holds 2.3 s < 3 s
