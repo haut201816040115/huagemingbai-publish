@@ -71,7 +71,7 @@ def load_env() -> dict:
                 continue
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
-    for k in ("GITHUB_TOKEN", "GITHUB_REPO", "MACHINE_NAME", "BROWSER_CHANNEL", "PROFILE_DIR"):
+    for k in ("GITHUB_TOKEN", "GITHUB_REPO", "MACHINE_NAME", "BROWSER_CHANNEL", "PROFILE_DIR", "HEADLESS"):
         if os.environ.get(k):
             env[k] = os.environ[k]
     env.setdefault("GITHUB_REPO", "haut201816040115/huagemingbai-publish")
@@ -305,7 +305,9 @@ class NeedHuman(Exception):
 def open_browser(pw, env: dict):
     kw = dict(
         user_data_dir=env["PROFILE_DIR"],
-        headless=False,
+        # 默认有界面（扫码、看进度方便，也更不容易被抖音风控）。
+        # Linux 云电脑没有桌面时可以在 .env 里写 HEADLESS=1，扫码改看 logs/login-qr.png。
+        headless=str(env.get("HEADLESS", "")).lower() in ("1", "true", "yes"),
         locale="zh-CN",
         timezone_id="Asia/Shanghai",
         viewport={"width": 1440, "height": 900},
@@ -346,18 +348,40 @@ def upload_input(page):
     return None
 
 
+QR_SHOT: Path | None = None   # 扫码时的页面截图，main() 里设成 logs/login-qr.png
+
+
+def save_qr(page) -> None:
+    """把登录页截图存下来，没有桌面或远程看不到窗口时，把这张图给主人扫。"""
+    if not QR_SHOT:
+        return
+    try:
+        tab = page.get_by_text("扫码登录", exact=True).first
+        if tab.count() and tab.is_visible():
+            tab.click(timeout=3000)
+            page.wait_for_timeout(1500)
+        page.screenshot(path=str(QR_SHOT))
+    except Exception:
+        pass
+
+
 def ensure_login(page, on_need=None) -> None:
     """打开上传页；没登录就等主人扫码，最多 10 分钟。"""
     page.goto(UPLOAD_URL, wait_until="domcontentloaded", timeout=90000)
     page.wait_for_timeout(4000)
     if upload_input(page) and not is_login_page(page):
         return
-    log.warning("需要扫码登录：请在弹出的浏览器窗口里用抖音 App 扫码")
+    save_qr(page)
+    log.warning("需要扫码登录：请在浏览器窗口里用抖音 App 扫码，或扫截图 %s", QR_SHOT)
     if on_need:
         on_need("需要扫码登录")
     deadline = time.time() + WAIT_HUMAN
+    last_shot = time.time()
     while time.time() < deadline:
         page.wait_for_timeout(3000)
+        if time.time() - last_shot > 20 and is_login_page(page):
+            save_qr(page)   # 二维码会过期刷新，截图跟着更新
+            last_shot = time.time()
         if "creator.douyin.com/creator-micro" in page.url and not is_login_page(page):
             page.goto(UPLOAD_URL, wait_until="domcontentloaded", timeout=90000)
             page.wait_for_timeout(4000)
@@ -784,7 +808,10 @@ def dry_run(env: dict, job: Job) -> None:
             print("发布：", f"定时 {job.publish_time:%Y-%m-%d %H:%M}" if mode == "schedule" else "立即")
             print("核对：", "全部一致" if not bad else "；".join(bad))
             print("截图：", shot)
-            input("请在浏览器里检查，看完按回车关闭窗口（不会发布）……")
+            if sys.stdin is not None and sys.stdin.isatty():
+                input("请在浏览器里检查，看完按回车关闭窗口（不会发布）……")
+            else:   # 由 AI 助手或脚本调用时没有终端：看截图检查，保留窗口 KEEP_OPEN 秒
+                page.wait_for_timeout(int(os.environ.get("KEEP_OPEN", "60")) * 1000)
         finally:
             ctx.close()
 
@@ -802,6 +829,8 @@ def main() -> None:
     env = load_env()
     home = Path(env["HOME"])
     setup_logging(home)
+    global QR_SHOT
+    QR_SHOT = home / "logs" / "login-qr.png"
 
     if a.login:
         from playwright.sync_api import sync_playwright
@@ -810,6 +839,10 @@ def main() -> None:
             try:
                 ensure_login(page)
                 print("已登录抖音创作者中心，登录状态保存在", env["PROFILE_DIR"])
+                try:
+                    QR_SHOT.unlink()
+                except FileNotFoundError:
+                    pass
             finally:
                 ctx.close()
         return

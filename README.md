@@ -92,10 +92,10 @@ publish_time: "YYYY-MM-DD HH:MM"   # 留空表示马上发
 
 1. **制作**：每一期在单独的分支上做，系列的源文件和渲染脚本放在分支的 `douyin/` 下（第 1 期在 `claude/douyin-paigemingbai`）。配音和配乐沿用「话个明白」：合成配音工作流读 `douyin/epNN/逐字稿.txt`。
 2. **触发发布**：确认要发以后，才把这一期的文件推到分支的 `release/douyin-<三位期数>-<英文名>/`（如 `release/douyin-001-taiyang/`）。没确认之前不要建这个目录，脚本看到它就会发。
-3. **本地脚本**：`douyin/publisher/douyin_publish.py` 由 Windows 计划任务每 5 分钟运行一次。它扫描各分支的 `release/douyin-*/`，没有 Release 的就建一个同名 tag 的 prerelease；再逐个处理 prerelease 的 `douyin-*` Release，从 tag 下载文件，用保存了登录状态的浏览器上传、填写、点「发布」。
+3. **本地脚本**：`douyin/publisher/douyin_publish.py` 在装视频号脚本的那台电脑上每 5 分钟运行一次（Windows 计划任务或 cron）。它扫描各分支的 `release/douyin-*/`，没有 Release 的就建一个同名 tag 的 prerelease；再逐个处理 prerelease 的 `douyin-*` Release，从 tag 下载文件，用保存了登录状态的浏览器上传、填写、点「发布」。
 4. **结果**：正文依次追加「待发布」「发布中」「已发布 | 定时或立即」，成功后 Release 改成正式版。出问题会写「需要扫码登录」「需要短信验证」「发布失败 | 原因」或「需要人工确认」，同一期失败 3 次后不再重试。
 
-安装步骤和可以直接交给 Codex / ChatGPT 的安装提示词见 [`douyin/publisher/README.md`](douyin/publisher/README.md)。
+安装步骤和可以直接交给 Muse 的安装提示词见 [`douyin/publisher/README.md`](douyin/publisher/README.md)。
 
 ### 抖音 `publish.yaml`
 
