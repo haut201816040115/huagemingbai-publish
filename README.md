@@ -107,7 +107,7 @@ video: video.mp4
 cover_vertical: cover_3x4.png       # 竖封面 3:4
 cover_horizontal: cover_4x3.png     # 横封面 4:3，可省略
 collection: ""                       # 合集名，要先在抖音里建好；留空不加
-ai_declaration: true                 # 勾选「内容由AI生成」自主声明（配音是 AI 合成的，按平台要求标注）
+ai_declaration: false                # 默认不选自主声明；写 true 才勾选「内容由AI生成」
 publish_time: "YYYY-MM-DD HH:MM"     # 北京时间；留空表示马上发
 ```
 

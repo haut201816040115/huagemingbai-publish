@@ -8,7 +8,7 @@
    tag 为 douyin-<期数>-<名字> 的 prerelease Release，记一行「待发布」。
 3. 对每个 prerelease 的 douyin-* Release：下载文件，打开抖音创作者中心
    （有界面的浏览器，登录状态存在本机），填标题、简介、话题、封面、合集、
-   「内容由AI生成」声明和定时时间，点「发布」。
+   定时时间（publish.yaml 里 ai_declaration: true 时才选「内容由AI生成」声明），点「发布」。
 4. 结果写回 Release 正文；成功后把 Release 改成正式版（非 prerelease）。
 
 页面操作参考了 MIT 许可的 social-auto-upload（github.com/dreammis/social-auto-upload）
@@ -260,7 +260,7 @@ class Job:
         self.cover_v = folder / cv if cv else None
         self.cover_h = folder / ch if ch else None
         self.collection = str(meta.get("collection") or "").strip()
-        self.ai = bool(meta.get("ai_declaration", True))
+        self.ai = bool(meta.get("ai_declaration", False))   # 默认不声明，主人 2026-12-22 定
         self.declaration = "内容由AI生成" if self.ai else ""
         pt = str(meta.get("publish_time") or "").strip()
         self.publish_time = (dt.datetime.strptime(pt, "%Y-%m-%d %H:%M").replace(tzinfo=TZ)

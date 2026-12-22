@@ -46,7 +46,7 @@ sample/publish.yaml、sample/video.mp4、sample/cover_3x4.png、sample/cover_4x3
 3. 在 DouyinPublisher 里建虚拟环境 .venv（Python 3.10 以上），pip install -r requirements.txt，然后 python -m playwright install chromium（Linux 上用 python -m playwright install --with-deps chromium，并确认装了中文字体，比如 fonts-noto-cjk，不然截图里的中文是方块）。
 4. 运行 douyin_publish.py --check（用 .venv 里的 python），应该看到「令牌能读到仓库」。
 5. 运行 douyin_publish.py --login，它会打开抖音创作者中心的登录页。如果我能看到浏览器窗口，就让我在窗口里扫；看不到的话，把 logs/login-qr.png 这张截图发给我，我用抖音 App 扫。二维码过期后截图会自动更新，隔一两分钟发我最新的一张。等命令打印「已登录抖音创作者中心」再继续。抖音如果要短信或身份验证，停下来让我自己处理，不要代填验证码。
-6. 运行 douyin_publish.py --dry-run --local sample。它会上传 6 秒的测试样片，填好标题、简介、话题、竖横封面和「内容由AI生成」声明，但不会点「发布」。完成后把它打印出来的截图（logs/dryrun-*.png）和「核对」那一行发给我看。
+6. 运行 douyin_publish.py --dry-run --local sample。它会上传 6 秒的测试样片，填好标题、简介、话题和竖横封面（不选自主声明），但不会点「发布」。完成后把它打印出来的截图（logs/dryrun-*.png）和「核对」那一行发给我看。
    如果中途哪一步报错（抖音改了页面），请看 logs/douyin.log 和失败截图找原因，只改 douyin_publish.py 里对应的页面选择器，改完再试；把改动另存成 logs/selector-fix.diff，告诉我改了哪里。绝对不要为了测试点「发布」。
 7. 我确认试填没问题以后，再配定时任务：每 5 分钟在 DouyinPublisher 文件夹里运行一次 「.venv 里的 python douyin_publish.py --once」，方式和视频号的定时任务一样（如果视频号需要 DISPLAY 之类的环境变量，这里也照抄）。Windows 可以直接运行 install_task.ps1；Linux 的 cron 例子：*/5 * * * * cd ~/DouyinPublisher && .venv/bin/python douyin_publish.py --once >/dev/null 2>&1。在我确认之前不要配。
 

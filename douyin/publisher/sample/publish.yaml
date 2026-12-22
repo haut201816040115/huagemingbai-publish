@@ -6,5 +6,5 @@ video: video.mp4
 cover_vertical: cover_3x4.png
 cover_horizontal: cover_4x3.png
 collection: ""
-ai_declaration: true
+ai_declaration: false
 publish_time: ""
