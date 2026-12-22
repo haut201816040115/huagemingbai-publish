@@ -10,7 +10,7 @@ def make(Wc, Hc, path, horiz=False):
     oy = (Hc - 1440) / 2 if (not horiz and Hc > 1440) else 0
     # tag
     ep1.circle(c, 74, oy + 72, 9, ep1.C_ACC)
-    pm, _ = ep1.text_sprite(('用光 01',), 30, bold=True)
+    pm, _ = ep1.text_sprite(('拍个明白 · 用光 01',), 30, bold=True)
     ep1.paint_sprite(c, pm, 94, oy + 50)
     if not horiz:
         pm, (w, h) = ep1.text_sprite(('硬光？',), 330, maxw=950)
