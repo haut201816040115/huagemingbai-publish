@@ -58,6 +58,7 @@ sample/publish.yaml、sample/video.mp4、sample/cover_3x4.png、sample/cover_4x3
 
 ## 装好以后
 
+- 抖音默认每天 20:00 发：publish.yaml 里写 `publish_time: "当天日期 20:00"`。离 20:00 不到 2 小时才推上来的，脚本等到 20:00 立即发布，这时云电脑要开着。
 - 制作任务在你说「发」以后，把这一期的 `video.mp4`、封面和 `publish.yaml` 推到 `release/douyin-<三位期数>-<英文名>/`，几分钟内脚本会建 Release 并发布。
 - Release 正文会依次出现「待发布」「发布中」「已发布 | 定时/立即」，出问题会写「需要扫码登录」「需要短信验证」「发布失败 | 原因」或「需要人工确认」。看到需要扫码或验证，在云电脑的浏览器窗口里处理，或者扫 `logs/login-qr.png`。
 - 同一期失败 3 次后不再自动重试。

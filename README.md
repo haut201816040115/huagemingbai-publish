@@ -108,7 +108,7 @@ cover_vertical: cover_3x4.png       # 竖封面 3:4
 cover_horizontal: cover_4x3.png     # 横封面 4:3，可省略
 collection: ""                       # 合集名，要先在抖音里建好；留空不加
 ai_declaration: false                # 默认不选自主声明；写 true 才勾选「内容由AI生成」
-publish_time: "YYYY-MM-DD HH:MM"     # 北京时间；留空表示马上发
+publish_time: "YYYY-MM-DD 20:00"     # 北京时间；抖音默认每天 20:00 发，写 now 或留空表示马上发
 ```
 
 抖音只能定时到 2 小时后至 14 天内：时间不到 2 小时的，脚本等到点后立即发布；超过 14 天的先等着。所以定时发布要求那台电脑到时候开着、已登录。
