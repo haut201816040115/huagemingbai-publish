@@ -13,7 +13,7 @@ description: "制作「话个明白」带旁白和字幕的科普动画：A+「�
 
 ## 每期交付
 
-1. **两个版本：** 横版 1920×1080 和竖版 1080×1920，两版同一条旁白、同样时长。时长按逐字稿定，见下面「时长」。BGM 是 We Never Remix（`audio/remix.mp3`），按「BGM 跟着旁白的长度」拼到成片时长，压在旁白下面。
+1. **两个版本：** 横版 1920×1080 和竖版 1080×1920，两版同一条旁白、同样时长。时长按逐字稿定，见下面「时长」。BGM 是 We Never Remix（私有仓库 huagemingbai-assets 的 `audio/remix.mp3`，见「Kit」一节），按「BGM 跟着旁白的长度」拼到成片时长，压在旁白下面。
 2. **原画质切片：** 交付的是原画质母版：无损出帧，最后只做一次接近无损的编码（crf 5）。每个版本切成每段小于 30 MiB 的若干段，命名为 `<视频名>_横版_原画质_第N段.mp4` 和 `<视频名>_竖版_原画质_第N段.mp4`，用 SendUserFile 逐段发送。一律按母版标准出，一般每版 2 段（延长版按大小更多）：之前有一版 1080p 成片只有 20 多 MiB、没有切片，被当成了压缩版。
 3. **封面：** 按 renji-cover-system 出 3:4、4:3、16:9 三个比例。定稿前先说明配色理由（按内容选色，情绪优先于栏目）。
 4. **发布文案（抖音和 B站各一套）：** 标题、简介、标签、B站分区「知识→科学科普」、章节时间戳、参考来源。标题和封面钩子按 renji-hit-formula 出 3 个版本，账号主人挑定后再写进发布信息。真诚的评论问题写在简介末尾或置顶评论里。
@@ -160,7 +160,7 @@ description: "制作「话个明白」带旁白和字幕的科普动画：A+「�
 - 用 Artifact 的 read 操作，从「话个明白动画系统」页面（https://claude.ai/artifact/DbUkvK1LHcu6BijzhZ1uEj）取回套件：`paths` 填 `["kit/engine.js","kit/kit.js","kit/kit.css","kit/render.js","kit/snap.js","kit/sfx.py","kit/split.py","kit/sheet.py","kit/build.sh","kit/extend_bgm.py","kit/template/index.html","kit/template/timeline.js"]`，`out_dir` 设为 `/home/claude/work`，文件会落在 `/home/claude/work/kit/`。
 - 如果读取失败，请用户把「动画套件_kit.zip」作为附件发过来。
 - 改了套件以后，要把改动重新发布到这个页面，保持页面上的版本最新。
-- BGM 随本 skill 一起保存，在 skill 目录（加载 skill 时显示的 Base directory）下的 `audio/remix.mp3`（We Never Remix，189.84 秒，48 kHz 立体声，2026-12-04 存入）。新会话里先复制到套件找得到的位置：`mkdir -p /home/claude/work/audio && cp "<skill目录>/audio/remix.mp3" /home/claude/work/audio/remix.mp3`。不要再让账号主人重新上传；只有 skill 目录里确实没有这个文件时，才请他附上。
+- BGM（We Never Remix，189.84 秒，48 kHz 立体声）放在私有仓库 `haut201816040115/huagemingbai-assets` 的 `audio/remix.mp3`。发布仓库 huagemingbai-publish 是公开的，**不要把这首歌复制或提交进发布仓库的任何分支（包括 `src/audio/`）**；渲染工作流混音时会用 Secret `ASSETS_TOKEN` 自己去素材仓库取。本地做片时，先把素材仓库加到会话里并克隆，再复制到套件找得到的位置：`mkdir -p /home/claude/work/audio && cp <素材仓库>/audio/remix.mp3 /home/claude/work/audio/remix.mp3`。只有素材仓库取不到时，才请账号主人附上。
 
 **环境：** 2 个 CPU，Playwright 加上 `/opt/pw-browsers/chromium`。字体用 Noto Sans CJK SC 和 Inter Display；如果 `fc-list` 里没有，就安装 `fonts-noto-cjk` 和 `fonts-inter`。
 

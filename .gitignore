@@ -1,0 +1,6 @@
+# BGM 等素材放在私有仓库 huagemingbai-assets，不进本（公开）仓库
+src/audio/
+**/remix.mp3
+.assets/
+__pycache__/
+*.pyc

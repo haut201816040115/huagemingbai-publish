@@ -1,11 +1,12 @@
 name: 渲染成片
 
-# 一期的源文件在分支的 src/ 下：src/kit（动画套件）、src/audio/remix.mp3、src/ep（index.html、timeline.js、build.json）、
+# 一期的源文件在分支的 src/ 下：src/kit（动画套件）、src/ep（index.html、timeline.js、build.json）、
 # src/vo（「合成配音」的结果）、src/cover（可选，cover.html）。
 # mode=snap：横竖两版按 times 抽帧（带安全区参考线），拼联系表，连同封面提交到 src/snaps/，用来检查。
 # mode=full：分块渲染两版（90fps → 三帧合成 30fps 运动模糊），混音（旁白在前、BGM 压低、音效），
 #            切成每段小于 30 MiB 的原画质切片：横版进 episode/（投稿用），竖版进 deliver/。
 # mode=mux：只重新混音和编码，复用 reuse_run 那次 full 渲染好的画面。
+# BGM 不放在本仓库：混音时用 Secret ASSETS_TOKEN 从私有仓库 huagemingbai-assets 取 audio/remix.mp3。
 # 这一步不会投稿。
 on:
   workflow_dispatch:
@@ -172,6 +173,17 @@ jobs:
       - run: |
           pip install -q numpy
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 检查 ASSETS_TOKEN
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: test -n "$ASSETS_TOKEN" || { echo "::error::没有设置 Secret：ASSETS_TOKEN（只读私有仓库 huagemingbai-assets 的细粒度 token）"; exit 1; }
+      - name: 取 BGM（私有素材仓库）
+        uses: actions/checkout@v4
+        with:
+          repository: haut201816040115/huagemingbai-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: .assets
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
@@ -184,7 +196,7 @@ jobs:
           set -e
           CH="$RUNNER_TEMP/ch"; O="$RUNNER_TEMP/o"; mkdir -p "$O"; ls -la "$CH"
           read NAME DUR ORDER BGMVOL SFXVOL < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b['bgm_order'],b.get('bgm_vol',0.3),b.get('sfx_vol',0.35))")
-          python3 src/kit/extend_bgm.py src/audio/remix.mp3 "$O/bgm.wav" "$ORDER"
+          python3 src/kit/extend_bgm.py .assets/audio/remix.mp3 "$O/bgm.wav" "$ORDER"
           python3 src/kit/sfx.py "$CH/cues.json" $DUR "$O/sfx.wav"
           FADE=$(python3 -c "print(max(0,$DUR-2.8))")
           ffmpeg -v error -y -i src/vo/vo.wav -i "$O/bgm.wav" -i "$O/sfx.wav" -filter_complex \

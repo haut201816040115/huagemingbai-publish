@@ -1,0 +1,37 @@
+name: 一次性清理：标签指向新历史、删坏扶梯样片分支
+
+# 2026-12-22 从历史里清掉 BGM 后，标签还指着旧提交（里面有那首歌）。
+# 这个工作流只需手动运行一次：把 5 个 shipin-* 标签改指到清理后的同一期提交，并删除不投稿的样片分支。
+# 跑完后可以删掉本文件。旧历史完整备份在私有仓库 huagemingbai-publish-backup。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  retag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 更新标签
+        run: |
+          set -e
+          git push --force origin 3bec525696ab5a3c8b73e1b89c550bf2b718eb5a:refs/tags/shipin-001-xuebing
+          git push --force origin 8035ac9ce54284970032c3abb35404892cddea2b:refs/tags/shipin-002-pingguotang
+          git push --force origin 754a1d80fd12751806a84438115a0b168957185c:refs/tags/shipin-003-nuanbaobao
+          git push --force origin 35816eeb9fdb33d322f1991e9d8b526a54e3bebe:refs/tags/shipin-004-sudongjiaozi
+          git push --force origin 204071ba45e635d5fcc4eedabff420f61c898bdd:refs/tags/shipin-005-dongli
+      - name: 删除样片分支
+        run: git push origin --delete ep-20261216-broken-escalator || echo "::warning::分支已不存在"
+      - name: 核对
+        run: |
+          git fetch --force --tags origin
+          for t in $(git tag -l 'shipin-*'); do
+            n=$(git ls-tree -r --name-only "$t" | grep -c 'remix.mp3' || true)
+            echo "$t -> $(git rev-parse --short "$t^{commit}")，含歌曲文件 $n 个"
+            test "$n" = 0
+          done
