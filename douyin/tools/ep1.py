@@ -162,7 +162,7 @@ class Say:
             paint_sprite(ctx, L['pm'], L['x'], L['y'] + dy, 1.0, clip=(L['x'] - 10, L['y'] - 6, L['w'] + 40, L['h'] + 12))
 
 # ---------------------------------------------------------------- 3D panel
-PX, PY, PW, PH = 64, 760, 836, 700
+PX, PY, PW, PH = 64, 640, 836, 700
 NEAR = 4.0
 FAR = 12.0
 T_NEAR = np.array([-1.01, 1.465, -0.169])
@@ -177,6 +177,8 @@ def panel(key):
     dist, R, scale, tx, ty, tz = key
     img, alpha, lsc = S3.render(PW, PH, dist, R, target=(tx, ty, tz), scale=scale)
     rgb = np.clip(img, 0, 1)
+    yy = np.arange(PH)[:, None]
+    alpha = alpha * np.clip((PY + PH - 90 - (PY + yy)) / 140.0, 0, 1) ** 1.5
     a = alpha[..., None]
     pm = np.empty((PH, PW, 4), np.uint8)
     pm[..., 0] = (rgb[..., 2] * a[..., 0] * 255).astype(np.uint8)
@@ -271,10 +273,10 @@ def pop_scale(t, t0, d=0.4):
     return ease_out_back_soft(clamp((t - t0) / d))
 
 # ---------------------------------------------------------------- scene 2: pea diagram
-EYE = (120, 1110)
-PEA = (330, 1110)
+EYE = (120, 1010)
+PEA = (330, 1010)
 PEA_R = 10
-SUN = (790, 1110)
+SUN = (790, 1010)
 SUN_R = PEA_R * (SUN[0] - EYE[0]) / (PEA[0] - EYE[0])
 
 def draw_eye(ctx, x, y, s, a):
@@ -355,7 +357,7 @@ def icon_window(ctx, t, t0, a):
     s = pop_scale(t, t0)
     if s <= 0 or a <= 0:
         return
-    cx, cy = 300, 1140
+    cx, cy = 300, 1010
     ctx.save()
     ctx.translate(cx, cy); ctx.scale(s, s)
     ctx.set_line_width(8); set_col(ctx, C_ACC, a)
@@ -365,7 +367,7 @@ def icon_window(ctx, t, t0, a):
     ctx.restore()
     # person moves toward window
     p = prog(t, t0 + 0.6, 1.0)
-    person(ctx, 700 - 230 * p, 1100, 1.0, a)
+    person(ctx, 700 - 230 * p, 970, 1.0, a)
 
 def icon_wall(ctx, t, t0, a):
     s = pop_scale(t, t0)
@@ -373,31 +375,31 @@ def icon_wall(ctx, t, t0, a):
         return
     ctx.save()
     set_col(ctx, C_ACC, a)
-    ctx.rectangle(150, 1140 - 260 * s, 210, 380 * s)
+    ctx.rectangle(150, 1020 - 260 * s, 210, 380 * s)
     ctx.fill()
     ctx.restore()
     # sun rays hitting the wall
     for i in range(3):
         p = prog(t, t0 + 0.2 + 0.1 * i, 0.5, ease_out_cubic)
-        line(ctx, 120 - 0, 820 + i * 70, 150, 900 + i * 70, p, 5, C_SUB, a)
-    person(ctx, 620, 1120, 1.0, a)
+        line(ctx, 120 - 0, 700 + i * 70, 150, 780 + i * 70, p, 5, C_SUB, a)
+    person(ctx, 620, 1000, 1.0, a)
     # bounce arrows
     for i in range(3):
         p = prog(t, t0 + 0.6 + 0.1 * i, 0.5, ease_out_cubic)
-        line(ctx, 375, 1040 + i * 60, 545, 1080 + i * 20, p, 5, C_INK, a, dash=None)
+        line(ctx, 375, 920 + i * 60, 545, 960 + i * 20, p, 5, C_INK, a, dash=None)
 
 def icon_cloud(ctx, t, t0, a):
     s = pop_scale(t, t0)
     if s <= 0 or a <= 0:
         return
     ctx.save()
-    ctx.translate(480, 990); ctx.scale(s, s)
+    ctx.translate(480, 960); ctx.scale(s, s)
     set_col(ctx, C_ACC, a)
     for (x, y, r) in ((-250, 30, 90), (-120, -30, 130), (40, -50, 150), (200, 0, 110), (320, 40, 70)):
         ctx.arc(x, y, r, 0, 2 * math.pi); ctx.fill()
     ctx.rectangle(-250, 30, 570, 90); ctx.fill()
     ctx.restore()
-    person(ctx, 480, 1300, 1.0, a)
+    person(ctx, 480, 1150, 1.0, a)
 
 # ---------------------------------------------------------------- background circles
 def draw_bg(ctx, t):
@@ -426,11 +428,11 @@ SAYS = [
     Say(47, 54.5, [("光源变大", 'M'), ("影子边缘变*柔*", 'L', 48.5)], y=360),
     Say(56, 63.5, [("同一盏灯拉远", 'M'), ("在它眼里又变小", 'M', 57.2), ("影子又*硬*了", 'L', 58.5)], y=300),
     # rule
-    Say(64.5, 78.5, [("越大", 'XL'), ("越近", 'XL', 66.5), ("越*柔*", 'XL', 68.5), ("（相对被拍的人）", 'S', 71)], y=560, align='center'),
+    Say(64.5, 78.5, [("越大", 'XL'), ("越近", 'XL', 66.5), ("越*柔*", 'XL', 68.5)], y=400, align='center'),
     # tips
-    Say(80, 85.5, [("*1* 让人离窗户近一点", 'L'), ("大窗户就是大光源", 'S', 81.5)], y=420),
-    Say(86, 91.5, [("*2* 找一面被晒亮的白墙", 'L'), ("太阳打在墙上，墙替你变成大光源", 'S', 87.5)], y=420),
-    Say(92, 97.5, [("*3* 阴天别躲", 'L'), ("整片云就是一个天那么大的柔光箱", 'S', 93.5)], y=420),
+    Say(80, 85.5, [("*1* 让人离窗户近一点", 'L')], y=420),
+    Say(86, 91.5, [("*2* 找一面被晒亮的白墙", 'L')], y=420),
+    Say(92, 97.5, [("*3* 阴天别躲", 'L'), ("整片云 = 柔光箱", 'M', 93.5)], y=420),
     # share
     Say(99, 109.5, [("光柔不柔", 'L'), ("不看灯有多大", 'M', 100.5), ("看它比*人*大多少", 'M', 101.5)], y=420),
 ]
@@ -442,18 +444,35 @@ def draw_share_motif(ctx, t):
         return
     s = pop_scale(t, B(102.5))
     # big accent light + small subject + soft shadow hint
-    circle(ctx, 300, 1130, 190 * s, C_ACC, a)
-    circle(ctx, 650, 1190, 80 * s, C_INK, a)
+    circle(ctx, 300, 1070, 190 * s, C_ACC, a)
+    circle(ctx, 650, 1130, 80 * s, C_INK, a)
     ctx.save()
     set_col(ctx, C_SUB, a * 0.6)
     ctx.scale(1, 0.25)
-    ctx.arc(700, 1290 / 0.25, 95 * s, 0, 2 * math.pi)
+    ctx.arc(700, 1230 / 0.25, 95 * s, 0, 2 * math.pi)
     ctx.fill()
     ctx.restore()
-    circle(ctx, 650, 1190, 80 * s, C_INK, a)
+    circle(ctx, 650, 1130, 80 * s, C_INK, a)
 
 def draw_rule_motif(ctx, t):
     pass
+
+VOJ = _json.load(open(os.path.join(_VO, 'vo.json')))
+SUBS = []
+for _i, _s in enumerate(VOJ['sentences']):
+    if _i == len(VOJ['sentences']) - 1:
+        continue  # share frame: no subtitles
+    off = VO_START[_i] - _s['s']
+    for _c in _s['subs']:
+        SUBS.append((_c['s'] + off, _c['e'] + off + 0.08, _c['t']))
+SUB_Y = 1300
+
+def draw_subs(ctx, t):
+    for a, b, txt in SUBS:
+        if a <= t < b:
+            pm, (w, h) = text_sprite((txt,), 48, bold=True)
+            op = min(clamp((t - a) / 0.08), clamp((b - t) / 0.08))
+            paint_sprite(ctx, pm, 482 - w / 2, SUB_Y, op)
 
 def frame(t, tq):
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
@@ -468,6 +487,7 @@ def frame(t, tq):
     draw_share_motif(ctx, t)
     for s in SAYS:
         s.draw(ctx, t)
+    draw_subs(ctx, t)
     # fade to black at the end
     fo = clamp((t - (DUR - 1.4)) / 1.2)
     if fo > 0:
