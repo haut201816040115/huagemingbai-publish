@@ -1,0 +1,10 @@
+# 试填用的样片，只给 --dry-run 用，不会被定时任务发布（不在 release/ 目录下）
+title: "测试视频，不要发布"
+description: "这是一条试填用的测试视频。"
+topics: [测试]
+video: video.mp4
+cover_vertical: cover_3x4.png
+cover_horizontal: cover_4x3.png
+collection: ""
+ai_declaration: false
+publish_time: ""
