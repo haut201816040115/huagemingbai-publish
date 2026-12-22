@@ -1,14 +1,14 @@
 name: 自检：从素材仓库取 BGM
 
 # 只检查渲染工作流混音那一步能不能用 ASSETS_TOKEN 取到 BGM 并拼出配乐。
-# 不渲染画面、不提交、不投稿。默认用第 5 期冻梨分支的套件和乐句顺序。
+# 不渲染画面、不提交、不投稿。默认用第 5 期冻梨（标签 shipin-005-dongli）的套件和乐句顺序。
 
 on:
   workflow_dispatch:
     inputs:
       episode:
-        description: "借用哪一期分支的 src/kit 和 build.json（只读）"
-        default: claude/project-thread-jyheyb
+        description: "借用哪一期的 src/kit 和 build.json（分支或标签，只读）"
+        default: shipin-005-dongli
 
 permissions:
   contents: read
