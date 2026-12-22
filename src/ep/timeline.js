@@ -165,7 +165,7 @@ window.buildAll = function () {
   K.cam(S(14, -0.1), S(14, 0.8), [340, RY - 380, 1300, RY + 360], 'right');
   K.tr.morph(S(14, -0.1), S(14, 0.8), 'pE', 'pH');
   show('c2', s(14, 0.6)); c2.face(S(14, 0.7), 'surprised').emo(S(14, 0.9), 'q', 2);
-  say('h0', S(14), EE(14, 0.4), [{ t: '为什么', size: 'M' }, { t: '会黑？', size: 'XL' }], { stagger: 0.5 });
+  say('h0', S(14), S(15, 0.9), [{ t: '为什么', size: 'M' }, { t: '会黑？', size: 'XL' }], { stagger: 0.5 });
   fade('c2', s(15, -0.3));
   // H2: water in cells → ice swells → cells burst
   const QX = 2100;
@@ -177,34 +177,35 @@ window.buildAll = function () {
   ['wdQ', 'icQ'].forEach(hide);
   K.cut(S(15, -0.1), [QX - 400, RY - 380, QX + 400, RY + 400], 'right');
   show('wdQ', s(15, 0.4), 0.1); for (let i = 0; i < 9; i++) pop('wq' + i, s(15, 0.4 + i * 0.08)); K.cue(K.k(s(15, 0.5)), 'drip', 0.5);
-  say('h1', S(15), EE(15, 0.3), [{ t: '梨里的水', size: 'M' }, { t: '装在细胞里', size: 'L' }], { stagger: 0.6 });
-  fade('wdQ', s(16, 0.3), 0.2); show('icQ', s(16, 0.3), 0.1); for (let i = 0; i < 9; i++) to($('iq' + i), s(16, 0.3), 1.0, { scale: [0.3, 1.35] }, 'outCubic');
+  say('h1', S(15, 1.0), EE(15, 0.4), [{ t: '梨里的水', size: 'M' }, { t: '装在细胞里', size: 'L' }], { stagger: 0.6 });
+  fade('wdQ', s(16, 0.3), 0.2); show('icQ', s(16, 0.3), 0.1); for (let i = 0; i < 9; i++) to($('iq' + i), s(16, 0.3), 1.0, { scale: [0.3, 1.1] }, 'outCubic');
   K.cue(K.k(s(16, 1.3)), 'thud', 0.5);
   E.onFrame((t) => { const torn = t > s(16, 1.3); for (let i = 0; i < 9; i++) $('cq' + i).setAttribute('stroke-dasharray', torn ? '44 28' : 'none'); });
   say('h2', S(16), EE(16, 0.3), [{ t: '一结冰 变大', size: 'M' }, { t: '把细胞撑破', size: 'L' }], { stagger: 0.8 });
   // H3: the enzyme meets the polyphenol (and air) → quinone → brown pigment
   const MX = 3500;
   svg(`<g id="rH3">
-    ${G('enz', MX - 300, RY - 100, `<path d="M-60 -40 Q0 -90 60 -40 Q90 0 60 40 L20 10 L-20 40 Q-90 0 -60 -40 Z" fill="${INK}"/>` + T(0, 120, '多酚氧化酶', 40, { w: 900 }))}
-    ${G('phn', MX + 300, RY - 100, hexa(60, 10) + `<circle r="18" fill="${INK}"/>` + T(0, 120, '多酚', 40, { w: 900 }))}
-    ${G('oxy', MX, RY - 330, `<circle r="40" fill="none" stroke="${INK}" stroke-width="9"/>` + T(0, 16, 'O₂', 40, { w: 900, num: 1 }) + T(0, 92, '空气', 36, { w: 900 }))}
-    ${G('spk', MX, RY - 100, `<circle r="50" fill="${ACC}"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<g transform="rotate(${i * 45})">${P('M0 -70 V-100', { w: 10, col: ACC })}</g>`).join('')}`)}
+    <g id="mtH">
+    ${G('enz', MX - 280, RY - 40, `<path d="M-110 -70 Q0 -160 110 -70 Q160 0 110 70 L36 18 L-36 70 Q-160 0 -110 -70 Z" fill="${INK}"/>` + T(0, 170, '多酚氧化酶', 52, { w: 900 }))}
+    ${G('phn', MX + 280, RY - 40, hexa(100, 12) + `<circle r="30" fill="${INK}"/>` + T(0, 170, '多酚', 52, { w: 900 }))}
+    ${G('oxy', MX, RY - 330, `<circle r="56" fill="none" stroke="${INK}" stroke-width="10"/>` + T(0, 20, 'O₂', 54, { w: 900, num: 1 }) + T(0, 120, '空气', 46, { w: 900 }))}
+    ${G('spk', MX, RY - 40, `<circle r="70" fill="${ACC}"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<g transform="rotate(${i * 45})">${P('M0 -96 V-136', { w: 12, col: ACC })}</g>`).join('')}`)}</g>
     <g id="chn">
-      ${G('m1', MX - 330, RY + 230, hexa(54, 9) + `<circle r="16" fill="${INK}"/>` + T(0, 110, '多酚', 38, { w: 900 }))}
-      ${P(`M${MX - 240} ${RY + 230} h90 m-22 -20 l22 20 l-22 20`, { w: 9, id: 'ar1' })}
-      ${G('m2', MX, RY + 230, hexa(54, 9) + T(0, -70, 'O', 36, { w: 900, num: 1 }) + T(0, 96, 'O', 36, { w: 900, num: 1 }) + T(0, 150, '醌', 38, { w: 900 }))}
-      ${P(`M${MX + 90} ${RY + 230} h90 m-22 -20 l22 20 l-22 20`, { w: 9, id: 'ar2' })}
-      ${G('m3', MX + 340, RY + 230, `<path d="M-90 -30 Q-60 -70 -10 -40 Q40 -80 80 -30 Q110 20 60 40 Q10 70 -40 40 Q-110 40 -90 -30 Z" fill="${INK}"/>` + T(0, 110, '褐色色素', 38, { w: 900 }))}</g></g>`);
+      ${G('m1', MX - 360, RY, hexa(84, 11) + `<circle r="24" fill="${INK}"/>` + T(0, 160, '多酚', 52, { w: 900 }))}
+      ${P(`M${MX - 240} ${RY} h100 m-26 -24 l26 24 l-26 24`, { w: 11, id: 'ar1' })}
+      ${G('m2', MX, RY, hexa(84, 11) + T(0, -104, 'O', 50, { w: 900, num: 1 }) + T(0, 138, 'O', 50, { w: 900, num: 1 }) + T(0, 220, '醌', 52, { w: 900 }))}
+      ${P(`M${MX + 140} ${RY} h100 m-26 -24 l26 24 l-26 24`, { w: 11, id: 'ar2' })}
+      ${G('m3', MX + 400, RY, `<path d="M-130 -44 Q-90 -100 -14 -58 Q58 -116 116 -44 Q160 28 86 58 Q14 100 -58 58 Q-160 58 -130 -44 Z" fill="${INK}"/>` + T(0, 160, '褐色色素', 52, { w: 900 }))}</g></g>`);
   region('rH3', [[s(17, 0.8), s(19, -0.3)]]);
   ['oxy', 'spk', 'chn', 'm1', 'm2', 'm3', 'ar1', 'ar2'].forEach(hide); hide('enz'); hide('phn');
-  K.cut(S(17, 0.8), [MX - 520, RY - 420, MX + 520, RY + 420], 'right');
+  K.cut(S(17, 0.8), [MX - 470, RY - 440, MX + 470, RY + 200], 'right');
   pop('enz', s(17, 1.0)); pop('phn', s(17, 1.4));
-  to($('enz'), s(17, 2.2), 0.8, { x: [0, 200] }, 'inOutCubic'); to($('phn'), s(17, 2.2), 0.8, { x: [0, -200] }, 'inOutCubic');
-  pop('oxy', s(17, 3.0)); to($('oxy'), s(17, 3.3), 0.6, { y: [0, 130] }, 'inCubic'); fade('oxy', s(17, 3.85), 0.15);
+  to($('enz'), s(17, 2.2), 0.8, { x: [0, 150] }, 'inOutCubic'); to($('phn'), s(17, 2.2), 0.8, { x: [0, -150] }, 'inOutCubic');
+  pop('oxy', s(17, 3.0)); to($('oxy'), s(17, 3.3), 0.6, { y: [0, 230] }, 'inCubic'); fade('oxy', s(17, 3.85), 0.15);
   show('spk', s(17, 3.9), 0.15); to($('spk'), s(17, 3.9), 0.4, { scale: [0.3, 1] }, 'outBack'); K.cue(K.k(s(17, 3.9)), 'pop_big', 0.6);
   say('h3', S(17), EE(17, 0.3), [{ t: '多酚氧化酶', size: 'L' }, { t: '碰上多酚 碰上空气', size: 'M', col: 'acc' }], { stagger: 1.4 });
-  K.cam(S(18), S(18, 0.8), [MX - 560, RY - 420, MX + 560, RY + 460], 'right');
-  ['enz', 'phn', 'spk'].forEach((id) => to($(id), s(18, -0.1), 0.6, { scale: 0.7, y: -60 }, 'inOutCubic'));
+  fade('mtH', s(18, -0.1), 0.3);
+  K.cam(S(18), S(18, 0.6), [MX - 520, RY - 300, MX + 580, RY + 320], 'right');
   show('chn', s(18, 0.2), 0.1); pop('m1', s(18, 0.3)); show('ar1', s(18, 0.9)); pop('m2', s(18, 1.1)); K.cue(K.k(s(18, 1.1)), 'tick', 0.5); show('ar2', s(18, 2.0)); pop('m3', s(18, 2.2)); K.cue(K.k(s(18, 2.2)), 'pop', 0.5);
   say('h4', S(18), EE(18, 0.3), [{ t: '多酚 → 醌', size: 'M' }, { t: '褐色色素', size: 'L' }], { stagger: 1.0 });
   // H4: cut pear: black skin, pale flesh
@@ -237,10 +238,10 @@ window.buildAll = function () {
     ${G('bsI', IX, IY + 120, basin(600))}
     ${G('pI', IX, IY + 60, pear(300, { fill: INK }) + `<g id="coI">${flake(70, 10, BG)}</g>`)}
     <path id="shI" d="${pearD(360)}" transform="translate(${IX} ${IY + 54})" data-bt="translate(${IX} ${IY + 54})" fill="none" stroke="${INK}" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>
-    <path id="shI2" d="${pearD(372)}" transform="translate(${IX} ${IY + 52})" data-bt="translate(${IX} ${IY + 52})" fill="none" stroke="${INK}" stroke-width="26" stroke-linejoin="round" opacity="0.35"/>
-    <g id="tpI">${T(IX - 330, IY - 210, '梨 低于0℃', 44, { w: 900, a: 'end' })}${T(IX + 330, IY - 210, '水 高于0℃', 44, { w: 900, a: 'start' })}</g>
+    <path id="shI2" d="${pearD(372)}" transform="translate(${IX} ${IY + 52})" data-bt="translate(${IX} ${IY + 52})" fill="none" stroke="${INK}" stroke-width="14" stroke-dasharray="2 12" stroke-linecap="round"/>
+    <g id="tpI">${T(IX - 120, IY - 260, '梨 低于 0℃', 54, { w: 900, a: 'end' })}${T(IX, IY + 430, '水 高于 0℃', 54, { w: 900 })}</g>
     <g id="htI">${[[-260, 60, 0], [260, 60, 180], [-230, 280, -20], [230, 280, 200], [0, 420, -90]].map(([x, y, a], i) => `<g id="ht${i}" data-bt="translate(${IX + x} ${IY + y}) rotate(${a})" transform="translate(${IX + x} ${IY + y}) rotate(${a})">${P('M-40 0 H30 m-22 -20 l22 20 l-22 20', { w: 11, col: ACC })}</g>`).join('')}</g></g>`);
-  region('rI', [[s(21), s(26, 2.0)]]);
+  region('rI', [[s(21), s(26, 1.7)]]);
   ['pI', 'shI', 'shI2', 'tpI', 'htI'].forEach(hide);
   K.chapter(S(21), 5, 6, '缓梨');
   K.cam(S(21), S(21, 1.0), [7560, 60, 8440, 820], 'right');
@@ -251,7 +252,7 @@ window.buildAll = function () {
   show('shI', s(23, 0.3), 0.8); K.cue(K.k(s(23, 0.3)), 'rise', 0.4);
   const c3 = K.char('c3', IX + 350, IY + 330, 46); hide('c3'); show('c3', s(23, 0.5)); c3.face(S(23, 0.8), 'surprised').emo(S(23, 1.0), 'ex', 1.6); fade('c3', s(24, -0.2));
   say('i2', S(23), EE(23, 0.3), [{ t: '外面结出', size: 'M' }, { t: '一层冰壳', size: 'L' }], { stagger: 0.7 });
-  K.cam(S(24), S(24, 0.9), [7460, 0, 8540, 820], 'right');
+  K.cam(S(24), S(24, 0.9), [7460, 20, 8540, 920], 'right');
   show('tpI', s(24, 0.3)); K.cue(K.k(s(24, 0.3)), 'tick', 0.5);
   say('i3', S(24), EE(24, 0.3), [{ t: '冻梨比冷水还冷', size: 'L' }, { t: '贴着的水先结冰', size: 'M', col: 'sub' }], { stagger: 1.2 });
   fade('tpI', s(25, -0.1));
@@ -262,13 +263,13 @@ window.buildAll = function () {
   fade('htI', s(26, -0.1)); show('shI2', s(26, 0.1), 0.6); K.cue(K.k(s(26, 0.2)), 'thud', 0.4);
   // hot water does not work: a second, smaller basin with steam; outside soft, core still hard
   svg(`<g id="rI2">
-    ${G('bsH', IX + 700, IY + 160, basin(420))}
-    <g id="stH">${[-80, 0, 80].map((x) => P(`M${IX + 700 + x} ${IY - 10} q-16 -30 0 -60 t0 -60`, { w: 9 })).join('')}</g>
-    ${G('pHh', IX + 700, IY + 120, pear(220, { fill: INK, shine: false }) + `<g>${flake(46, 9, BG)}</g>`)}
-    ${G('xH', IX + 920, IY - 140, cross(34))}</g>`);
+    ${G('bsH', IX + 700, IY + 160, basin(560))}
+    <g id="stH">${[-250, -190, 190, 250].map((x) => P(`M${IX + 700 + x} ${IY + 60} q-16 -30 0 -60 t0 -60`, { w: 9 })).join('')}</g>
+    ${G('pHh', IX + 700, IY + 100, pear(280, { fill: INK, shine: false }) + `<g>${flake(60, 10, BG)}</g>`)}
+    ${G('xH', IX + 1000, IY - 160, cross(40))}</g>`);
   region('rI2', [[s(26, 1.8), s(27, -0.3)]]);
   hide('xH');
-  K.cam(S(26, 1.6), S(26, 2.4), [7460, 0, 9180, 820], 'right');
+  K.cam(S(26, 1.6), S(26, 2.4), [IX + 260, -40, IX + 1140, 780], 'right');
   pop('xH', s(26, 3.2)); K.cue(K.k(s(26, 3.2)), 'thud', 0.5);
   say('i5', S(26), EE(26, 0.4), [{ t: '冰壳厚了 差不多缓好', size: 'M', col: 'sub' }, { t: '热水反而不行', size: 'L' }, { t: '外面化了 里面还硬', size: 'M', col: 'sub' }], { stagger: 1.4 });
 
@@ -300,6 +301,7 @@ window.buildAll = function () {
   const c5 = K.char('c5', KX, RY - 260, 46); hide('c5');
   K.cut(S(29, -0.1), [KX - 440, RY - 400, KX + 440, RY + 360], 'right');
   show('c5', s(29, 0.3)); c5.face(S(29, 0.4), 'surprised').emo(S(29, 0.6), 'q', 2);
+  fade('c4', s(29, -0.3));
   say('k0', S(29), EE(29, 0.3), [{ t: '冻梨', size: 'M' }, { t: '更甜？', size: 'XL' }], { stagger: 0.5 });
   // equal bars
   const LX = 8900;
@@ -313,6 +315,7 @@ window.buildAll = function () {
   hide('eqK');
   K.cut(S(30, -0.1), [LX - 420, RY - 380, LX + 420, RY + 340], 'right');
   E.onFrame((t) => { [['bk0', 0.4, 340], ['bk1', 0.8, 336]].forEach(([id, d, H]) => { const u = Math.min(1, Math.max(0, (t - s(30, d)) / 0.7)), ev = 1 - Math.pow(1 - u, 3), h = Math.max(1, H * ev); $(id).setAttribute('y', f1(RY + 200 - h)); $(id).setAttribute('height', f1(h)); }); }); pop('eqK', s(30, 1.8)); K.cue(K.k(s(30, 1.8)), 'tick', 0.5);
+  fade('c5', s(30, -0.3));
   say('k1', S(30), EE(30, 0.3), [{ t: '有研究测过', size: 'M', col: 'sub' }, { t: '总糖差不多', size: 'L' }], { stagger: 0.8 });
   // colder → sweeter fructose
   const FX = 10200;
