@@ -1,0 +1,8 @@
+.env
+.venv/
+profile/
+logs/
+downloads/
+state.json
+run.lock
+__pycache__/
