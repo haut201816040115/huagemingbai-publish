@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_冻梨_3比4.png
+cover src/snaps/cover/封面_冻梨_9比16.png
+cover src/snaps/cover/封面_冻梨_4比3.png
+cover src/snaps/cover/封面_冻梨_16比9.png
