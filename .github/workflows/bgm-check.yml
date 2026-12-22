@@ -1,0 +1,50 @@
+name: 自检：从素材仓库取 BGM
+
+# 只检查渲染工作流混音那一步能不能用 ASSETS_TOKEN 取到 BGM 并拼出配乐。
+# 不渲染画面、不提交、不投稿。默认用第 5 期冻梨分支的套件和乐句顺序。
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "借用哪一期分支的 src/kit 和 build.json（只读）"
+        default: claude/project-thread-jyheyb
+
+permissions:
+  contents: read
+
+jobs:
+  bgm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.episode }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: 检查 ASSETS_TOKEN
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: test -n "$ASSETS_TOKEN" || { echo "::error::没有设置 Secret：ASSETS_TOKEN"; exit 1; }
+      - name: 取 BGM（私有素材仓库）
+        uses: actions/checkout@v4
+        with:
+          repository: haut201816040115/huagemingbai-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: .assets
+          persist-credentials: false
+      - name: 拼配乐
+        run: |
+          set -e
+          ls -la .assets/audio
+          sha256sum .assets/audio/remix.mp3
+          ORDER=$(python3 -c "import json;print(json.load(open('src/ep/build.json'))['bgm_order'])")
+          python3 src/kit/extend_bgm.py .assets/audio/remix.mp3 "$RUNNER_TEMP/bgm.wav" "$ORDER"
+          ffprobe -v error -show_entries format=duration:stream=sample_rate,channels -of compact "$RUNNER_TEMP/bgm.wav"
+          echo "### BGM 自检通过" >> "$GITHUB_STEP_SUMMARY"
