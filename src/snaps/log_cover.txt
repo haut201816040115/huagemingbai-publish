@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_年糕_3比4.png
+cover src/snaps/cover/封面_年糕_9比16.png
+cover src/snaps/cover/封面_年糕_4比3.png
+cover src/snaps/cover/封面_年糕_16比9.png
