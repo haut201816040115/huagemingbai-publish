@@ -1,11 +1,11 @@
-// 造个明白 · 第 5 期 · 冻梨是怎么做的 · mustard (梨皮的黄) · ink = black line art and the black frozen pear, accent red = the one reacting / hot thing on screen · timed by the narration (src/vo/vo.js).
+// 造个明白 · 第 6 期 · 年糕是怎么做的（宁波水磨年糕） · vermil (年味的红) · ink = white = the rice cake / rice; accent black = the one key thing (粳米 tag, straight chains) · timed by the narration (src/vo/vo.js).
 // Written for 16:9 (text in slot L, pictures in area 'right'); 9:16 (the main version) puts text on top and pictures below.
 // Sentence index → see src/逐字稿.txt (comment lines, blank lines and ~pauses are not counted).
 window.buildAll = function () {
   const BUILD = window.BUILD || {};
   const ORDER = BUILD.bgm_order ? BUILD.bgm_order.split(',').map(Number) : [];
   const amp = (t) => { const n = Math.floor((t - 0.390) / 0.5319 / 32); if (t < 0.39) return 0.3; if (n >= ORDER.length) return 0.3; return [0, 5].includes(ORDER[n]) ? 0.3 : 1; };
-  const K = KIT.init({ pal: 'mustard', name: '造个明白', dur: BUILD.dur || 170, vo: window.VO, amp });
+  const K = KIT.init({ pal: 'vermil', name: '造个明白', dur: BUILD.dur || 180, vo: window.VO, amp });
   const C = K.C, to = E.to, set = E.set, $ = K.$;
   const s = (i, d = 0) => K.vo(i).s + d, e = (i, d = 0) => K.vo(i).e + d;
   const S = K.S, EE = K.E;
@@ -23,380 +23,364 @@ window.buildAll = function () {
   const SAYS = [];
   const say = (id, kin, kout, lines, o) => SAYS.push([id, kin, kout, lines, o]);
   const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.45) x[2] = { s: +(nx[1].s - 0.45).toFixed(3) }; K.say(...x); }); };
-  const rng = E.rng(20261222);
+  const rng = E.rng(20261223);
   const R = (a, b) => a + (b - a) * rng();
-  const f1 = (v) => v.toFixed(1);
 
-  // ---- a pear centred at 0,0 (bulb centre a little below), width w. o.fill = BG (fresh) or INK (frozen black); o.sx/o.sy reshape (round / pointed)
-  const pearD = (w) => { const u = (x, y) => `${f1(x * w)} ${f1(y * w)}`; return `M${u(0, -0.62)} C${u(0.17, -0.62)} ${u(0.19, -0.36)} ${u(0.23, -0.2)} C${u(0.29, -0.02)} ${u(0.5, 0.1)} ${u(0.5, 0.36)} C${u(0.5, 0.63)} ${u(0.28, 0.73)} ${u(0, 0.73)} C${u(-0.28, 0.73)} ${u(-0.5, 0.63)} ${u(-0.5, 0.36)} C${u(-0.5, 0.1)} ${u(-0.29, -0.02)} ${u(-0.23, -0.2)} C${u(-0.19, -0.36)} ${u(-0.17, -0.62)} ${u(0, -0.62)} Z`; };
-  const pear = (w, o = {}) => {
-    const sw = o.sw || Math.max(5, Math.min(SW, w * 0.035));
-    const body = `<path d="${pearD(w)}" fill="${o.fill || BG}" stroke="${INK}" stroke-width="${f1(sw)}" stroke-linejoin="round"/>`;
-    const stem = `<path d="M0 ${f1(-0.6 * w)} q${f1(0.02 * w)} ${f1(-0.12 * w)} ${f1(0.09 * w)} ${f1(-0.19 * w)}" fill="none" stroke="${INK}" stroke-width="${f1(sw)}" stroke-linecap="round"/>`;
-    const leaf = o.leaf === false ? '' : `<path d="M${f1(0.04 * w)} ${f1(-0.7 * w)} q${f1(0.2 * w)} ${f1(-0.14 * w)} ${f1(0.3 * w)} ${f1(-0.02 * w)} q${f1(-0.16 * w)} ${f1(0.12 * w)} ${f1(-0.3 * w)} ${f1(0.02 * w)} Z" fill="${o.fill === INK ? INK : BG}" stroke="${INK}" stroke-width="${f1(sw * 0.8)}" stroke-linejoin="round"/>`;
-    const shine = o.fill === INK && o.shine !== false ? `<path d="M${f1(-0.3 * w)} ${f1(0.42 * w)} q${f1(-0.02 * w)} ${f1(-0.2 * w)} ${f1(0.1 * w)} ${f1(-0.3 * w)}" fill="none" stroke="${BG}" stroke-width="${f1(sw * 0.8)}" stroke-linecap="round"/>` : '';
-    const inner = body + stem + leaf + shine + (o.extra || '');
-    return o.sx || o.sy ? `<g transform="scale(${o.sx || 1} ${o.sy || 1})">${inner}</g>` : inner;
-  };
-  // a pear cut in half: thick black skin, pale flesh, a small core
-  const halfPear = (w) => `<path d="${pearD(w)}" fill="${BG}" stroke="${INK}" stroke-width="${f1(w * 0.07)}" stroke-linejoin="round"/>
-    <path d="M${f1(-0.07 * w)} ${f1(0.2 * w)} q${f1(0.07 * w)} ${f1(-0.14 * w)} ${f1(0.14 * w)} 0 q${f1(-0.07 * w)} ${f1(0.14 * w)} ${f1(-0.14 * w)} 0 Z" fill="none" stroke="${INK}" stroke-width="7"/>
-    <path d="M0 ${f1(-0.6 * w)} q${f1(0.02 * w)} ${f1(-0.12 * w)} ${f1(0.09 * w)} ${f1(-0.19 * w)}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`;
-  const flake = (r, w = 8, col = INK) => [0, 60, 120].map((a) => `<g transform="rotate(${a})">${P(`M0 ${-r} V${r} M${-r * 0.28} ${-r * 0.72} L0 ${-r * 0.48} L${r * 0.28} ${-r * 0.72} M${-r * 0.28} ${r * 0.72} L0 ${r * 0.48} L${r * 0.28} ${r * 0.72}`, { w, col })}</g>`).join('');
+  // ---- drawings. Ink is white here (vermil palette): a white-filled shape = the rice cake / rice; accent black = the one key thing (粳米 / straight chains).
+  const cake = (w, h, o = {}) => { const r = Math.min(h * 0.42, 60); const pat = o.pat ? Array.from({ length: Math.max(1, Math.floor((w - 60) / 110)) }, (_, i) => { const x = -w / 2 + 70 + i * 110; return `<g transform="translate(${x} 0)"><circle r="${h * 0.16}" fill="none" stroke="${BG}" stroke-width="6"/><circle r="${h * 0.05}" fill="${BG}"/></g>`; }).join('') : '';
+    return `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}" fill="${o.fill || INK}" stroke="${INK}" stroke-width="${o.sw || 10}"/>${pat}`; };
+  const slice = (rx, ry) => `<ellipse rx="${rx}" ry="${ry}" fill="${INK}" stroke="${INK}" stroke-width="9"/><ellipse rx="${rx * 0.72}" ry="${ry * 0.72}" fill="none" stroke="${BG}" stroke-width="5" opacity="0.6"/>`;
+  const grain = (sc = 1, fill = INK) => `<ellipse rx="${f1(30 * sc)}" ry="${f1(18 * sc)}" fill="${fill}" stroke="${INK}" stroke-width="${f1(Math.max(4, 6 * sc))}"/><path d="M${f1(-12 * sc)} ${f1(-4 * sc)} q${f1(12 * sc)} ${f1(-8 * sc)} ${f1(24 * sc)} 0" fill="none" stroke="${fill === INK ? BG : INK}" stroke-width="${f1(Math.max(3, 4 * sc))}" stroke-linecap="round"/>`;
+  const tag = (t, w = 220, fs = 64) => `<rect x="${-w / 2}" y="${-fs * 0.85}" width="${w}" height="${fs * 1.7}" rx="${fs * 0.4}" fill="${ACC}"/>` + T(0, fs * 0.36, t, fs, { w: 900, col: BG });
   const drop = (sc = 1, col = INK, fill = 'none') => `<path d="M0 ${-40 * sc} C${-22 * sc} ${-8 * sc} ${-28 * sc} ${6 * sc} ${-28 * sc} ${16 * sc} a${28 * sc} ${28 * sc} 0 0 0 ${56 * sc} 0 C${28 * sc} ${6 * sc} ${22 * sc} ${-8 * sc} 0 ${-40 * sc} Z" fill="${fill}" stroke="${col}" stroke-width="8"/>`;
-  const hexa = (r, w = 9, col = INK) => `<path d="${Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 6 + i * Math.PI / 3; return `${i ? 'L' : 'M'}${f1(Math.cos(a) * r)} ${f1(Math.sin(a) * r)}`; }).join(' ')} Z" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  const check = (r = 44) => `<circle r="${r}" fill="${ACC}"/>${P(`M${-r * 0.43} ${r * 0.04} L${-r * 0.13} ${r * 0.34} L${r * 0.47} ${-r * 0.34}`, { w: 10, col: BG })}`;
-  const cross = (r = 40) => P(`M${-r} ${-r} L${r} ${r} M${r} ${-r} L${-r} ${r}`, { w: 12 });
-  const thermo = (h = 300) => `<rect x="-26" y="${-h / 2}" width="52" height="${h}" rx="26" fill="${BG}" stroke="${INK}" stroke-width="10"/><circle cy="${h / 2 + 20}" r="46" fill="${INK}"/>`;
-  const basin = (w = 520) => `<path d="M${-w / 2} -40 L${-w / 2 + 40} 190 Q${-w / 2 + 46} 220 ${-w / 2 + 80} 220 H${w / 2 - 80} Q${w / 2 - 46} 220 ${w / 2 - 40} 190 L${w / 2} -40" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${P(`M${-w / 2 + 14} 10 ${Array.from({ length: Math.round((w - 28) / 60) }, () => 'q15 -14 30 0 t30 0').join(' ')}`, { w: 8 })}`;
-  const cells = (cx, cy, id, sz = 170) => Array.from({ length: 9 }, (_, i) => `<rect id="${id}${i}" x="${cx - 1.5 * (sz + 10) + 5 + (i % 3) * (sz + 10)}" y="${cy - 1.5 * (sz + 10) + 5 + Math.floor(i / 3) * (sz + 10)}" width="${sz}" height="${sz}" rx="40" fill="none" stroke="${INK}" stroke-width="9"/>`).join('');
+  const check = (r = 44) => `<circle r="${r}" fill="${ACC}"/>${P(`M${-r * 0.43} ${r * 0.04} L${-r * 0.13} ${r * 0.34} L${r * 0.47} ${-r * 0.34}`, { w: 10, col: INK })}`;
+  const basin = (w = 520, waves = true) => `<path d="M${-w / 2} -40 L${-w / 2 + 40} 190 Q${-w / 2 + 46} 220 ${-w / 2 + 80} 220 H${w / 2 - 80} Q${w / 2 - 46} 220 ${w / 2 - 40} 190 L${w / 2} -40" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>${waves ? P(`M${-w / 2 + 14} 10 ${Array.from({ length: Math.round((w - 28) / 60) }, () => 'q15 -14 30 0 t30 0').join(' ')}`, { w: 8 }) : ''}`;
+  const clock = (r, hid) => `<circle r="${r}" fill="none" stroke="${INK}" stroke-width="9"/><path id="${hid}" d="M0 0 V${-r * 0.65}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+  const steam = (x, y, n = 3, gap = 60, h = 60) => Array.from({ length: n }, (_, i) => P(`M${x + (i - (n - 1) / 2) * gap} ${y} q-14 ${-h / 2} 0 ${-h} t0 ${-h}`, { w: 9 })).join('');
+  const mallet = () => `<rect x="-14" y="-330" width="28" height="300" rx="12" fill="${BG}" stroke="${INK}" stroke-width="9"/><rect x="-80" y="-40" width="160" height="90" rx="26" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>`;
+  // a branched starch (amylopectin): a little tree of beads; a straight chain (amylose): a row of beads
+  const beads = (pts, r = 11, col = INK) => pts.map(([x, y]) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${col}"/>`).join('');
+  const tree = (sc = 1) => { const segs = [[[0, 160], [0, 40]], [[0, 40], [-90, -40]], [[0, 40], [80, -30]], [[-90, -40], [-150, -120]], [[-90, -40], [-40, -140]], [[80, -30], [40, -130]], [[80, -30], [160, -100]], [[0, 100], [90, 80]], [[0, 100], [-80, 110]]];
+    let out = ''; for (const [[x0, y0], [x1, y1]] of segs) { out += P(`M${x0 * sc} ${y0 * sc} L${x1 * sc} ${y1 * sc}`, { w: 6 }); const n = 4; const pts = []; for (let i = 0; i <= n; i++) pts.push([(x0 + (x1 - x0) * i / n) * sc, (y0 + (y1 - y0) * i / n) * sc]); out += beads(pts, 10 * Math.max(0.7, sc)); } return out; };
+  const chainPts = (n, len, a = 0, wav = 0, ph = 0) => Array.from({ length: n }, (_, i) => { const u = i / (n - 1) - 0.5; return [Math.cos(a) * u * len - Math.sin(a) * Math.sin(u * 6 + ph) * wav, Math.sin(a) * u * len + Math.cos(a) * Math.sin(u * 6 + ph) * wav]; });
 
-  // ============ A · hook: a black frozen pear, close up ============
+  // ============ A · hook: a white stick of 年糕, close up ============
   svg(`<g id="rA">
-    <ellipse cx="600" cy="690" rx="300" ry="70" fill="none" stroke="${INK}" stroke-width="${SW}"/>
-    ${G('pA', 600, 430, pear(440, { fill: INK }))}
-    ${G('snA', 1120, 260, flake(60, 9))}
-    ${G('okA', 880, 170, check(46))}</g>`);
-  const c0 = K.char('c0', 1000, 640, 52);
+    ${G('kA', 560, 420, cake(620, 170, { pat: 1 }))}
+    ${G('slA', 980, 540, slice(130, 82))}
+    ${G('tgA', 600, 180, tag('粳米', 220, 70))}
+    ${G('qA', 1000, 240, T(0, 40, '?', 150, { w: 900, num: 1 }))}</g>`);
+  const c0 = K.char('c0', 360, 690, 54);
   region('rA', [[-1, e(3, 0.2)]]); fade('c0', s(2, 0.2));
-  hide('snA'); hide('okA');
-  K.cut(0, [260, 80, 1000, 780], 'right');
-  to($('pA'), 0.1, 0.6, { scale: [0.9, 1] }, 'outBack');
-  say('a0', S(0), EE(0, 0.3), [{ t: '黑成这样', size: 'L' }, { t: '还能吃吗？', size: 'M', col: 'sub' }], { stagger: 0.9 });
-  c0.face(S(0, 0.6), 'worried').emo(S(0, 0.8), 'q', 2.2);
-  K.cam(S(1), S(1, 0.9), [260, 40, 1300, 780], 'right');
-  pop('okA', s(1, 0.2)); K.cue(K.k(s(1, 0.2)), 'pop', 0.5); c0.face(S(1, 0.3), 'surprised');
-  pop('snA', s(1, 1.6)); E.onFrame((t) => { $('snA').setAttribute('transform', `translate(1120 260) rotate(${f1(Math.max(0, t - s(1, 1.6)) * 40)})`); });
-  say('a1', S(1), EE(1, -0.05), [{ t: '能 不是坏了', size: 'L' }, { t: '是冬天冻黑的', size: 'M', col: 'acc' }], { stagger: 1.0 });
-  say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 5 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
-  say('a3', S(3), EE(3, 0.3), [{ t: '黑乎乎的冻梨', size: 'M' }, { t: '怎么来的？', size: 'L' }], { stagger: 0.5 });
+  hide('tgA'); hide('qA');
+  K.cut(0, [180, 80, 1180, 800], 'right');
+  to($('kA'), 0.1, 0.6, { scale: [0.9, 1] }, 'outBack');
+  pop('qA', s(0, 1.6)); K.cue(K.k(s(0, 1.6)), 'pop', 0.5);
+  say('a0', S(0), EE(0, 0.3), [{ t: '吃了这么多年的年糕', size: 'M', col: 'sub' }, { t: '不是糯米做的？', size: 'L' }], { stagger: 1.0 });
+  c0.face(S(0, 0.6), 'surprised').emo(S(0, 0.9), 'q', 2.2);
+  fade('qA', s(1, 0.1));
+  pop('tgA', s(1, 1.8)); K.cue(K.k(s(1, 1.8)), 'pop_big', 0.6); c0.face(S(1, 2.0), 'worried');
+  say('a1', S(1), EE(1, -0.05), [{ t: '宁波水磨年糕', size: 'M', col: 'sub' }, { t: '用的是粳米', size: 'L' }], { stagger: 1.2 });
+  say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 6 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
+  say('a3', S(3), EE(3, 0.3), [{ t: '白白的年糕', size: 'M' }, { t: '怎么来的？', size: 'L' }], { stagger: 0.5 });
   K.tr.wipe(EE(3, 0.05), S(4, 0.35), C.deeper, 1);
 
-  // ============ B · 01 选梨: three needs, then three kinds ============
-  const BX = 2050, BY = 470;
+  // ============ A2 · 各地年糕不同 → 宁波水磨年糕, 浙江省非遗 ============
+  const AX = 1900, AY = 470;
+  svg(`<g id="rA2">
+    ${G('ka1', AX - 300, AY - 60, `<ellipse rx="130" ry="80" fill="none" stroke="${INK}" stroke-width="${SW}"/>` + T(0, 160, '各地', 44, { w: 900 }))}
+    ${G('ka2', AX, AY - 60, `<rect x="-110" y="-90" width="220" height="180" rx="22" fill="none" stroke="${INK}" stroke-width="${SW}"/>` + T(0, 160, '各样', 44, { w: 900 }))}
+    ${G('ka3', AX + 300, AY - 60, `<g transform="rotate(-90)">${cake(240, 90)}</g>` + T(0, 170, '宁波', 44, { w: 900 }))}
+    ${G('bdA', AX + 300, AY + 260, `<circle r="74" fill="none" stroke="${INK}" stroke-width="9"/><circle r="58" fill="none" stroke="${INK}" stroke-width="4"/>` + T(0, 14, '非遗', 40, { w: 900 }) + T(0, 140, '浙江省', 40, { w: 900 }))}</g>`);
+  region('rA2', [[s(4, -0.1), s(5, -0.3)]]);
+  ['ka1', 'ka2', 'ka3', 'bdA'].forEach(hide);
+  K.cam(S(4, -0.1), S(4, 0.7), [AX - 480, AY - 300, AX + 480, AY + 400], 'right');
+  ['ka1', 'ka2', 'ka3'].forEach((id, i) => { pop(id, s(4, 0.2 + i * 0.4)); K.cue(K.k(s(4, 0.2 + i * 0.4)), 'tick', 0.4); });
+  to($('ka1'), s(4, 2.0), 0.4, { opacity: 0.35 }, 'linear'); to($('ka2'), s(4, 2.0), 0.4, { opacity: 0.35 }, 'linear');
+  pop('bdA', s(4, 3.4)); K.cue(K.k(s(4, 3.4)), 'pop', 0.5);
+  say('a4', S(4), EE(4, 0.3), [{ t: '各地年糕不同', size: 'M', col: 'sub' }, { t: '宁波水磨年糕', size: 'L' }, { t: '手工做法 浙江省非遗', size: 'M', col: 'sub' }], { stagger: 1.1 });
+
+  // ============ B · 01 选米 ============
+  const BX = 3200, BY = 470;
   svg(`<g id="rB">
-    <g id="ndB">
-      ${G('nb1', BX - 260, BY - 120, flake(56, 9) + T(0, 130, '抗寒', 44, { w: 900 }))}
-      ${G('nb2', BX, BY - 120, `<rect x="-60" y="-56" width="120" height="112" rx="14" fill="none" stroke="${INK}" stroke-width="9"/>${P('M-60 -20 H60 M-30 -76 V-40 M30 -76 V-40', { w: 9 })}${T(0, 40, '10', 44, { w: 900, num: 1 })}${T(0, 130, '晚熟', 44, { w: 900 })}`)}
-      ${G('nb3', BX + 260, BY - 120, pear(120) + T(0, 130, '摘下还熟', 44, { w: 900 }))}</g>
-    <g id="kdB">
-      ${G('kb1', BX - 280, BY + 240, pear(200, { sx: 1.12, sy: 0.92 }) + T(0, 200, '花盖梨', 44, { w: 900 }))}
-      ${G('kb2', BX, BY + 230, pear(190, { sx: 0.82, sy: 1.14 }) + T(0, 210, '尖把梨', 44, { w: 900 }))}
-      ${G('kb3', BX + 280, BY + 260, pear(150) + T(0, 180, '南果梨', 44, { w: 900 }))}</g></g>`);
-  region('rB', [[s(4), s(7, -0.3)]]);
-  ['nb1', 'nb2', 'nb3', 'kb1', 'kb2', 'kb3'].forEach(hide);
-  K.chapter(S(4), 1, 6, '选梨');
-  K.cam(S(4), S(4, 1.0), [1620, 140, 2480, 860], 'right');
-  say('b0', S(4), S(5, 0.3), [{ t: '第一步', size: 'M' }, { t: '选梨', size: 'L' }], { stagger: 0.4 });
-  ['nb1', 'nb2', 'nb3'].forEach((id, i) => { pop(id, s(5, 0.5 + i * 0.9)); K.cue(K.k(s(5, 0.5 + i * 0.9)), 'pop', 0.4); });
-  say('b1', S(5), EE(5, 0.3), [{ t: '不是什么梨都行', size: 'M', col: 'sub' }, { t: '抗寒 晚熟', size: 'L' }], { stagger: 1.2 });
-  K.cam(S(6), S(6, 0.9), [1620, 260, 2480, 980], 'right');
-  ['kb1', 'kb2', 'kb3'].forEach((id, i) => { pop(id, s(6, 0.3 + i * 0.7)); K.cue(K.k(s(6, 0.3 + i * 0.7)), 'tick', 0.5); });
-  say('b2', S(6), EE(6, 0.4), [{ t: '常见的冻梨', size: 'M', col: 'sub' }, { t: '花盖 尖把 南果', size: 'L' }], { stagger: 0.8 });
+    ${P(`M${BX - 260} ${BY + 300} Q${BX - 250} ${BY - 40} ${BX - 120} ${BY - 220}`, { w: 10, id: 'stB', draw: 1 })}
+    <g id="grB">${Array.from({ length: 7 }, (_, i) => { const u = i / 6; const x = BX - 250 + u * 120 + 34, y = BY + 140 - u * 340; return G('gb' + i, x, y, `<g transform="rotate(${-50 + u * 20})">${grain(1.1)}</g>`); }).join('')}</g>
+    ${G('bgB', BX + 140, BY + 40, `<g transform="rotate(-20)">${grain(5)}</g>`)}
+    ${G('tgB', BX + 140, BY - 210, tag('晚稻 粳米', 340, 60))}
+    ${G('nwB', BX + 140, BY + 290, `<rect x="-90" y="-70" width="180" height="150" rx="16" fill="none" stroke="${INK}" stroke-width="9"/>${P('M-90 -30 H90 M-50 -90 V-54 M50 -90 V-54', { w: 9 })}` + T(0, 50, '新米', 50, { w: 900 }))}</g>`);
+  region('rB', [[s(5), s(7, -0.3)]]);
+  ['grB', 'bgB', 'tgB', 'nwB'].forEach(hide);
+  K.chapter(S(5), 1, 7, '选米');
+  K.cam(S(5), S(5, 1.0), [BX - 420, BY - 330, BX + 420, BY + 400], 'right');
+  say('b0', S(5), S(6, 0.2), [{ t: '第一步', size: 'M' }, { t: '选米', size: 'L' }], { stagger: 0.4 });
+  drawIn('stB', s(5, 0.3), 0.8); show('grB', s(5, 0.9), 0.1); for (let i = 0; i < 7; i++) pop('gb' + i, s(5, 0.9 + i * 0.08));
+  pop('bgB', s(6, 0.2)); pop('tgB', s(6, 0.7)); K.cue(K.k(s(6, 0.7)), 'pop', 0.5); pop('nwB', s(6, 2.0)); K.cue(K.k(s(6, 2.0)), 'tick', 0.5);
+  say('b1', S(6), EE(6, 0.4), [{ t: '晚稻的粳米', size: 'L' }, { t: '讲究当年新收的', size: 'M', col: 'sub' }], { stagger: 1.4 });
 
-  // ============ C · 02 放一放 (后熟): a cool shed, the pear softens ============
-  const CX = 3450, CY = 480;
+  // ============ C · 02 泡米: 7–10 days, change the water once ============
+  const CX = 4600, CY = 470;
   svg(`<g id="rC">
-    ${P(`M${CX - 300} ${CY + 240} V${CY - 80} L${CX} ${CY - 280} L${CX + 300} ${CY - 80} V${CY + 240} Z`, { w: SW })}
-    ${P(`M${CX + 120} ${CY - 20} h110 M${CX + 120} ${CY + 20} h110 M${CX + 120} ${CY + 60} h110`, { w: 8 })}
-    ${G('pC', CX - 70, CY + 110, pear(220))}
-    ${G('clkC', CX + 175, CY - 160 + 0, `<circle r="44" fill="${BG}" stroke="${INK}" stroke-width="9"/><path id="clkCh" d="M0 0 V-28" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`)}
-    <g id="sfC">${T(CX + 400, CY + 60, '硬', 64, { w: 900, a: 'start' })}${P(`M${CX + 400} ${CY + 110} h70 m-20 -18 l20 18 l-20 18`, { w: 8 })}${T(CX + 400, CY + 210, '软糯', 64, { w: 900, a: 'start' })}</g></g>`);
+    ${G('bsC', CX - 120, CY + 80, basin(520) + Array.from({ length: 12 }, (_, i) => `<g transform="translate(${-180 + (i % 6) * 72} ${110 + Math.floor(i / 6) * 50}) rotate(${(i * 37) % 60 - 30})">${grain(0.9)}</g>`).join(''))}
+    <g id="dyC">${T(CX + 300, CY - 120, '7~10', 110, { w: 900, num: 1 })}${T(CX + 300, CY - 20, '天', 64, { w: 900 })}</g>
+    ${G('rwC', CX + 300, CY + 200, `<path d="M-80 0 A80 80 0 1 1 0 80" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>${P('M-104 -24 L-80 0 L-56 -24', { w: 10 })}` + T(0, 20, '换水', 40, { w: 900 }))}
+    ${G('sfC', CX - 120, CY - 220, T(0, 0, '不泡酸', 56, { w: 900 }))}</g>`);
   region('rC', [[s(7), s(9, -0.3)]]);
-  ['clkC', 'sfC'].forEach(hide);
-  K.chapter(S(7), 2, 6, '放一放');
-  K.cam(S(7), S(7, 1.0), [3040, 140, 3900, 820], 'right');
-  say('c0', S(7), S(8, 0.3), [{ t: '第二步', size: 'M' }, { t: '放一放', size: 'L' }], { stagger: 0.4 });
-  pop('clkC', s(8, 0.4));
-  E.onFrame((t) => { $('clkCh').setAttribute('transform', `rotate(${f1(Math.max(0, t - s(8, 0.4)) * 200)})`); });
-  K.cam(S(8, 1.8), S(8, 2.6), [3040, 140, 3980, 820], 'right');
-  show('sfC', s(8, 2.6)); K.cue(K.k(s(8, 2.6)), 'tick', 0.4);
-  to($('pC'), s(8, 2.8), 0.35, { sy: [1, 0.85], sx: [1, 1.1] }, 'outCubic'); to($('pC'), s(8, 3.15), 0.5, { sy: 1, sx: 1 }, 'outBack');
-  say('c1', S(8), EE(8, 0.4), [{ t: '背阴 通风的屋里', size: 'M', col: 'sub' }, { t: '让梨接着熟', size: 'L' }, { t: '果肉变软糯', size: 'M', col: 'sub' }], { stagger: 1.1 });
+  ['dyC', 'rwC', 'sfC'].forEach(hide);
+  K.chapter(S(7), 2, 7, '泡米');
+  K.cam(S(7), S(7, 1.0), [CX - 440, CY - 300, CX + 480, CY + 360], 'right');
+  say('c0', S(7), S(8, 0.2), [{ t: '第二步', size: 'M' }, { t: '泡米', size: 'L' }], { stagger: 0.4 });
+  show('dyC', s(8, 0.3)); K.cue(K.k(s(8, 0.3)), 'tick', 0.5);
+  pop('rwC', s(8, 1.6)); K.cue(K.k(s(8, 1.6)), 'drip', 0.6);
+  E.onFrame((t) => { const u = Math.max(0, t - s(8, 1.9)); $('rwC').setAttribute('transform', `translate(${CX + 300} ${CY + 200}) rotate(${f1(Math.min(u, 1.2) * 300)})`); });
+  pop('sfC', s(8, 2.8));
+  say('c1', S(8), EE(8, 0.4), [{ t: '传统泡 7~10 天', size: 'L', num: 1 }, { t: '中间换一次水 免得泡酸', size: 'M', col: 'sub' }], { stagger: 1.0 });
 
-  // ============ D · 03 冻: -20℃ outside, pears outdoors / under snow ============
-  const DX = 4900, DY = 470;
+  // ============ D · 03 水磨: stone mill, rice + water → white slurry ============
+  const DX = 6000, DY = 470;
   svg(`<g id="rD">
-    <g id="thD">${G('tmD', DX - 280, DY - 30, thermo(320))}<rect id="mcD" x="${DX - 280 - 14}" y="${DY - 30 - 110}" width="28" height="290" rx="14" fill="${INK}"/>
-      ${T(DX - 120, DY - 40, '-20℃', 96, { w: 900, num: 1, a: 'start' })}${T(DX - 120, DY + 40, '往下', 52, { w: 900, a: 'start' })}</g>
-    <g id="snD">
-      ${P(`M${DX - 360} ${DY + 260} H${DX + 380}`, { w: 9 })}
-      ${[0, 1, 2].map((i) => G('pd' + i, DX - 200 + i * 200, DY + 180, pear(140))).join('')}
-      <path id="mdD" d="M${DX - 340} ${DY + 260} Q${DX - 300} ${DY + 60} ${DX - 100} ${DY + 70} Q${DX + 10} ${DY + 20} ${DX + 140} ${DY + 70} Q${DX + 330} ${DY + 70} ${DX + 360} ${DY + 260} Z" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>
-      ${T(DX, DY + 360, '一冻好几天', 48, { w: 900 })}</g>
-    <g id="flD">${Array.from({ length: 10 }, (_, i) => G('fd' + i, DX - 340 + i * 76, DY - 260, flake(20, 6))).join('')}</g></g>`);
+    <path d="M${DX - 260} ${DY + 60} V${DY + 150} Q${DX} ${DY + 250} ${DX + 260} ${DY + 150} V${DY + 60}" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <ellipse cx="${DX}" cy="${DY + 60}" rx="260" ry="80" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>
+    <g id="tpD"><ellipse cx="${DX}" cy="${DY - 20}" rx="210" ry="66" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>
+      <path d="M${DX - 210} ${DY - 20} V${DY + 30} Q${DX} ${DY + 110} ${DX + 210} ${DY + 30} V${DY - 20}" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>
+      <ellipse cx="${DX}" cy="${DY - 20}" rx="210" ry="66" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>
+      <ellipse cx="${DX - 60}" cy="${DY - 24}" rx="34" ry="14" fill="${INK}"/></g>
+    <g id="hdD"><path id="hdDl" d="" stroke="${INK}" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+    <g id="inD">${[0, 1, 2].map((i) => G('ig' + i, DX - 60, DY - 300, `<g transform="rotate(${i * 50})">${grain(0.9)}</g>`)).join('')}${G('iw', DX - 60, DY - 320, drop(0.8))}</g>
+    <path id="spD" d="M${DX + 250} ${DY + 120} q60 10 70 80 V${DY + 330}" fill="none" stroke="${INK}" stroke-width="26" stroke-linecap="round" pathLength="1"/>
+    ${G('bkD', DX + 320, DY + 390, `<path d="M-90 -60 L-70 70 H70 L90 -60" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/><path id="lvD" d="M-82 10 H82 L72 66 H-72 Z" fill="${INK}"/>`)}
+    ${G('fnD', DX - 320, DY - 230, `<g>${Array.from({ length: 14 }, (_, i) => `<circle cx="${(i % 7) * 26 - 78}" cy="${Math.floor(i / 7) * 26}" r="7" fill="${INK}"/>`).join('')}</g>` + T(0, 100, '越细越好', 52, { w: 900 }))}</g>`);
   region('rD', [[s(9), s(12, -0.3)]]);
-  ['snD', 'flD', 'mdD'].forEach(hide);
-  K.chapter(S(9), 3, 6, '冻');
-  K.cam(S(9), S(9, 1.0), [4500, 120, 5360, 800], 'right');
-  say('d0', S(9), S(10, 0.2), [{ t: '第三步', size: 'M' }, { t: '冻', size: 'L' }], { stagger: 0.4 });
-  // the mercury drops: shrink from the top (scale y about the bulb)
-  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(10, 0.3)) / 1.6)), ev = 1 - Math.pow(1 - u, 3); const h = 290 - ev * 210; const el = $('mcD'); el.setAttribute('y', f1(DY - 30 + 180 - h)); el.setAttribute('height', f1(h)); });
-  K.cue(K.k(s(10, 0.4)), 'whoosh_down', 0.5);
-  say('d1', S(10), EE(10, 0.3), [{ t: '东北屋外', size: 'M', col: 'sub' }, { t: '-20℃ 往下', size: 'L', num: 1 }, { t: '冷到第二年三四月', size: 'M', col: 'sub' }], { stagger: 1.0 });
-  fade('thD', s(11, -0.1));
-  K.cam(S(11), S(11, 0.9), [4480, 160, 5380, 900], 'right');
-  show('snD', s(11, 0.1)); show('flD', s(11, 0.3));
-  E.onFrame((t) => { for (let i = 0; i < 10; i++) { const u = Math.max(0, t - s(11, 0.3)); $('fd' + i).setAttribute('transform', `translate(${f1(DX - 340 + i * 76 + Math.sin(u * 1.3 + i) * 18)} ${f1(DY - 260 + ((u * 70 + i * 47) % 300))}) rotate(${f1(u * 40 + i * 20)})`); } });
-  show('mdD', s(11, 2.0), 0.6); to($('mdD'), s(11, 2.0), 0.6, { y: [-60, 0] }, 'outCubic'); K.cue(K.k(s(11, 2.2)), 'thud', 0.5);
-  say('d2', S(11), EE(11, 0.4), [{ t: '放屋外 靠天冷冻', size: 'L' }, { t: '或者直接埋进雪里', size: 'M', col: 'sub' }], { stagger: 1.4 });
+  ['inD', 'fnD'].forEach(hide); set($('spD'), -10, { draw: 0 }); set($('lvD'), -10, { opacity: 0 });
+  K.chapter(S(9), 3, 7, '水磨');
+  K.cam(S(9), S(9, 1.0), [DX - 460, DY - 330, DX + 460, DY + 470], 'right');
+  say('d0', S(9), S(10, 0.2), [{ t: '第三步', size: 'M' }, { t: '水磨', size: 'L' }], { stagger: 0.4 });
+  // the top stone turns: a handle goes round on the top face
+  E.onFrame((t) => { const a = Math.max(0, t - s(9, 0.4)) * 2.2; const hx = DX + Math.cos(a) * 170, hy = DY - 20 + Math.sin(a) * 54; $('hdDl').setAttribute('d', `M${f1(hx)} ${f1(hy)} V${f1(hy - 110)}`); });
+  show('inD', s(10, 0.2), 0.1); ['ig0', 'ig1', 'ig2', 'iw'].forEach((id, i) => to($(id), s(10, 0.2 + i * 0.25), 0.6, { y: [0, 280], opacity: [1, 0] }, 'inQuad')); K.cue(K.k(s(10, 0.9)), 'drip', 0.5);
+  to($('spD'), s(10, 1.5), 1.0, { draw: [0, 1] }, 'outCubic'); to($('lvD'), s(10, 2.2), 0.8, { opacity: [0, 1] }, 'linear'); K.cue(K.k(s(10, 1.6)), 'whoosh_down', 0.4);
+  say('d1', S(10), EE(10, 0.4), [{ t: '米加着水 一起磨', size: 'M', col: 'sub' }, { t: '雪白的米浆', size: 'L' }], { stagger: 1.2 });
+  pop('fnD', s(11, 0.6)); K.cue(K.k(s(11, 0.6)), 'tick', 0.5);
+  const c1 = K.char('c1', DX + 330, DY - 200, 48); hide('c1'); show('c1', s(11, 0.3)); c1.face(S(11, 0.5), 'determined'); fade('c1', s(12, -0.4));
+  say('d2', S(11), EE(11, 0.4), [{ t: '老师傅说', size: 'M', col: 'sub' }, { t: '越细越好', size: 'L' }, { t: '水磨年糕的魂', size: 'M', col: 'acc' }], { stagger: 1.0 });
 
-  // ============ E · 04 变黑: yellow skin goes black ============
-  const EX = 6400, EY = 470;
+  // ============ E · 04 压干: cloth bag under wood ash; now a press; then crumble ============
+  const FX = 7500, FY = 470;
   svg(`<g id="rE">
-    ${G('pE0', EX, EY, pear(380))}
-    ${G('pE', EX, EY, pear(380, { fill: INK }))}
-    ${G('arE', EX + 320, EY - 40, T(0, 0, '黄', 64, { w: 900 }) + P('M-10 40 V120 m-18 -20 l18 20 l18 -20', { w: 8 }) + T(0, 200, '黑', 64, { w: 900 }))}</g>`);
-  region('rE', [[s(12), s(14, 0.9)]]);
-  ['pE', 'arE'].forEach(hide);
-  K.chapter(S(12), 4, 6, '变黑');
-  K.cam(S(12), S(12, 1.0), [5980, 80, 6860, 820], 'right');
-  say('e0', S(12), S(13, 0.2), [{ t: '第四步', size: 'M' }, { t: '变黑', size: 'L' }], { stagger: 0.4 });
-  show('arE', s(13, 0.3)); to($('pE'), s(13, 0.4), 2.4, { opacity: [0, 1] }, 'inOutSine'); K.cue(K.k(s(13, 0.4)), 'rise', 0.4);
-  const c1 = K.char('c1', EX + 300, EY + 300, 44); hide('c1'); show('c1', s(13, 0.6)); c1.face(S(13, 1.2), 'worried').emo(S(13, 1.6), 'sweat', 1.6); fade('c1', s(14, -0.2));
-  say('e1', S(13), EE(13, 0.5), [{ t: '冻着冻着', size: 'M', col: 'sub' }, { t: '黄皮变黑皮', size: 'L' }], { stagger: 1.0 });
+    <g id="bgE"><path d="M${FX - 230} ${FY - 20} Q${FX - 250} ${FY + 230} ${FX} ${FY + 240} Q${FX + 250} ${FY + 230} ${FX + 230} ${FY - 20} Z" fill="${INK}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>
+      ${P(`M${FX - 230} ${FY - 20} Q${FX} ${FY + 30} ${FX + 230} ${FY - 20}`, { w: 7, col: BG })}</g>
+    <g id="asE">${P(`M${FX - 270} ${FY - 40} Q${FX} ${FY - 200} ${FX + 270} ${FY - 40}`, { w: 10 })}${Array.from({ length: 22 }, (_, i) => `<circle cx="${f1(FX - 220 + (i % 11) * 44)}" cy="${f1(FY - 70 - Math.floor(i / 11) * 34 - Math.sin((i % 11) / 10 * Math.PI) * 70)}" r="8" fill="${INK}"/>`).join('')}${T(FX, FY - 220, '草木灰', 52, { w: 900 })}</g>
+    <g id="drE">${[0, 1, 2, 3].map((i) => G('de' + i, FX - 120 + i * 80, FY - 60, drop(0.55))).join('')}</g>
+    <g id="clE">${G('ckE', FX + 360, FY + 160, clock(60, 'ckEh'))}${T(FX + 360, FY + 280, '一天一夜', 46, { w: 900 })}</g></g>`);
+  region('rE', [[s(12), s(14, -0.3)]]);
+  ['asE', 'drE', 'clE'].forEach(hide);
+  K.chapter(S(12), 4, 7, '压干');
+  K.cam(S(12), S(12, 1.0), [FX - 420, FY - 320, FX + 480, FY + 380], 'right');
+  say('e0', S(12), S(13, 0.2), [{ t: '第四步', size: 'M' }, { t: '压干', size: 'L' }], { stagger: 0.4 });
+  show('asE', s(13, 0.8)); to($('asE'), s(13, 0.8), 0.5, { y: [-60, 0] }, 'outCubic'); K.cue(K.k(s(13, 1.0)), 'thud', 0.4);
+  show('drE', s(13, 1.6), 0.1); for (let i = 0; i < 4; i++) to($('de' + i), s(13, 1.6 + i * 0.2), 0.8, { y: [120, -60], opacity: [1, 0] }, 'outCubic');
+  to($('bgE'), s(13, 1.8), 1.6, { sy: [1, 0.82] }, 'inOutSine');
+  show('clE', s(13, 2.6)); E.onFrame((t) => { $('ckEh').setAttribute('transform', `rotate(${f1(Math.max(0, t - s(13, 2.6)) * 300)})`); });
+  say('e1', S(13), EE(13, 0.4), [{ t: '布袋装浆 盖草木灰', size: 'M', col: 'sub' }, { t: '吸水 一天一夜', size: 'L' }], { stagger: 1.2 });
+  const PX = 8800;
+  svg(`<g id="rE2">
+    <rect x="${PX - 230}" y="${FY - 330}" width="460" height="40" rx="10" fill="none" stroke="${INK}" stroke-width="9"/>
+    ${P(`M${PX - 190} ${FY - 290} V${FY + 300} M${PX + 190} ${FY - 290} V${FY + 300}`, { w: 10 })}
+    <g id="plE">${P(`M${PX} ${FY - 290} V${FY - 150}`, { w: 14 })}<rect x="${PX - 170}" y="${FY - 150}" width="340" height="40" rx="10" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/></g>
+    <rect id="blE" x="${PX - 150}" y="${FY - 100}" width="300" height="300" rx="20" fill="${INK}"/>
+    <rect x="${PX - 220}" y="${FY + 200}" width="440" height="36" rx="10" fill="none" stroke="${INK}" stroke-width="9"/>
+    <g id="crE">${Array.from({ length: 16 }, (_, i) => G('cr' + i, PX - 150 + (i % 4) * 100, FY + 20 + Math.floor(i / 4) * 60, `<rect x="-26" y="-22" width="52" height="44" rx="10" fill="${INK}"/>`)).join('')}</g></g>`);
+  region('rE2', [[s(14, -0.2), s(16, -0.3)]]);
+  hide('crE');
+  K.cut(S(14, -0.1), [PX - 380, FY - 380, PX + 380, FY + 330], 'right');
+  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(14, 0.3)) / 1.2)), ev = 1 - Math.pow(1 - u, 3); $('plE').setAttribute('transform', `translate(0 ${f1(ev * 120)})`); const h = 300 - ev * 120; $('blE').setAttribute('y', f1(FY + 200 - h)); $('blE').setAttribute('height', f1(h)); });
+  K.cue(K.k(s(14, 0.5)), 'thud', 0.6);
+  say('e2', S(14), EE(14, 0.4), [{ t: '现在', size: 'M', col: 'sub' }, { t: '机器压榨', size: 'L' }], { stagger: 0.6 });
+  fade('blE', s(15, 0.4), 0.2); show('crE', s(15, 0.4), 0.1); for (let i = 0; i < 16; i++) { const a = (i % 4 - 1.5) * 70, b = -60 - (i * 37) % 90; to($('cr' + i), s(15, 0.5), 0.8, { x: [0, a], y: [0, b], rotate: [0, (i * 53) % 90 - 45] }, 'outCubic'); }
+  K.cue(K.k(s(15, 0.5)), 'pop', 0.5);
+  say('e3', S(15), EE(15, 0.4), [{ t: '不干不湿的粉块', size: 'M', col: 'sub' }, { t: '再搓散', size: 'L' }], { stagger: 1.0 });
 
-  // ============ H · 原理: why black ============
+  // ============ F · 05 蒸 ============
+  const SX = 10200, SY = 470;
+  svg(`<g id="rF">
+    ${[0, 1, 2].map((i) => `<rect x="${SX - 260}" y="${SY - 60 + i * 110}" width="520" height="100" rx="18" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>${P(`M${SX - 220} ${SY - 10 + i * 110} H${SX + 220}`, { w: 5, op: 0.5 })}`).join('')}
+    <path d="M${SX - 280} ${SY - 70} Q${SX} ${SY - 200} ${SX + 280} ${SY - 70} Z" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <circle cx="${SX}" cy="${SY - 150}" r="20" fill="${INK}"/>
+    <g id="stF">${steam(SX, SY - 200, 4, 90, 60)}</g>
+    <g id="flF">${[-140, -50, 40, 130].map((x, i) => G('fl' + i, SX + x, SY + 330, `<path d="M0 -50 Q30 -10 18 20 Q0 40 -18 20 Q-30 -10 0 -50 Z" fill="${ACC}"/>`)).join('')}</g></g>`);
+  region('rF', [[s(16), s(18, -0.3)]]);
+  hide('stF'); hide('flF');
+  K.chapter(S(16), 5, 7, '蒸');
+  K.cam(S(16), S(16, 1.0), [SX - 420, SY - 380, SX + 420, SY + 400], 'right');
+  say('f0', S(16), S(17, 0.2), [{ t: '第五步', size: 'M' }, { t: '蒸', size: 'L' }], { stagger: 0.4 });
+  show('flF', s(17, 0.1)); E.onFrame((t) => { for (let i = 0; i < 4; i++) $('fl' + i).setAttribute('transform', `translate(${SX + [-140, -50, 40, 130][i]} ${SY + 330}) scale(1 ${f1(1 + 0.15 * Math.sin(t * 9 + i * 1.7))})`); });
+  show('stF', s(17, 0.6)); E.onFrame((t) => { $('stF').setAttribute('transform', `translate(0 ${f1(-((t * 40) % 30))})`); }); K.cue(K.k(s(17, 0.6)), 'whoosh_up', 0.4);
+  say('f1', S(17), EE(17, 0.5), [{ t: '粉进蒸笼', size: 'M', col: 'sub' }, { t: '大火蒸透', size: 'L' }], { stagger: 0.8 });
+
+  // ============ G · 06 打: stone mortar, the mallet falls again and again ============
+  const GX = 11600, GY = 470;
+  svg(`<g id="rG">
+    <path d="M${GX - 260} ${GY + 20} L${GX - 200} ${GY + 300} H${GX + 200} L${GX + 260} ${GY + 20}" fill="${BG}" stroke="${INK}" stroke-width="${SW}" stroke-linejoin="round"/>
+    <ellipse cx="${GX}" cy="${GY + 20}" rx="260" ry="60" fill="${BG}" stroke="${INK}" stroke-width="${SW}"/>
+    <ellipse id="dgG" cx="${GX}" cy="${GY + 24}" rx="170" ry="38" fill="${INK}"/>
+    ${G('mlG', GX + 40, GY - 20, `<g id="mlGi">${mallet()}</g>`)}
+    <g id="hitG">${[0, 1, 2, 3, 4, 5].map((i) => `<g transform="translate(${GX + 40} ${GY + 10}) rotate(${i * 60 - 150})">${P('M70 0 H110', { w: 9 })}</g>`).join('')}</g>
+    <g id="mcG">${G('gearG', GX + 380, GY - 200, `<circle r="60" fill="none" stroke="${INK}" stroke-width="${SW}"/><circle r="18" fill="${INK}"/>${Array.from({ length: 8 }, (_, i) => `<rect x="-14" y="-86" width="28" height="30" rx="6" fill="${INK}" transform="rotate(${i * 45})"/>`).join('')}`)}${T(GX + 380, GY - 70, '机器', 46, { w: 900 })}</g></g>`);
+  hide('mcG'); hide('hitG');
+  K.chapter(S(18), 6, 7, '打');
+  K.cam(S(18), S(18, 1.0), [GX - 420, GY - 400, GX + 560, GY + 360], 'right');
+  say('g0', S(18), S(19, 0.2), [{ t: '第六步', size: 'M' }, { t: '打', size: 'L' }], { stagger: 0.4 });
+  // pounding: a hit every 0.9 s from s(19)+0.6 to the end of s(21) (and again at 33)
+  const hits = []; for (let t0 = s(19, 0.6); t0 < e(21, -0.2); t0 += 0.9) hits.push(t0);
+  for (let t0 = s(33, 0.2); t0 < e(33, 0.2); t0 += 0.6) hits.push(t0);
+  hits.forEach((h, i) => K.cue(K.k(h), 'thud', i % 2 ? 0.45 : 0.6));
+  E.onFrame((t) => { let lift = 0, flash = 0; for (const h of hits) { const d = t - h; if (d > -0.45 && d <= 0) lift = Math.max(lift, Math.sin((d + 0.45) / 0.45 * Math.PI) * (d > -0.12 ? (-d / 0.12) : 1)); if (d > 0 && d < 0.18) flash = 1; }
+    $('mlGi').setAttribute('transform', `translate(0 ${f1(-lift * 170)})`); $('hitG').setAttribute('opacity', flash ? 1 : 0); $('dgG').setAttribute('ry', f1(flash ? 30 : 38)); });
+  set($('hitG'), -10, { opacity: 1 });
+  say('g1', S(19), EE(19, 0.3), [{ t: '倒进石臼', size: 'M', col: 'sub' }, { t: '一下一下地舂', size: 'L' }], { stagger: 1.0 });
+  say('g2', S(20), EE(20, 0.3), [{ t: '舂得越多 力气越大', size: 'M', col: 'sub' }, { t: '越实 越有嚼劲', size: 'L' }], { stagger: 1.4 });
+  show('mcG', s(21, 0.8)); E.onFrame((t) => { $('gearG').setAttribute('transform', `translate(${GX + 380} ${GY - 200}) rotate(${f1(Math.max(0, t - s(21, 0.8)) * 120)})`); }); K.cue(K.k(s(21, 0.8)), 'pop', 0.5);
+  say('g3', S(21), EE(21, 0.4), [{ t: '最累的一步', size: 'M', col: 'sub' }, { t: '现在多交给机器', size: 'L' }], { stagger: 1.0 });
+
+  // ============ H · 07 成型: roll into a stick, print the board's pattern, dry 2–3 days ============
+  const HX = 13000, HY = 470;
+  svg(`<g id="rH">
+    ${G('dgH', HX - 40, HY - 40, `<ellipse rx="140" ry="90" fill="${INK}"/>`)}
+    ${G('stH', HX - 40, HY - 40, cake(520, 120))}
+    ${G('ptH', HX - 40, HY - 40, cake(520, 120, { pat: 1 }))}
+    ${G('bdH', HX - 40, HY - 250, `<rect x="-280" y="-60" width="560" height="120" rx="14" fill="none" stroke="${INK}" stroke-width="${SW}"/>${[-180, -60, 60, 180].map((x) => `<circle cx="${x}" r="26" fill="none" stroke="${INK}" stroke-width="7"/>`).join('')}` + T(330, 18, '年糕板', 44, { w: 900, a: 'start' }))}
+    <g id="drH">${[0, 1, 2].map((i) => G('dh' + i, HX - 40, HY + 160 + i * 90, cake(460, 70, { pat: 1 }))).join('')}${G('ckH', HX + 330, HY + 250, clock(56, 'ckHh'))}${T(HX + 330, HY + 370, '两三天', 46, { w: 900 })}</g></g>`);
+  region('rH', [[s(22), s(24, -0.4)]]);
+  ['stH', 'ptH', 'bdH', 'drH'].forEach(hide);
+  K.chapter(S(22), 7, 7, '成型');
+  K.cam(S(22), S(22, 1.0), [HX - 420, HY - 360, HX + 460, HY + 420], 'right');
+  say('h0', S(22), S(23, 0.2), [{ t: '第七步', size: 'M' }, { t: '成型', size: 'L' }], { stagger: 0.4 });
+  fade('dgH', s(23, 0.4), 0.2); show('stH', s(23, 0.4), 0.2); to($('stH'), s(23, 0.4), 0.7, { sx: [0.3, 1] }, 'outBack');
+  show('bdH', s(23, 1.2)); to($('bdH'), s(23, 1.6), 0.3, { y: [0, 160] }, 'inQuad'); to($('bdH'), s(23, 1.9), 0.4, { y: 0, opacity: 0 }, 'outCubic'); K.cue(K.k(s(23, 1.9)), 'thud', 0.5);
+  show('ptH', s(23, 1.9), 0.1); fade('stH', s(23, 2.0), 0.1);
+  show('drH', s(23, 3.0)); K.cue(K.k(s(23, 3.0)), 'tick', 0.5); E.onFrame((t) => { $('ckHh').setAttribute('transform', `rotate(${f1(Math.max(0, t - s(23, 3.0)) * 360)})`); });
+  say('h1', S(23), EE(23, 0.4), [{ t: '搓条 印花', size: 'L' }, { t: '晾两三天 变硬', size: 'M', col: 'sub' }], { stagger: 1.6 });
+
+  // ============ I · 原理: why 粳米 ============
   const RY = 1800;
-  // H1: why black? (match cut: the black pear flies down into this frame)
-  svg(`<g id="rH1">${G('pH', 760, RY, pear(380, { fill: INK }))}</g>`);
-  region('rH1', [[s(14, -0.2), s(15, -0.3)]]);
-  const c2 = K.char('c2', 1110, RY + 260, 54); hide('c2');
-  K.cam(S(14, -0.1), S(14, 0.8), [340, RY - 380, 1300, RY + 360], 'right');
-  K.tr.morph(S(14, -0.1), S(14, 0.8), 'pE', 'pH');
-  show('c2', s(14, 0.6)); c2.face(S(14, 0.7), 'surprised').emo(S(14, 0.9), 'q', 2);
-  say('h0', S(14), S(15, 0.9), [{ t: '为什么', size: 'M' }, { t: '会黑？', size: 'XL' }], { stagger: 0.5 });
-  fade('c2', s(15, -0.3));
-  // H2: water in cells → ice swells → cells burst
-  const QX = 2100;
-  svg(`<g id="rH2">
-    <g id="clQ">${cells(QX, RY, 'cq')}</g>
-    <g id="wdQ">${Array.from({ length: 9 }, (_, i) => G('wq' + i, QX - 180 + (i % 3) * 180, RY - 180 + Math.floor(i / 3) * 180 + 10, drop(0.9))).join('')}</g>
-    <g id="icQ">${Array.from({ length: 9 }, (_, i) => G('iq' + i, QX - 180 + (i % 3) * 180, RY - 180 + Math.floor(i / 3) * 180, flake(58, 9))).join('')}</g></g>`);
-  region('rH2', [[s(15, -0.2), s(17, 1.0)]]);
-  ['wdQ', 'icQ'].forEach(hide);
-  K.cut(S(15, -0.1), [QX - 400, RY - 380, QX + 400, RY + 400], 'right');
-  show('wdQ', s(15, 0.4), 0.1); for (let i = 0; i < 9; i++) pop('wq' + i, s(15, 0.4 + i * 0.08)); K.cue(K.k(s(15, 0.5)), 'drip', 0.5);
-  say('h1', S(15, 1.0), EE(15, 0.4), [{ t: '梨里的水', size: 'M' }, { t: '装在细胞里', size: 'L' }], { stagger: 0.6 });
-  fade('wdQ', s(16, 0.3), 0.2); show('icQ', s(16, 0.3), 0.1); for (let i = 0; i < 9; i++) to($('iq' + i), s(16, 0.3), 1.0, { scale: [0.3, 1.1] }, 'outCubic');
-  K.cue(K.k(s(16, 1.3)), 'thud', 0.5);
-  E.onFrame((t) => { const torn = t > s(16, 1.3); for (let i = 0; i < 9; i++) $('cq' + i).setAttribute('stroke-dasharray', torn ? '44 28' : 'none'); });
-  say('h2', S(16), EE(16, 0.3), [{ t: '一结冰 变大', size: 'M' }, { t: '把细胞撑破', size: 'L' }], { stagger: 0.8 });
-  // H3: the enzyme meets the polyphenol (and air) → quinone → brown pigment
-  const MX = 3500;
-  svg(`<g id="rH3">
-    <g id="mtH">
-    ${G('enz', MX - 280, RY - 40, `<path d="M-110 -70 Q0 -160 110 -70 Q160 0 110 70 L36 18 L-36 70 Q-160 0 -110 -70 Z" fill="${INK}"/>` + T(0, 170, '多酚氧化酶', 52, { w: 900 }))}
-    ${G('phn', MX + 280, RY - 40, hexa(100, 12) + `<circle r="30" fill="${INK}"/>` + T(0, 170, '多酚', 52, { w: 900 }))}
-    ${G('oxy', MX, RY - 330, `<circle r="56" fill="none" stroke="${INK}" stroke-width="10"/>` + T(0, 20, 'O₂', 54, { w: 900, num: 1 }) + T(0, 120, '空气', 46, { w: 900 }))}
-    ${G('spk', MX, RY - 40, `<circle r="70" fill="${ACC}"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<g transform="rotate(${i * 45})">${P('M0 -96 V-136', { w: 12, col: ACC })}</g>`).join('')}`)}</g>
-    <g id="chn">
-      ${G('m1', MX - 360, RY, hexa(84, 11) + `<circle r="24" fill="${INK}"/>` + T(0, 160, '多酚', 52, { w: 900 }))}
-      ${P(`M${MX - 240} ${RY} h100 m-26 -24 l26 24 l-26 24`, { w: 11, id: 'ar1' })}
-      ${G('m2', MX, RY, hexa(84, 11) + T(0, -104, 'O', 50, { w: 900, num: 1 }) + T(0, 138, 'O', 50, { w: 900, num: 1 }) + T(0, 220, '醌', 52, { w: 900 }))}
-      ${P(`M${MX + 140} ${RY} h100 m-26 -24 l26 24 l-26 24`, { w: 11, id: 'ar2' })}
-      ${G('m3', MX + 400, RY, `<path d="M-130 -44 Q-90 -100 -14 -58 Q58 -116 116 -44 Q160 28 86 58 Q14 100 -58 58 Q-160 58 -130 -44 Z" fill="${INK}"/>` + T(0, 160, '褐色色素', 52, { w: 900 }))}</g></g>`);
-  region('rH3', [[s(17, 0.8), s(19, -0.3)]]);
-  ['oxy', 'spk', 'chn', 'm1', 'm2', 'm3', 'ar1', 'ar2'].forEach(hide); hide('enz'); hide('phn');
-  K.cut(S(17, 0.8), [MX - 470, RY - 440, MX + 470, RY + 200], 'right');
-  pop('enz', s(17, 1.0)); pop('phn', s(17, 1.4));
-  to($('enz'), s(17, 2.2), 0.8, { x: [0, 150] }, 'inOutCubic'); to($('phn'), s(17, 2.2), 0.8, { x: [0, -150] }, 'inOutCubic');
-  pop('oxy', s(17, 3.0)); to($('oxy'), s(17, 3.3), 0.6, { y: [0, 230] }, 'inCubic'); fade('oxy', s(17, 3.85), 0.15);
-  show('spk', s(17, 3.9), 0.15); to($('spk'), s(17, 3.9), 0.4, { scale: [0.3, 1] }, 'outBack'); K.cue(K.k(s(17, 3.9)), 'pop_big', 0.6);
-  say('h3', S(17), EE(17, 0.3), [{ t: '多酚氧化酶', size: 'L' }, { t: '碰上多酚 碰上空气', size: 'M', col: 'acc' }], { stagger: 1.4 });
-  fade('mtH', s(18, -0.1), 0.3);
-  K.cam(S(18), S(18, 0.6), [MX - 520, RY - 300, MX + 580, RY + 320], 'right');
-  show('chn', s(18, 0.2), 0.1); pop('m1', s(18, 0.3)); show('ar1', s(18, 0.9)); pop('m2', s(18, 1.1)); K.cue(K.k(s(18, 1.1)), 'tick', 0.5); show('ar2', s(18, 2.0)); pop('m3', s(18, 2.2)); K.cue(K.k(s(18, 2.2)), 'pop', 0.5);
-  say('h4', S(18), EE(18, 0.3), [{ t: '多酚 → 醌', size: 'M' }, { t: '褐色色素', size: 'L' }], { stagger: 1.0 });
-  // H4: cut pear: black skin, pale flesh
-  const NX = 4900;
-  svg(`<g id="rH4">
-    ${G('hpN', NX - 80, RY + 40, halfPear(460))}
-    <g id="lbN">${T(NX + 240, RY - 80, '皮：酶多 酚多', 44, { w: 900, a: 'start' })}${T(NX + 240, RY + 10, '还贴着空气', 44, { w: 900, a: 'start' })}${P(`M${NX + 230} ${RY - 95} L${NX + 120} ${RY - 40}`, { w: 8 })}
-      ${T(NX + 240, RY + 200, '肉：少', 44, { w: 900, a: 'start' })}${P(`M${NX + 230} ${RY + 185} L${NX} ${RY + 170}`, { w: 8 })}</g></g>`);
-  region('rH4', [[s(19, -0.2), s(20, -0.3)]]);
-  hide('lbN');
-  K.cut(S(19, -0.1), [NX - 400, RY - 400, NX + 560, RY + 380], 'right');
-  to($('hpN'), s(19, 0.0), 0.5, { scale: [0.9, 1] }, 'outBack'); show('lbN', s(19, 1.0)); K.cue(K.k(s(19, 1.0)), 'tick', 0.5);
-  say('h5', S(19), EE(19, 0.3), [{ t: '酶和多酚 皮里多', size: 'M', col: 'sub' }, { t: '皮黑 肉白', size: 'L' }], { stagger: 1.6 });
-  // H5: slow — cold alone is not enough, it needs time
-  const OX = 6300;
-  svg(`<g id="rH5">
-    ${G('snO', OX - 260, RY - 100, flake(70, 10))}${T(OX - 260, RY + 40, '冷', 56, { w: 900 })}
-    ${T(OX - 80, RY - 80, '+', 80, { w: 900, num: 1 })}
-    ${G('ckO', OX + 120, RY - 100, `<circle r="70" fill="none" stroke="${INK}" stroke-width="10"/><path id="ckOh" d="M0 0 V-46" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`)}${T(OX + 120, RY + 40, '时间', 56, { w: 900 })}
-    <rect x="${OX - 340}" y="${RY + 140}" width="620" height="60" rx="30" fill="none" stroke="${INK}" stroke-width="9"/>
-    <rect id="pbO" x="${OX - 330}" y="${RY + 150}" width="600" height="40" rx="20" fill="${INK}"/></g>`);
-  region('rH5', [[s(20, -0.2), s(21, -0.3)]]);
-  K.cut(S(20, -0.1), [OX - 460, RY - 360, OX + 380, RY + 340], 'right');
-  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(20, 0.3)) / Math.max(1, e(20) - s(20, 0.3)))); $('pbO').setAttribute('width', f1(Math.max(1, 600 * u))); $('ckOh').setAttribute('transform', `rotate(${f1(u * 720)})`); });
-  say('h6', S(20), EE(20, 0.4), [{ t: '反应很慢', size: 'L' }, { t: '光冷不够 还得给够时间', size: 'M', col: 'sub' }], { stagger: 1.0 });
-
-  // ============ I · 05 缓梨: cold water, an ice shell grows ============
-  const IX = 8000, IY = 470;
-  svg(`<g id="rI">
-    ${G('bsI', IX, IY + 120, basin(600))}
-    ${G('pI', IX, IY + 60, pear(300, { fill: INK }) + `<g id="coI">${flake(70, 10, BG)}</g>`)}
-    <path id="shI" d="${pearD(360)}" transform="translate(${IX} ${IY + 54})" data-bt="translate(${IX} ${IY + 54})" fill="none" stroke="${INK}" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/>
-    <path id="shI2" d="${pearD(372)}" transform="translate(${IX} ${IY + 52})" data-bt="translate(${IX} ${IY + 52})" fill="none" stroke="${INK}" stroke-width="14" stroke-dasharray="2 12" stroke-linecap="round"/>
-    <g id="tpI">${T(IX - 120, IY - 260, '梨 低于 0℃', 54, { w: 900, a: 'end' })}${T(IX, IY + 430, '水 高于 0℃', 54, { w: 900 })}</g>
-    <g id="htI">${[[-260, 60, 0], [260, 60, 180], [-230, 280, -20], [230, 280, 200], [0, 420, -90]].map(([x, y, a], i) => `<g id="ht${i}" data-bt="translate(${IX + x} ${IY + y}) rotate(${a})" transform="translate(${IX + x} ${IY + y}) rotate(${a})">${P('M-40 0 H30 m-22 -20 l22 20 l-22 20', { w: 11, col: ACC })}</g>`).join('')}</g></g>`);
-  region('rI', [[s(21), s(26, 1.7)]]);
-  ['pI', 'shI', 'shI2', 'tpI', 'htI'].forEach(hide);
-  K.chapter(S(21), 5, 6, '缓梨');
-  K.cam(S(21), S(21, 1.0), [7560, 60, 8440, 820], 'right');
-  say('i0', S(21), S(22, 0.2), [{ t: '第五步', size: 'M' }, { t: '缓梨', size: 'L' }], { stagger: 0.4 });
-  show('pI', s(22, 0.3), 0.1); to($('pI'), s(22, 0.3), 0.6, { y: [-420, 0] }, 'inQuad'); K.cue(K.k(s(22, 0.9)), 'drip', 0.7);
-  to($('bsI'), s(22, 0.9), 0.2, { sy: [1, 0.96] }, 'outCubic'); to($('bsI'), s(22, 1.1), 0.3, { sy: 1 }, 'outBack');
-  say('i1', S(22), EE(22, 0.3), [{ t: '泡进冷水', size: 'L' }, { t: '东北话叫「缓」', size: 'M', col: 'sub' }], { stagger: 0.9 });
-  show('shI', s(23, 0.3), 0.8); K.cue(K.k(s(23, 0.3)), 'rise', 0.4);
-  const c3 = K.char('c3', IX + 350, IY + 330, 46); hide('c3'); show('c3', s(23, 0.5)); c3.face(S(23, 0.8), 'surprised').emo(S(23, 1.0), 'ex', 1.6); fade('c3', s(24, -0.2));
-  say('i2', S(23), EE(23, 0.3), [{ t: '外面结出', size: 'M' }, { t: '一层冰壳', size: 'L' }], { stagger: 0.7 });
-  K.cam(S(24), S(24, 0.9), [7460, 20, 8540, 920], 'right');
-  show('tpI', s(24, 0.3)); K.cue(K.k(s(24, 0.3)), 'tick', 0.5);
-  say('i3', S(24), EE(24, 0.3), [{ t: '冻梨比冷水还冷', size: 'L' }, { t: '贴着的水先结冰', size: 'M', col: 'sub' }], { stagger: 1.2 });
-  fade('tpI', s(25, -0.1));
-  show('htI', s(25, 0.4), 0.1); for (let i = 0; i < 5; i++) pop('ht' + i, s(25, 0.4 + i * 0.12)); K.cue(K.k(s(25, 0.4)), 'whoosh_up', 0.4);
-  E.onFrame((t) => { const u = Math.max(0, t - s(25, 0.6)); for (let i = 0; i < 5; i++) { const el = $('ht' + i); const b = el.dataset.bt; el.setAttribute('transform', `${b} translate(${f1(Math.sin(u * 4 + i) * 10)} 0)`); } });
-  to($('coI'), s(25, 1.2), Math.max(1, e(25) - s(25, 1.2)), { scale: [1, 0.15] }, 'inOutSine');
-  say('i4', S(25), EE(25, 0.3), [{ t: '结冰放热', size: 'L' }, { t: '水往里送热 从外往里化', size: 'M', col: 'sub' }], { stagger: 1.0 });
-  fade('htI', s(26, -0.1)); show('shI2', s(26, 0.1), 0.6); K.cue(K.k(s(26, 0.2)), 'thud', 0.4);
-  // hot water does not work: a second, smaller basin with steam; outside soft, core still hard
+  const IX = 700;
+  svg(`<g id="rI1">
+    ${G('gnI', IX - 220, RY - 40, `<g transform="rotate(-20)">${grain(4)}</g>` + T(0, 170, '糯米', 52, { w: 900 }))}
+    ${G('gjI', IX + 220, RY - 40, `<g transform="rotate(-20)">${grain(4, BG)}</g>` + T(0, 170, '粳米', 52, { w: 900 }))}</g>`);
+  region('rI1', [[s(24, -0.3), s(25, -0.3)]]);
+  const c2 = K.char('c2', IX, RY - 260, 50); hide('c2');
+  K.cut(S(24, -0.2), [IX - 440, RY - 380, IX + 440, RY + 300], 'right');
+  show('c2', s(24, 0.2)); c2.face(S(24, 0.3), 'surprised').emo(S(24, 0.5), 'q', 2); fade('c2', s(25, -0.4));
+  say('i0', S(24), EE(24, 0.4), [{ t: '为什么', size: 'M' }, { t: '不用糯米？', size: 'XL' }], { stagger: 0.5 });
+  // two kinds of starch: branched (tree) and straight chains
+  const JX = 2100;
   svg(`<g id="rI2">
-    ${G('bsH', IX + 700, IY + 160, basin(560))}
-    <g id="stH">${[-250, -190, 190, 250].map((x) => P(`M${IX + 700 + x} ${IY + 60} q-16 -30 0 -60 t0 -60`, { w: 9 })).join('')}</g>
-    ${G('pHh', IX + 700, IY + 100, pear(280, { fill: INK, shine: false }) + `<g>${flake(60, 10, BG)}</g>`)}
-    ${G('xH', IX + 1000, IY - 160, cross(40))}</g>`);
-  region('rI2', [[s(26, 1.8), s(27, -0.3)]]);
-  hide('xH');
-  K.cam(S(26, 1.6), S(26, 2.4), [IX + 260, -40, IX + 1140, 780], 'right');
-  pop('xH', s(26, 3.2)); K.cue(K.k(s(26, 3.2)), 'thud', 0.5);
-  say('i5', S(26), EE(26, 0.4), [{ t: '冰壳厚了 差不多缓好', size: 'M', col: 'sub' }, { t: '热水反而不行', size: 'L' }, { t: '外面化了 里面还硬', size: 'M', col: 'sub' }], { stagger: 1.4 });
+    ${G('trI', JX - 230, RY - 30, tree(1.15) + T(0, 260, '支链淀粉', 50, { w: 900 }))}
+    <g id="chI">${[0, 1, 2].map((i) => G('ch' + i, JX + 240, RY - 100 + i * 80, beads(chainPts(9, 300), 11, ACC) + P('M-150 0 H150', { w: 5, col: ACC }))).join('')}${T(JX + 240, RY + 230, '直链淀粉', 50, { w: 900 })}</g>
+    ${G('skI', JX - 230, RY - 30, P('M-120 -60 Q-40 40 60 -20 Q140 -80 120 60', { w: 7, dash: '4 16' }))}</g>`);
+  region('rI2', [[s(25, -0.2), s(27, -0.3)]]);
+  ['trI', 'chI', 'skI'].forEach(hide);
+  K.cut(S(25, -0.1), [JX - 470, RY - 340, JX + 470, RY + 320], 'right');
+  pop('trI', s(25, 0.6)); K.cue(K.k(s(25, 0.6)), 'pop', 0.5); pop('chI', s(25, 1.2)); K.cue(K.k(s(25, 1.2)), 'pop', 0.5);
+  say('i1', S(25), EE(25, 0.3), [{ t: '米里的淀粉', size: 'M', col: 'sub' }, { t: '分两种', size: 'L' }], { stagger: 0.7 });
+  K.cam(S(26), S(26, 0.8), [JX - 480, RY - 300, JX + 40, RY + 300], 'right');
+  to($('chI'), s(26, 0.1), 0.4, { opacity: 0.25 }, 'linear');
+  show('skI', s(26, 2.0)); E.onFrame((t) => { const u = Math.max(0, t - s(26, 2.0)); $('trI').setAttribute('transform', `translate(${JX - 230} ${RY - 30}) rotate(${f1(Math.sin(u * 3) * 4)})`); });
+  say('i2', S(26), EE(26, 0.3), [{ t: '支链淀粉', size: 'L' }, { t: '像树 枝杈缠在一起 特别黏', size: 'M', col: 'sub' }], { stagger: 1.0 });
+  // bars: 糯米 >90% branched; 粳米 10–20% straight
+  const LX = 3600;
+  const bar = (id, y, lab) => `<g id="${id}"><rect x="${LX - 300}" y="${y}" width="600" height="90" rx="16" fill="none" stroke="${INK}" stroke-width="9"/>${T(LX - 330, y + 64, lab, 50, { w: 900, a: 'end' })}</g>`;
+  svg(`<g id="rI3">
+    ${bar('bn', RY - 220, '糯米')}<rect id="bnF" x="${LX - 292}" y="${RY - 212}" width="560" height="74" rx="12" fill="${INK}"/>
+    <g id="bnT">${T(LX, RY - 260, '九成以上 支链', 46, { w: 900 })}</g>
+    <g id="bjG">${bar('bj', RY + 60, '粳米')}<rect id="bjF" x="${LX - 292}" y="${RY + 68}" width="584" height="74" rx="12" fill="${INK}"/><rect id="bjA" x="${LX + 292 - 90}" y="${RY + 68}" width="90" height="74" rx="12" fill="${ACC}"/>
+    ${T(LX + 160, RY + 230, '一到两成 直链', 46, { w: 900, col: ACC })}</g></g>`);
+  region('rI3', [[s(27, -0.2), s(30, -0.3)]]);
+  ['bnT', 'bjG'].forEach(hide);
+  K.cut(S(27, -0.1), [LX - 520, RY - 360, LX + 380, RY + 300], 'right');
+  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(27, 0.3)) / 1.0)), ev = 1 - Math.pow(1 - u, 3); $('bnF').setAttribute('width', f1(Math.max(1, 560 * ev))); });
+  show('bnT', s(27, 1.3)); K.cue(K.k(s(27, 1.3)), 'tick', 0.5);
+  say('i3', S(27), EE(27, 0.3), [{ t: '糯米', size: 'M', col: 'sub' }, { t: '九成以上都是它', size: 'L' }], { stagger: 0.6 });
+  // 28: straight chains, big
+  const MX = 5000;
+  svg(`<g id="rI4">${[0, 1, 2, 3].map((i) => G('sc' + i, MX, RY - 150 + i * 90, beads(chainPts(13, 520), 13, ACC) + P('M-260 0 H260', { w: 6, col: ACC }))).join('')}${T(MX, RY + 270, '一根根长链', 50, { w: 900 })}</g>`);
+  region('rI4', [[s(28, -0.2), s(29, -0.3)]]);
+  K.cut(S(28, -0.1), [MX - 400, RY - 330, MX + 400, RY + 330], 'right');
+  [0, 1, 2, 3].forEach((i) => to($('sc' + i), s(28, 0.2 + i * 0.15), 0.6, { opacity: [0, 1], x: [-120, 0] }, 'outCubic')); K.cue(K.k(s(28, 0.3)), 'whoosh_up', 0.4);
+  say('i4', S(28), EE(28, 0.3), [{ t: '直链淀粉', size: 'L', col: 'acc' }, { t: '一根根长链', size: 'M', col: 'sub' }], { stagger: 0.8 });
+  // 29: back to the bars, 粳米
+  K.cut(S(29, -0.1), [LX - 520, RY - 360, LX + 380, RY + 300], 'right');
+  show('bjG', s(29, 0.1)); to($('bjA'), s(29, 0.6), 0.5, { opacity: [0, 1] }, 'linear'); K.cue(K.k(s(29, 0.6)), 'pop', 0.5);
+  say('i5', S(29), EE(29, 0.4), [{ t: '粳米里', size: 'M', col: 'sub' }, { t: '大约一到两成', size: 'L' }], { stagger: 0.6 });
+  // 30: cooled, the long chains line up → firm
+  const NX = 6400;
+  svg(`<g id="rI5"><rect x="${NX - 280}" y="${RY - 240}" width="560" height="440" rx="40" fill="none" stroke="${INK}" stroke-width="${SW}"/>
+    <g id="lnI">${Array.from({ length: 7 }, (_, i) => `<g id="ln${i}"></g>`).join('')}</g>
+    ${G('ckI', NX + 380, RY - 160, `<g>${Array.from({ length: 3 }, (_, i) => `<g transform="rotate(${i * 60})">${P('M0 -40 V40', { w: 8 })}</g>`).join('')}</g>` + T(0, 100, '放凉', 44, { w: 900 }))}</g>`);
+  region('rI5', [[s(30, -0.2), s(31, -0.3)]]);
+  hide('ckI');
+  K.cut(S(30, -0.1), [NX - 400, RY - 330, NX + 480, RY + 300], 'right');
+  pop('ckI', s(30, 0.5));
+  E.onFrame((t) => { const u = Math.min(1, Math.max(0, (t - s(30, 1.0)) / 2.2)), ev = u * u * (3 - 2 * u);
+    for (let i = 0; i < 7; i++) { const a0 = ((i * 67) % 180 - 90) * Math.PI / 180, a = a0 * (1 - ev); const cx = NX + (((i * 113) % 300) - 150) * (1 - ev), cy = RY - 20 + (i - 3) * 56 * ev + (((i * 71) % 240) - 120) * (1 - ev);
+      const pts = chainPts(9, 300, a, 26 * (1 - ev), i).map(([x, y]) => [x + cx, y + cy]); $('ln' + i).innerHTML = beads(pts, 11, ACC); } });
+  K.cue(K.k(s(30, 1.0)), 'rise', 0.4);
+  say('i6', S(30), EE(30, 0.4), [{ t: '蒸熟放凉', size: 'M', col: 'sub' }, { t: '长链重新排整齐', size: 'L' }, { t: '年糕变紧实', size: 'M', col: 'acc' }], { stagger: 1.1 });
+  // 31: slices, into the pan
+  const OX = 7900;
+  svg(`<g id="rI6">${G('stO', OX - 60, RY - 160, cake(480, 120))}
+    <g id="slO">${[0, 1, 2, 3, 4].map((i) => G('so' + i, OX - 220 + i * 100, RY - 160, slice(44, 60))).join('')}</g>
+    ${G('knO', OX + 260, RY - 300, `<path d="M0 -40 L0 120 L60 120 Q60 0 0 -40 Z" fill="${BG}" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><rect x="-8" y="-130" width="16" height="90" rx="6" fill="${INK}"/>`)}
+    ${G('pnO', OX - 40, RY + 170, `<path d="M-260 -30 Q-250 70 -170 80 H170 Q250 70 260 -30" fill="none" stroke="${INK}" stroke-width="${SW}" stroke-linecap="round"/>${P('M260 -10 H420', { w: 18 })}` + steam(0, -60, 3, 90, 40))}</g>`);
+  region('rI6', [[s(31, -0.2), s(32, -0.3)]]);
+  ['slO', 'pnO'].forEach(hide);
+  K.cut(S(31, -0.1), [OX - 400, RY - 400, OX + 460, RY + 320], 'right');
+  to($('knO'), s(31, 0.3), 0.8, { x: [0, -480] }, 'inOutCubic'); K.cue(K.k(s(31, 0.5)), 'swish', 0.5); fade('knO', s(31, 1.1), 0.2);
+  fade('stO', s(31, 1.0), 0.1); show('slO', s(31, 1.0), 0.1); K.cue(K.k(s(31, 1.0)), 'tick', 0.5);
+  show('pnO', s(31, 1.9)); for (let i = 0; i < 5; i++) to($('so' + i), s(31, 2.0 + i * 0.1), 0.6, { y: [0, 280], scale: [1, 0.7] }, 'inQuad');
+  say('i7', S(31), EE(31, 0.4), [{ t: '能切成片', size: 'L' }, { t: '炒 煮 软而不糊', size: 'M', col: 'sub' }], { stagger: 1.2 });
 
-  // ============ J · 06 开吃 ============
-  const JX = 9900, JY = 470;
-  svg(`<g id="rJ">
-    <g id="shJ">${[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => G('sj' + i, JX + a * 120, JY + b * 150, P(`M${-a * 20} ${-60} Q${a * 70} ${-30} ${a * 40} ${60}`, { w: 22 }))).join('')}</g>
-    ${G('pJ', JX, JY + 40, pear(320, { fill: INK }))}
-    ${G('stJ', JX + 30, JY - 230, `<rect x="-14" y="-110" width="28" height="220" rx="10" fill="${BG}" stroke="${INK}" stroke-width="9"/>`)}
-    ${G('dpJ', JX - 210, JY - 40, drop(0.9))}</g>`);
-  region('rJ', [[s(27), s(29, -0.3)]]);
-  ['stJ', 'dpJ'].forEach(hide);
-  K.chapter(S(27), 6, 6, '开吃');
-  K.cam(S(27), S(27, 1.0), [9480, 60, 10340, 820], 'right');
-  say('j0', S(27), S(28, 0.2), [{ t: '第六步', size: 'M' }, { t: '开吃', size: 'L' }], { stagger: 0.4 });
-  K.cue(K.k(s(28, 0.2)), 'tick', 0.7);
-  for (let i = 0; i < 4; i++) { const a = [-1, 1, -1, 1][i], b = [-1, -1, 1, 1][i]; to($('sj' + i), s(28, 0.2), 0.7, { x: [0, a * 160], y: [0, b * 100], rotate: [0, a * 40], opacity: [1, 0] }, 'outCubic'); }
-  pop('stJ', s(28, 1.6)); to($('stJ'), s(28, 1.6), 0.5, { y: [-80, 0] }, 'outCubic'); K.cue(K.k(s(28, 1.8)), 'pop', 0.5);
-  pop('dpJ', s(28, 2.4));
-  const c4 = K.char('c4', JX + 330, JY + 300, 50); hide('c4'); show('c4', s(28, 0.6)); c4.face(S(28, 1.8), 'happy').emo(S(28, 2.2), 'heart', 2);
-  say('j1', S(28), EE(28, 0.5), [{ t: '敲开冰壳 皮一撕就下', size: 'M', col: 'sub' }, { t: '吸着吃', size: 'L' }], { stagger: 1.6 });
+  // ============ J · 嚼劲? — pounded out (match: back to the mortar) ============
+  const c3 = K.char('c3', GX - 380, GY + 200, 50); hide('c3');
+  K.cut(S(32, -0.1), [GX - 560, GY - 400, GX + 420, GY + 360], 'right');
+  region('rG', [[s(18), s(22, -0.3)], [s(32, -0.15), s(34, -0.3)]]);
+  show('c3', s(32, 0.1)); c3.face(S(32, 0.2), 'surprised').emo(S(32, 0.4), 'q', 1.8); c3.face(S(33, 0.3), 'happy');
+  say('j0', S(32), EE(32, 0.3), [{ t: '软糯和嚼劲', size: 'M', col: 'sub' }, { t: '哪来的？', size: 'L' }], { stagger: 0.6 });
+  say('j1', S(33), EE(33, 0.4), [{ t: '一下一下', size: 'M', col: 'sub' }, { t: '舂出来的', size: 'L' }], { stagger: 0.6 });
+  fade('c3', s(34, -0.3));
 
-  // ============ K · sweeter? total sugar is the same ============
-  const KX = 7600;
-  svg(`<g id="rK1">
-    ${G('pK0', KX - 200, RY, pear(260))}${G('pK1', KX + 200, RY, pear(260, { fill: INK }))}
-    ${T(KX - 200, RY + 260, '鲜梨', 46, { w: 900 })}${T(KX + 200, RY + 260, '冻梨', 46, { w: 900 })}</g>`);
-  region('rK1', [[s(29, -0.2), s(30, -0.3)]]);
-  const c5 = K.char('c5', KX, RY - 260, 46); hide('c5');
-  K.cut(S(29, -0.1), [KX - 440, RY - 400, KX + 440, RY + 360], 'right');
-  show('c5', s(29, 0.3)); c5.face(S(29, 0.4), 'surprised').emo(S(29, 0.6), 'q', 2);
-  fade('c4', s(29, -0.3));
-  say('k0', S(29), EE(29, 0.3), [{ t: '冻梨', size: 'M' }, { t: '更甜？', size: 'XL' }], { stagger: 0.5 });
-  // equal bars
-  const LX = 8900;
-  svg(`<g id="rK2">
-    ${P(`M${LX - 300} ${RY + 200} H${LX + 300}`, { w: 9 })}
-    <rect id="bk0" x="${LX - 220}" y="${RY - 140}" width="150" height="340" rx="14" fill="none" stroke="${INK}" stroke-width="10"/>
-    <rect id="bk1" x="${LX + 70}" y="${RY - 136}" width="150" height="336" rx="14" fill="${INK}"/>
-    ${T(LX - 145, RY + 270, '冻前', 46, { w: 900 })}${T(LX + 145, RY + 270, '冻后', 46, { w: 900 })}
-    ${G('eqK', LX, RY - 230, T(0, 20, '≈', 90, { w: 900, num: 1 }))}</g>`);
-  region('rK2', [[s(30, -0.2), s(31, -0.3)]]);
-  hide('eqK');
-  K.cut(S(30, -0.1), [LX - 420, RY - 380, LX + 420, RY + 340], 'right');
-  E.onFrame((t) => { [['bk0', 0.4, 340], ['bk1', 0.8, 336]].forEach(([id, d, H]) => { const u = Math.min(1, Math.max(0, (t - s(30, d)) / 0.7)), ev = 1 - Math.pow(1 - u, 3), h = Math.max(1, H * ev); $(id).setAttribute('y', f1(RY + 200 - h)); $(id).setAttribute('height', f1(h)); }); }); pop('eqK', s(30, 1.8)); K.cue(K.k(s(30, 1.8)), 'tick', 0.5);
-  fade('c5', s(30, -0.3));
-  say('k1', S(30), EE(30, 0.3), [{ t: '有研究测过', size: 'M', col: 'sub' }, { t: '总糖差不多', size: 'L' }], { stagger: 0.8 });
-  // colder → sweeter fructose
-  const FX = 10200;
-  svg(`<g id="rK3">
-    ${G('tmF', FX - 200, RY - 20, thermo(280))}${P(`M${FX - 110} ${RY - 120} V${RY + 60} m-22 -22 l22 22 l22 -22`, { w: 10 })}
-    ${T(FX - 200, RY + 250, '越凉', 50, { w: 900 })}
-    ${G('swF', FX + 170, RY - 20, T(0, 30, '甜', 150, { w: 900 }) + P('M110 60 V-100 m-24 24 l24 -24 l24 24', { w: 12, col: ACC }))}
-    ${T(FX + 170, RY + 250, '果糖', 50, { w: 900 })}</g>`);
-  region('rK3', [[s(31, -0.2), s(32, -0.3)]]);
-  hide('swF');
-  K.cut(S(31, -0.1), [FX - 420, RY - 380, FX + 420, RY + 340], 'right');
-  pop('swF', s(31, 1.8)); K.cue(K.k(s(31, 1.8)), 'pop', 0.5);
-  say('k2', S(31), EE(31, 0.3), [{ t: '一是冰着吃', size: 'M', col: 'sub' }, { t: '果糖越凉越甜', size: 'L' }], { stagger: 1.0 });
-  // broken cells release juice
-  const UX = 11500;
-  svg(`<g id="rK4">
-    <g>${cells(UX, RY - 40, 'cu', 150)}</g>
-    <g id="juK">${[0, 1, 2, 3, 4].map((i) => G('ju' + i, UX - 200 + i * 100, RY + 260, drop(0.8, INK, INK))).join('')}</g></g>`);
-  region('rK4', [[s(32, -0.2), s(33, -0.3)]]);
-  hide('juK');
-  for (let i = 0; i < 9; i++) $('cu' + i).setAttribute('stroke-dasharray', '40 26');
-  K.cut(S(32, -0.1), [UX - 420, RY - 380, UX + 420, RY + 400], 'right');
-  show('juK', s(32, 0.4), 0.1); [0, 1, 2, 3, 4].forEach((i) => to($('ju' + i), s(32, 0.4 + i * 0.15), 1.0, { opacity: [1, 0], y: [-200, 100] }, 'inQuad')); K.cue(K.k(s(32, 0.6)), 'drip', 0.6);
-  say('k3', S(32), EE(32, 0.4), [{ t: '二是细胞破了', size: 'M', col: 'sub' }, { t: '汁水都放出来', size: 'L' }], { stagger: 0.9 });
-
-  // ============ L · conclusion ============
-  const ZX = 12900;
-  svg(`<g id="rL">${G('pZ', ZX, RY, pear(440, { fill: INK }))}</g>`);
-  region('rL', [[s(33, -0.2), null]]);
-  K.cut(S(33, -0.1), [ZX - 380, RY - 460, ZX + 380, RY + 320], 'right');
-  const c6 = K.char('c6', ZX + 300, RY + 240, 50); hide('c6'); show('c6', s(33, 0.2)); c6.face(S(33, 1.0), 'relieved').emo(S(33, 1.2), 'spark', 2);
-  say('l0', S(33), EE(33, 0.6), [{ t: '不是坏了', size: 'M', col: 'sub' }, { t: '是氧化了', size: 'XL', col: 'acc' }], { stagger: 1.2 });
-  K.tr.dot(EE(33, 0.3), EE(33, 0.7), [ZX, RY]);
-  K.share(EE(33, 0.7), S(34, 0.4), {
-    hook: '是氧化了', line: '梨冻黑了，不是坏了，是皮里的多酚氧化了', motif: (g, box, C) => {
-      const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, w = Math.min(x1 - x0, (y1 - y0) * 0.85) * 0.62;
-      const u = (x, y) => [cx + x * w, cy + y * w];
-      g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(...u(0, -0.62));
-      [[[0.17, -0.62], [0.19, -0.36], [0.23, -0.2]], [[0.29, -0.02], [0.5, 0.1], [0.5, 0.36]], [[0.5, 0.63], [0.28, 0.73], [0, 0.73]], [[-0.28, 0.73], [-0.5, 0.63], [-0.5, 0.36]], [[-0.5, 0.1], [-0.29, -0.02], [-0.23, -0.2]], [[-0.19, -0.36], [-0.17, -0.62], [0, -0.62]]].forEach(([a, b, c]) => g.bezierCurveTo(...u(...a), ...u(...b), ...u(...c)));
-      g.closePath(); g.fillStyle = C.ink; g.fill(); g.strokeStyle = C.ink; g.lineWidth = Math.max(8, w * 0.035); g.stroke();
-      g.beginPath(); g.moveTo(...u(0, -0.6)); g.quadraticCurveTo(...u(0.02, -0.72), ...u(0.09, -0.79)); g.stroke();
-      g.strokeStyle = C.bg; g.lineWidth = Math.max(6, w * 0.028); g.beginPath(); g.moveTo(...u(-0.3, 0.42)); g.quadraticCurveTo(...u(-0.32, 0.22), ...u(-0.2, 0.12)); g.stroke();
-      // the oxidation: one accent spark at the skin
-      g.strokeStyle = C.acc; g.fillStyle = C.acc; g.lineWidth = Math.max(6, w * 0.025);
-      const [sx, sy] = u(0.5, 0.0); g.beginPath(); g.arc(sx, sy, w * 0.05, 0, Math.PI * 2); g.fill();
-      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(sx + Math.cos(a) * w * 0.08, sy + Math.sin(a) * w * 0.08); g.lineTo(sx + Math.cos(a) * w * 0.13, sy + Math.sin(a) * w * 0.13); g.stroke(); }
+  // ============ K · conclusion ============
+  const ZX = 9400;
+  svg(`<g id="rK">${G('kZ', ZX, RY, cake(560, 160, { pat: 1 }))}${G('tgZ', ZX, RY - 220, tag('粳米', 240, 76))}</g>`);
+  region('rK', [[s(34, -0.2), null]]);
+  hide('tgZ');
+  K.cut(S(34, -0.1), [ZX - 400, RY - 400, ZX + 400, RY + 280], 'right');
+  pop('tgZ', s(34, 1.6)); K.cue(K.k(s(34, 1.6)), 'pop_big', 0.6);
+  const c4 = K.char('c4', ZX + 300, RY + 200, 48); hide('c4'); show('c4', s(34, 0.3)); c4.face(S(34, 1.0), 'relieved').emo(S(34, 1.2), 'spark', 2);
+  say('k0', S(34), EE(34, 0.6), [{ t: '年糕不一定是糯米', size: 'M', col: 'sub' }, { t: '宁波水磨年糕', size: 'L' }, { t: '用粳米', size: 'L', col: 'acc' }], { stagger: 1.2 });
+  K.tr.dot(EE(34, 0.3), EE(34, 0.7), [ZX, RY]);
+  K.share(EE(34, 0.7), S(35, 0.4), {
+    hook: '不是糯米', line: '宁波水磨年糕，用的是粳米', motif: (g, box, C) => {
+      const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 + 30, w = Math.min(x1 - x0, (y1 - y0) * 1.6) * 0.82, h = w * 0.26;
+      const rr = (x, y, ww, hh, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + ww, y, x + ww, y + hh, r); g.arcTo(x + ww, y + hh, x, y + hh, r); g.arcTo(x, y + hh, x, y, r); g.arcTo(x, y, x + ww, y, r); g.closePath(); };
+      rr(cx - w / 2, cy - h / 2, w, h, h * 0.42); g.fillStyle = C.ink; g.fill();
+      g.strokeStyle = C.bg; g.lineWidth = Math.max(5, w * 0.008);
+      for (let i = 0; i < 5; i++) { const x = cx - w / 2 + w * (0.14 + i * 0.18); g.beginPath(); g.arc(x, cy, h * 0.16, 0, Math.PI * 2); g.stroke(); g.beginPath(); g.arc(x, cy, h * 0.05, 0, Math.PI * 2); g.fillStyle = C.bg; g.fill(); }
+      // the one accent: a black tag on top
+      const tw = w * 0.34, th = h * 0.62; rr(cx - tw / 2, cy - h / 2 - th - h * 0.25, tw, th, th * 0.3); g.fillStyle = C.acc; g.fill();
+      g.fillStyle = C.ink; g.font = `900 ${Math.round(th * 0.62)}px "Noto Sans CJK SC"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('粳米', cx, cy - h / 2 - th / 2 - h * 0.25);
     },
   });
 
   // ============ M · 用得上 ============
-  const MX2 = 14400;
+  const MX2 = 10900;
   svg(`<g id="rM">
-    ${G('bcM', MX2 - 230, RY + 60, basin(380) + `<g transform="translate(0 -150)">${flake(40, 8)}</g>` + T(0, 300, '冷水', 48, { w: 900 }))}
-    ${G('okM', MX2 - 230, RY - 230, check(44))}
-    ${G('bhM', MX2 + 230, RY + 60, basin(380) + [-60, 0, 60].map((x) => P(`M${x} -70 q-12 -22 0 -44 t0 -44`, { w: 8 })).join('') + T(0, 300, '热水', 48, { w: 900 }))}
-    ${G('xM', MX2 + 230, RY - 230, cross(34))}</g>`);
-  region('rM', [[s(34, -0.1), s(35, -0.3)]]);
-  ['okM', 'xM', 'bhM'].forEach(hide);
-  K.cut(S(34, 0.0), [MX2 - 520, RY - 380, MX2 + 520, RY + 420], 'right');
-  pop('okM', s(34, 0.6)); K.cue(K.k(s(34, 0.6)), 'pop', 0.5); pop('bhM', s(34, 0.9)); pop('xM', s(34, 1.3)); K.cue(K.k(s(34, 1.3)), 'thud', 0.4);
-  say('m0', S(34), EE(34, 0.3), [{ t: '冷水缓', size: 'L' }, { t: '化多少 吃多少', size: 'M', col: 'acc' }], { stagger: 0.9 });
-  const NX2 = 15700;
+    <rect x="${MX2 - 300}" y="${RY - 270}" width="600" height="440" rx="24" fill="none" stroke="${INK}" stroke-width="${SW}"/>
+    ${T(MX2, RY - 180, '配料表', 56, { w: 900 })}${P(`M${MX2 - 260} ${RY - 140} H${MX2 + 260}`, { w: 6 })}
+    <g id="r1M">${T(MX2 - 240, RY - 50, '粳米', 54, { w: 900, a: 'start' })}${T(MX2 + 240, RY - 50, '有嚼劲', 50, { w: 700, a: 'end' })}</g>
+    <g id="r2M">${T(MX2 - 240, RY + 70, '糯米', 54, { w: 900, a: 'start' })}${T(MX2 + 240, RY + 70, '更黏软', 50, { w: 700, a: 'end' })}</g></g>`);
+  region('rM', [[s(35, -0.1), s(36, -0.3)]]);
+  ['r1M', 'r2M'].forEach(hide);
+  K.cut(S(35, 0.0), [MX2 - 420, RY - 380, MX2 + 420, RY + 320], 'right');
+  show('r1M', s(35, 1.4)); K.cue(K.k(s(35, 1.4)), 'tick', 0.5); show('r2M', s(35, 2.6)); K.cue(K.k(s(35, 2.6)), 'tick', 0.5);
+  say('m0', S(35), EE(35, 0.4), [{ t: '看配料表', size: 'L' }, { t: '粳米有嚼劲 糯米更黏软', size: 'M', col: 'sub' }], { stagger: 1.0 });
+  const NX2 = 12300;
   svg(`<g id="rN">
-    ${G('bxN', NX2 - 200, RY, `<rect x="-170" y="-140" width="340" height="280" rx="18" fill="none" stroke="${INK}" stroke-width="${SW}"/>${P('M-170 -60 H170', { w: 9 })}<g transform="translate(0 40)">${flake(50, 9)}</g>` + T(0, 230, '冷链包装', 46, { w: 900 }))}
-    ${G('cyN', NX2 + 240, RY, `<path d="M-110 -30 A110 110 0 0 1 100 -50" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M110 30 A110 110 0 0 1 -100 50" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>${P('M80 -80 L100 -50 L66 -40 M-80 80 L-100 50 L-66 40', { w: 10 })}${T(0, -10, '化', 46, { w: 900 })}${T(0, 50, '又冻', 40, { w: 900 })}` + T(0, 230, '路上反复', 46, { w: 900 }))}
-    ${G('xN', NX2 + 380, RY - 160, cross(30))}</g>`);
-  region('rN', [[s(35, -0.1), null]]);
-  ['cyN', 'xN'].forEach(hide);
-  const c7 = K.char('c7', NX2 + 60, RY + 330, 44); hide('c7');
-  K.cut(S(35, 0.0), [NX2 - 460, RY - 380, NX2 + 520, RY + 420], 'right');
-  pop('cyN', s(35, 1.2)); pop('xN', s(35, 2.2)); K.cue(K.k(s(35, 2.2)), 'thud', 0.4);
-  show('c7', s(35, 0.3)); c7.face(S(35, 0.4), 'relieved');
-  say('m1', S(35), EE(35, 0.6), [{ t: '网购', size: 'M', col: 'sub' }, { t: '看冷链包装', size: 'L' }, { t: '别化了又冻', size: 'M', col: 'sub' }], { stagger: 0.9 });
+    ${G('bsN', NX2 - 80, RY + 20, basin(560) + [0, 1, 2, 3].map((i) => `<g transform="translate(${-150 + i * 100} ${130}) rotate(${i * 17 - 20})">${slice(40, 54)}</g>`).join(''))}
+    ${G('rwN', NX2 + 330, RY - 200, `<path d="M-70 0 A70 70 0 1 1 0 70" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>${P('M-94 -24 L-70 0 L-46 -24', { w: 10 })}` + T(0, 16, '换水', 38, { w: 900 }))}</g>`);
+  region('rN', [[s(36, -0.1), null]]);
+  hide('rwN');
+  const c5 = K.char('c5', NX2 - 360, RY - 200, 44); hide('c5');
+  K.cut(S(36, 0.0), [NX2 - 440, RY - 360, NX2 + 460, RY + 320], 'right');
+  show('c5', s(36, 0.3)); c5.face(S(36, 0.4), 'happy');
+  pop('rwN', s(36, 1.6)); K.cue(K.k(s(36, 1.6)), 'drip', 0.5); E.onFrame((t) => { $('rwN').setAttribute('transform', `translate(${NX2 + 330} ${RY - 200}) rotate(${f1(Math.max(0, t - s(36, 1.8)) * 120)})`); });
+  say('m1', S(36), EE(36, 0.6), [{ t: '吃不完', size: 'M', col: 'sub' }, { t: '泡清水', size: 'L' }, { t: '过几天换一次水', size: 'M', col: 'sub' }], { stagger: 0.9 });
 
   flushSay();
 
   // ============ end card ============
-  K.end(EE(35, 1.0), {
-    line: '冷水缓梨，化多少吃多少',
-    sources: '参考：科普中国《东北的冻梨到底是怎么冻出来的？》2023 · 中科院物理所 科普中国 2024 · 中国消费者报 2024-01-17 · 科技日报 2025-02-13 · 封面新闻 2024-01-10 · Wang 等 Molecules 2019 · Shallenberger, Pure Appl Chem 1978',
+  K.end(EE(36, 1.0), {
+    line: '粳米的有嚼劲，糯米的更黏软',
+    sources: '参考：澎湃新闻《慈城年糕，“打”不倒的江南好味道》2021-02-17 · 钱江晚报《慈城水磨年糕》2025-01-28 · 经济日报《宁波年糕年年高》2025-01-05 · 当代中国《宁波年糕》2022-04-13 · 江北区文化馆 2022-06-14 · 朱国茵等 现代食品科技 2023 · 胡文萱等 食品科学 2019',
   });
   K.done();
 };
