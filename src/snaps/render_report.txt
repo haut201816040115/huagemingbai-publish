@@ -1,0 +1,27 @@
+parts: 2 | frames src 4770 rejoined 4770
+  年糕_横版_原画质_第1段.mp4  22.6 MiB
+  年糕_横版_原画质_第2段.mp4  22.1 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=159.000000
+parts: 2 | frames src 4770 rejoined 4770
+  年糕_竖版_原画质_第1段.mp4  19.2 MiB
+  年糕_竖版_原画质_第2段.mp4  19.3 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=159.000000
+[Parsed_ebur128_0 @ 0x7f95e4002080] Summary:
+
+  Integrated loudness:
+    I:         -14.9 LUFS
+    Threshold: -24.9 LUFS
+
+  Loudness range:
+    LRA:         3.7 LU
+    Threshold: -34.9 LUFS
+    LRA low:   -16.4 LUFS
+    LRA high:  -12.7 LUFS
+
+  True peak:
+    Peak:       -1.1 dBFS
+[out#0/null @ 0x556db198c4c0] video:1938KiB audio:29816KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
