@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>冻梨</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #F2C230; overflow: hidden; }
+  #c { position: absolute; left: 0; top: 0; }
+  .t { position: absolute; color: #0B0B0C; font-family: 'Noto Sans CJK SC', sans-serif; font-weight: 900; white-space: nowrap; }
+  #hook { letter-spacing: -0.01em; line-height: 1.0; }
+  #line { line-height: 1.25; }
+</style></head>
+<body>
+<canvas id="c"></canvas>
+<div class="t" id="hook">没坏</div>
+<div class="t" id="line">梨冻黑了，是皮里的多酚氧化了</div>
+<script>
+  // 造个明白 cover · mustard (梨皮的黄) · one hook, one line-art hero (the black frozen pear), accent red only on the oxidation spark at its skin.
+  window.COVER_NAME = '冻梨';
+  const Q = new URLSearchParams(location.search), W = +Q.get('w') || 1080, H = +Q.get('h') || 1440;
+  const BG = '#F2C230', INK = '#0B0B0C', ACC = '#E23D28';
+  document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+  const cv = document.getElementById('c'); cv.width = W * 2; cv.height = H * 2; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d'); g.scale(2, 2); g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  const tall = H > W, k43 = !tall && W / H < 1.5, oy = tall && H / W > 1.5 ? 240 : 0;
+  const hook = document.getElementById('hook'), line = document.getElementById('line');
+  if (tall) { hook.style.left = '84px'; hook.style.top = 150 + oy + 'px'; hook.style.fontSize = '250px'; line.style.left = '90px'; line.style.top = 440 + oy + 'px'; line.style.fontSize = '56px'; }
+  else { const sc = k43 ? 0.8 : 1; hook.style.left = '96px'; hook.style.top = (k43 ? 330 : 350) + 'px'; hook.style.fontSize = 230 * sc + 'px'; line.style.left = '100px'; line.style.top = ((k43 ? 330 : 350) + 270 * sc) + 'px'; line.style.fontSize = (k43 ? 38 : 44) + 'px'; }
+
+  // hero in a unit box 1000 x 760: a big black pear, a dashed ice shell round it, one red spark at the skin
+  const box = tall ? { x: 40, y: 620 + oy, s: 0.98 } : k43 ? { x: 740, y: 330, s: 0.66 } : { x: 940, y: 250, s: 0.84 };
+  g.save(); g.translate(box.x, box.y); g.scale(box.s, box.s);
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  const pearPath = (cx, cy, w) => { const u = (x, y) => [cx + x * w, cy + y * w]; g.beginPath(); g.moveTo(...u(0, -0.62));
+    [[[0.17, -0.62], [0.19, -0.36], [0.23, -0.2]], [[0.29, -0.02], [0.5, 0.1], [0.5, 0.36]], [[0.5, 0.63], [0.28, 0.73], [0, 0.73]], [[-0.28, 0.73], [-0.5, 0.63], [-0.5, 0.36]], [[-0.5, 0.1], [-0.29, -0.02], [-0.23, -0.2]], [[-0.19, -0.36], [-0.17, -0.62], [0, -0.62]]].forEach(([a, b, c]) => g.bezierCurveTo(...u(...a), ...u(...b), ...u(...c))); g.closePath(); return u; };
+  const cx = 470, cy = 360, w = 560;
+  // ice shell
+  pearPath(cx, cy + 6, w * 1.14); g.strokeStyle = INK; g.lineWidth = 12; g.setLineDash([4, 30]); g.stroke(); g.setLineDash([]);
+  // the pear
+  const u = pearPath(cx, cy, w); g.fillStyle = INK; g.fill(); g.lineWidth = 16; g.stroke();
+  g.beginPath(); g.moveTo(...u(0, -0.6)); g.quadraticCurveTo(...u(0.02, -0.72), ...u(0.09, -0.79)); g.stroke();
+  g.strokeStyle = BG; g.lineWidth = 14; g.beginPath(); g.moveTo(...u(-0.3, 0.42)); g.quadraticCurveTo(...u(-0.32, 0.22), ...u(-0.2, 0.12)); g.stroke();
+  // red spark
+  const [sx, sy] = u(0.56, 0.02); g.fillStyle = ACC; g.strokeStyle = ACC; g.lineWidth = 14;
+  g.beginPath(); g.arc(sx, sy, 30, 0, Math.PI * 2); g.fill();
+  for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; g.beginPath(); g.moveTo(sx + Math.cos(a) * 50, sy + Math.sin(a) * 50); g.lineTo(sx + Math.cos(a) * 78, sy + Math.sin(a) * 78); g.stroke(); }
+  g.restore();
+  window.ready = (async () => { await document.fonts.load('900 100px "Noto Sans CJK SC"', '没坏梨冻黑了，是皮里的多酚氧化了'); await document.fonts.ready; return true; })();
+</script>
+</body>
+</html>
