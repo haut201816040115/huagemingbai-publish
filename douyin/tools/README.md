@@ -8,3 +8,10 @@
 
 依赖：`pip install pycairo numpy pillow soundfile`，字体 `fonts-noto-cjk-extra`（思源黑体 Black）、`fonts-inter`。
 用法：`python3 ep1.py chunk <起始帧> <结束帧> <输出.mkv>` 分段渲染，`python3 ep1.py snap <目录> <拍号…>` 抽帧。
+
+## 第 2 期
+
+- `ep2.py`：直接按 `douyin/ep02/vo/vo.json` 的逐句时间排画面（不再重排拍子），复用 `ep1.py` 里的文字、缓动和背景函数。运行时用 `VO_DIR=douyin/ep02/vo`。
+- `scene_room.py`：房间场景：窗户是面光源，墙上一堆杂物，相机始终按脸曝光，人往窗户走时墙自己变暗。
+- `sfx2.py`、`cover2.py`：第 2 期的音效和封面。
+- 配音在临时分支 `claude/douyin-ep02` 上用「合成配音」工作流生成，结果复制到了 `douyin/ep02/vo/`。
