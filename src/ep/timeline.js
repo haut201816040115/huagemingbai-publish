@@ -25,6 +25,7 @@ window.buildAll = function () {
   const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.45) x[2] = { s: +(nx[1].s - 0.45).toFixed(3) }; K.say(...x); }); };
   const rng = E.rng(20261223);
   const R = (a, b) => a + (b - a) * rng();
+  const f1 = (v) => v.toFixed(1);
 
   // ---- drawings. Ink is white here (vermil palette): a white-filled shape = the rice cake / rice; accent black = the one key thing (粳米 / straight chains).
   const cake = (w, h, o = {}) => { const r = Math.min(h * 0.42, 60); const pat = o.pat ? Array.from({ length: Math.max(1, Math.floor((w - 60) / 110)) }, (_, i) => { const x = -w / 2 + 70 + i * 110; return `<g transform="translate(${x} 0)"><circle r="${h * 0.16}" fill="none" stroke="${BG}" stroke-width="6"/><circle r="${h * 0.05}" fill="${BG}"/></g>`; }).join('') : '';
@@ -250,7 +251,7 @@ window.buildAll = function () {
   const c2 = K.char('c2', IX, RY - 260, 50); hide('c2');
   K.cut(S(24, -0.2), [IX - 440, RY - 380, IX + 440, RY + 300], 'right');
   show('c2', s(24, 0.2)); c2.face(S(24, 0.3), 'surprised').emo(S(24, 0.5), 'q', 2); fade('c2', s(25, -0.4));
-  say('i0', S(24), EE(24, 0.4), [{ t: '为什么', size: 'M' }, { t: '不用糯米？', size: 'XL' }], { stagger: 0.5 });
+  say('i0', S(24), S(25, 0.8), [{ t: '为什么', size: 'M' }, { t: '不用糯米？', size: 'XL' }], { stagger: 0.5 });
   // two kinds of starch: branched (tree) and straight chains
   const JX = 2100;
   svg(`<g id="rI2">
@@ -261,8 +262,8 @@ window.buildAll = function () {
   ['trI', 'chI', 'skI'].forEach(hide);
   K.cut(S(25, -0.1), [JX - 470, RY - 340, JX + 470, RY + 320], 'right');
   pop('trI', s(25, 0.6)); K.cue(K.k(s(25, 0.6)), 'pop', 0.5); pop('chI', s(25, 1.2)); K.cue(K.k(s(25, 1.2)), 'pop', 0.5);
-  say('i1', S(25), EE(25, 0.3), [{ t: '米里的淀粉', size: 'M', col: 'sub' }, { t: '分两种', size: 'L' }], { stagger: 0.7 });
-  K.cam(S(26), S(26, 0.8), [JX - 480, RY - 300, JX + 40, RY + 300], 'right');
+  say('i1', S(25, 0.9), EE(25, 0.5), [{ t: '米里的淀粉', size: 'M', col: 'sub' }, { t: '分两种', size: 'L' }], { stagger: 0.7 });
+  K.cam(S(26, 0.6), S(26, 1.4), [JX - 480, RY - 300, JX + 40, RY + 300], 'right');
   to($('chI'), s(26, 0.1), 0.4, { opacity: 0.25 }, 'linear');
   show('skI', s(26, 2.0)); E.onFrame((t) => { const u = Math.max(0, t - s(26, 2.0)); $('trI').setAttribute('transform', `translate(${JX - 230} ${RY - 30}) rotate(${f1(Math.sin(u * 3) * 4)})`); });
   say('i2', S(26), EE(26, 0.3), [{ t: '支链淀粉', size: 'L' }, { t: '像树 枝杈缠在一起 特别黏', size: 'M', col: 'sub' }], { stagger: 1.0 });
