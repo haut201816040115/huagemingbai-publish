@@ -7,6 +7,9 @@ window.buildAll = function () {
   const amp = (t) => { const n = Math.floor((t - 0.390) / 0.5319 / 32); if (t < 0.39) return 0.3; if (n >= ORDER.length) return 0.3; return [0, 5].includes(ORDER[n]) ? 0.3 : 1; };
   const K = KIT.init({ pal: 'vermil', name: '造个明白', dur: BUILD.dur || 180, vo: window.VO, amp });
   const C = K.C, to = E.to, set = E.set, $ = K.$;
+  // frame a little tighter than the boxes written below (the 9:16 picture area is short and wide)
+  { const tight = (bx, f = 0.9) => { const cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2, hw = (bx[2] - bx[0]) / 2 * f, hh = (bx[3] - bx[1]) / 2 * f; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
+    const cam0 = K.cam, cut0 = K.cut; K.cam = (k0, k1, bx, ...r) => cam0(k0, k1, tight(bx), ...r); K.cut = (k, bx, ...r) => cut0(k, tight(bx), ...r); }
   const s = (i, d = 0) => K.vo(i).s + d, e = (i, d = 0) => K.vo(i).e + d;
   const S = K.S, EE = K.E;
   const INK = C.ink, ACC = C.acc, BG = C.bg, SW = 11;
