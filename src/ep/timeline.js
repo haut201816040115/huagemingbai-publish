@@ -299,7 +299,7 @@ window.buildAll = function () {
   const KX = 2100;
   svg(`<g id="rJ2">
     ${G('bkJ', KX - 120, RY, block(560, 400, { sd: 9, nuts: 7, bub: 0, ns: 1.4 }))}
-    <g id="bsJ">${Array.from({ length: 18 }, (_, i) => `<circle cx="${f1(KX - 370 + hsh(i, 12) * 500)}" cy="${f1(RY - 170 + hsv(i, 12) * 340)}" r="${f1(10 + hsh(i, 5) * 16)}" fill="${BG}" stroke="${ACC}" stroke-width="4"/>`).join('')}</g>
+    <g id="bsJ">${Array.from({ length: 18 }, (_, i) => `<circle cx="${f1(KX - 370 + hsh(i, 12) * 500)}" cy="${f1(RY - 170 + hsv(i, 12) * 340)}" r="${f1(10 + hsh(i, 5) * 16)}" fill="${BG}" stroke="${i % 4 ? BG : ACC}" stroke-width="6"/>`).join('')}</g>
     <g id="wsJ">${['更软', '更轻', '更好嚼'].map((w, i) => G('ws' + i, KX + 300, RY - 140 + i * 130, T(0, 20, w, 60, { w: 900, a: 'start' }))).join('')}</g></g>`);
   region('rJ2', [[s(28, -0.2), s(30, -0.3)]]);
   hide('bsJ'); hide('wsJ');
