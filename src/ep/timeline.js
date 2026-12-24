@@ -50,19 +50,19 @@ window.buildAll = function () {
   // ============ A · hook: a heap of flour and its bag, close up; a drop of water falls on the grains ============
   svg(`<g id="rA">
     ${G('bgA', 900, 380, bag(300, 400))}
-    ${G('plA', 560, 600, pile(520, 200))}
+    ${G('plA', 620, 640, pile(440, 200))}
     <g id="grA">${Array.from({ length: 9 }, (_, i) => G('ga' + i, 400 + (i % 5) * 80 + (i > 4 ? 40 : 0), 260 + (i > 4 ? 60 : 0), `<g transform="rotate(${(i * 47) % 60 - 30})">${grain(1.05)}</g>`)).join('')}</g>
-    ${G('dpA', 560, 80, drop(1.1, INK, INK))}
-    <g id="ckA">${G('ckAg', 1000, 690, clock(56, 'ckAh'))}${T(1000, 800, '十几个小时', 44, { w: 900 })}</g>
-    ${G('qA', 230, 330, T(0, 50, '?', 160, { w: 900, num: 1 }))}</g>`);
-  const c0 = K.char('c0', 240, 640, 54);
+    ${G('dpA', 560, 150, drop(1.1, INK, INK))}
+    <g id="ckA">${G('ckAg', 980, 640, clock(56, 'ckAh'))}${T(980, 750, '十几个小时', 48, { w: 900 })}</g>
+    ${G('qA', 360, 330, T(0, 50, '?', 160, { w: 900, num: 1 }))}</g>`);
+  const c0 = K.char('c0', 380, 700, 54);
   region('rA', [[-1, e(3, 0.2)]]); fade('c0', s(2, 0.2));
   ['grA', 'dpA', 'ckA', 'qA'].forEach(hide);
-  K.cut(0, [180, 60, 1180, 860], 'right');
+  K.cut(0, [300, 140, 1100, 800], 'right');
   to($('plA'), 0.05, 0.6, { scale: [0.9, 1] }, 'outBack'); to($('bgA'), 0.15, 0.6, { scale: [0.9, 1] }, 'outBack');
   // the grains replace the heap: flour → back to wheat
   fade('plA', s(0, 1.4), 0.3); show('grA', s(0, 1.4), 0.1); for (let i = 0; i < 9; i++) pop('ga' + i, s(0, 1.45 + i * 0.05));
-  show('dpA', s(0, 2.3), 0.1); to($('dpA'), s(0, 2.3), 0.7, { y: [0, 170] }, 'inQuad'); to($('dpA'), s(0, 3.0), 0.2, { opacity: 0 }, 'linear'); K.cue(K.k(s(0, 3.0)), 'drip', 0.7);
+  show('dpA', s(0, 2.3), 0.1); to($('dpA'), s(0, 2.3), 0.7, { y: [0, 100] }, 'inQuad'); to($('dpA'), s(0, 3.0), 0.2, { opacity: 0 }, 'linear'); K.cue(K.k(s(0, 3.0)), 'drip', 0.7);
   pop('qA', s(0, 3.1)); K.cue(K.k(s(0, 3.1)), 'pop', 0.5);
   c0.face(S(0, 1.0), 'surprised').emo(S(0, 3.1), 'q', 2.2);
   say('a0', S(0), EE(0, 0.3), [{ t: '面粉是干的', size: 'M', col: 'sub' }, { t: '磨之前 先给麦子加水？', size: 'L' }], { stagger: 1.4 });
@@ -205,7 +205,7 @@ window.buildAll = function () {
   say('f1', S(19), EE(19, 0.3), [{ t: '每磨一道', size: 'M', col: 'sub' }, { t: '就过一遍筛', size: 'L' }], { stagger: 0.6 });
   pop('nmF', s(20, 1.2)); K.cue(K.k(s(20, 1.2)), 'pop', 0.5);
   say('f2', S(20), EE(20, 0.3), [{ t: '高方筛一个筛仓', size: 'M', col: 'sub' }, { t: '16~24 层筛格', size: 'L', num: 1 }], { stagger: 1.2 });
-  K.cam(S(21, -0.2), S(21, 0.6), [FX - 470, FY - 120, FX + 470, FY + 470], 'right'); fade('nmF', s(21, -0.2));
+  K.cam(S(21, -0.2), S(21, 0.6), [FX - 470, FY - 120, FX + 470, FY + 470], 'right'); fade('nmF', s(21, -0.2)); fade('skF', s(21, -0.2));
   show('ouF', s(21, 0.4), 0.1); for (let i = 0; i < 4; i++) { pop('of' + i, s(21, 0.5 + i * 0.5)); K.cue(K.k(s(21, 0.5 + i * 0.5)), 'tick', 0.4); }
   say('f3', S(21), EE(21, 0.4), [{ t: '分成四类', size: 'M', col: 'sub' }, { t: '麸片 粗粒 粗粉 面粉', size: 'L' }], { stagger: 0.8 });
 
@@ -366,10 +366,10 @@ window.buildAll = function () {
     ${G('zLK', ZX, RY - 40, `<path d="M0 -162 A222 162 0 0 0 0 162" fill="none" stroke="${ACC}" stroke-width="24"/>`)}
     ${G('zRK', ZX, RY - 40, `<path d="M0 -162 A222 162 0 0 1 0 162" fill="none" stroke="${ACC}" stroke-width="24"/>`)}
     ${G('zbK', ZX, RY + 180, bag(220, 280))}</g>`);
-  region('rK', [[s(39, -0.2), null]]);
+  region('rK', [[s(39, -0.2), s(40, -0.3)]]);
   hide('zbK');
   K.cut(S(39, -0.1), [ZX - 420, RY - 340, ZX + 420, RY + 360], 'right');
-  to($('zLK'), s(39, 1.4), 0.8, { x: [0, -170], rotate: [0, -10] }, 'outBackSoft'); to($('zRK'), s(39, 1.4), 0.8, { x: [0, 170], rotate: [0, 10] }, 'outBackSoft'); K.cue(K.k(s(39, 1.4)), 'whoosh_up', 0.5);
+  to($('zLK'), s(39, 1.4), 0.8, { x: [0, -110], rotate: [0, -10] }, 'outBackSoft'); to($('zRK'), s(39, 1.4), 0.8, { x: [0, 110], rotate: [0, 10] }, 'outBackSoft'); K.cue(K.k(s(39, 1.4)), 'whoosh_up', 0.5);
   to($('zcK'), s(39, 2.4), 0.6, { y: [0, 150], scale: [1, 0.4], opacity: [1, 0] }, 'inCubic'); pop('zbK', s(39, 2.9)); K.cue(K.k(s(39, 2.9)), 'pop_big', 0.6);
   say('k0', S(39), EE(39, 0.6), [{ t: '面粉不是把麦子磨碎', size: 'M', col: 'sub' }, { t: '是把麦子拆开', size: 'L' }], { stagger: 1.4 });
   K.tr.dot(EE(39, 0.3), EE(39, 0.7), [ZX, RY]);

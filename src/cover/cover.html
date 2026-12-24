@@ -38,9 +38,8 @@
   g.restore();
   // a heap of flour below, in front
   g.fillStyle = INK; g.beginPath(); g.moveTo(560, 740); g.quadraticCurveTo(650, 660, 720, 560); g.quadraticCurveTo(760, 530, 800, 560); g.quadraticCurveTo(870, 660, 960, 740); g.closePath(); g.fill();
-  // the accent: a drop falling on the grain, and two small ripples
+  // the accent: a drop falling on the grain, 
   g.fillStyle = ACC; g.beginPath(); g.moveTo(800, -20); g.bezierCurveTo(760, 50, 740, 80, 740, 110); g.arc(800, 110, 60, Math.PI, 0, true); g.bezierCurveTo(860, 80, 840, 50, 800, -20); g.closePath(); g.fill();
-  g.strokeStyle = INK; g.lineWidth = 10; g.beginPath(); g.moveTo(690, 210); g.quadraticCurveTo(720, 190, 750, 205); g.stroke(); g.beginPath(); g.moveTo(850, 205); g.quadraticCurveTo(880, 190, 910, 210); g.stroke();
   g.restore();
   window.ready = (async () => { await document.fonts.load('900 100px "Noto Sans CJK SC"', '先加水磨面粉之前，麦子要先喝水'); await document.fonts.ready; return true; })();
 </script>
