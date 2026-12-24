@@ -7,7 +7,7 @@ window.buildAll = function () {
   const amp = (t) => { const n = Math.floor((t - 0.390) / 0.5319 / 32); if (t < 0.39) return 0.3; if (n >= ORDER.length) return 0.3; return [0, 5].includes(ORDER[n]) ? 0.3 : 1; };
   const K = KIT.init({ pal: 'ink', name: '造个明白', dur: BUILD.dur || 180, vo: window.VO, amp });
   const C = K.C, to = E.to, set = E.set, $ = K.$;
-  { const tight = (bx, f = 0.9) => { const cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2, hw = (bx[2] - bx[0]) / 2 * f, hh = (bx[3] - bx[1]) / 2 * f; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
+  { const tight = (bx, f = 0.86) => { const cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2, hw = (bx[2] - bx[0]) / 2 * f, hh = (bx[3] - bx[1]) / 2 * f; return [cx - hw, cy - hh, cx + hw, cy + hh]; };
     const cam0 = K.cam, cut0 = K.cut; K.cam = (k0, k1, bx, ...r) => cam0(k0, k1, tight(bx), ...r); K.cut = (k, bx, ...r) => cut0(k, tight(bx), ...r); }
   const s = (i, d = 0) => K.vo(i).s + d, e = (i, d = 0) => K.vo(i).e + d;
   const S = K.S, EE = K.E;
@@ -25,12 +25,13 @@ window.buildAll = function () {
   const say = (id, kin, kout, lines, o) => SAYS.push([id, kin, kout, lines, o]);
   const flushSay = () => { SAYS.sort((a, b) => a[1].s - b[1].s); SAYS.forEach((x, i) => { const nx = SAYS[i + 1]; if (nx && x[2].s > nx[1].s - 0.45) x[2] = { s: +(nx[1].s - 0.45).toFixed(3) }; K.say(...x); }); };
   const f1 = (v) => v.toFixed(1);
-  const hsh = (i, sd) => (((i * 7919 + sd * 131) % 997) / 997);
-  const hsv = (i, sd) => (((i * 6271 + sd * 71) % 991) / 991);
+  const fr = (x) => x - Math.floor(x);
+  const hsh = (i, sd) => fr(Math.sin(i * 12.9898 + sd * 78.233) * 43758.5453);
+  const hsv = (i, sd) => fr(Math.sin(i * 39.3468 + sd * 11.135) * 24634.6345);
 
   // ---- drawings. off-white = the candy (sugar mass, foam); accent = heat only.
   // a peanut in outline (dark line on the white candy, or white line on the ground)
-  const nut = (sc = 1, col = BG, rot = 0) => `<path transform="rotate(${rot})" d="M${f1(-30 * sc)} ${f1(-12 * sc)} Q${f1(-34 * sc)} ${f1(-26 * sc)} ${f1(-18 * sc)} ${f1(-24 * sc)} Q${f1(-6 * sc)} ${f1(-22 * sc)} 0 ${f1(-14 * sc)} Q${f1(6 * sc)} ${f1(-22 * sc)} ${f1(18 * sc)} ${f1(-24 * sc)} Q${f1(34 * sc)} ${f1(-26 * sc)} ${f1(30 * sc)} ${f1(-12 * sc)} Q${f1(36 * sc)} ${f1(10 * sc)} ${f1(14 * sc)} ${f1(12 * sc)} Q0 ${f1(8 * sc)} ${f1(-14 * sc)} ${f1(12 * sc)} Q${f1(-36 * sc)} ${f1(10 * sc)} ${f1(-30 * sc)} ${f1(-12 * sc)} Z" fill="none" stroke="${col}" stroke-width="${f1(Math.max(3, 5 * sc))}" stroke-linejoin="round"/>`;
+  const nut = (sc = 1, col = BG, rot = 0) => `<g transform="rotate(${rot})"><ellipse rx="${f1(26 * sc)}" ry="${f1(17 * sc)}" fill="none" stroke="${col}" stroke-width="${f1(Math.max(3, 5 * sc))}"/><path d="M${f1(-16 * sc)} ${f1(2 * sc)} Q0 ${f1(-6 * sc)} ${f1(16 * sc)} ${f1(2 * sc)}" fill="none" stroke="${col}" stroke-width="${f1(Math.max(2, 3.5 * sc))}" stroke-linecap="round"/></g>`;
   // the cut face of a nougat bar: white block, peanuts in dark outline, tiny dark bubbles
   const block = (w, h, o = {}) => {
     let inner = `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${o.rx ?? 18}" fill="${INK}"/>`;
@@ -56,14 +57,14 @@ window.buildAll = function () {
 
   // ============ A · hook: a nougat bar cut open, close; a cow appears and gets struck out ============
   svg(`<g id="rA">
-    ${G('bkA', 700, 420, block(620, 330, { sd: 2, nuts: 8, bub: 70, ns: 1.5, br: 5 }))}
-    ${G('cwA', 1060, 330, cow(), ' opacity="1"')}
-    <g id="xA">${P('M940 200 L1180 460', { w: 18, col: ACC, id: 'x1A' })}${P('M1180 200 L940 460', { w: 18, col: ACC, id: 'x2A' })}</g>
-    <g id="fmA">${foam(22, 420, 640, 520, 140, 5, 14, 34)}</g>
-    <g id="lbA">${T(680, 860, '打发的蛋白', 52, { w: 900 })}</g></g>`);
+    ${G('bkA', 660, 470, block(620, 330, { sd: 2, nuts: 7, bub: 60, ns: 1.3, br: 7 }))}
+    ${G('cwA', 1090, 300, cow(), ' opacity="1"')}
+    <g id="xA">${P('M970 170 L1210 430', { w: 18, col: ACC, id: 'x1A' })}${P('M1210 170 L970 430', { w: 18, col: ACC, id: 'x2A' })}</g>
+    <g id="fmA">${foam(22, 400, 680, 520, 130, 5, 14, 34)}</g>
+    <g id="lbA">${T(660, 880, '打发的蛋白', 52, { w: 900 })}</g></g>`);
   region('rA', [[-1, e(3, 0.2)]]);
   ['cwA', 'xA', 'fmA', 'lbA'].forEach(hide);
-  K.cut(0, [340, 160, 1260, 900], 'right');
+  K.cut(0, [330, 120, 1280, 920], 'right');
   to($('bkA'), 0.05, 0.7, { scale: [0.86, 1] }, 'outBack');
   pop('cwA', s(0, 0.5)); K.cue(K.k(s(0, 0.5)), 'pop', 0.5);
   show('xA', s(0, 1.1), 0.1); to($('cwA'), s(0, 1.1), 0.3, { opacity: 0.35 }, 'linear'); K.cue(K.k(s(0, 1.1)), 'thud', 0.6);
@@ -298,7 +299,7 @@ window.buildAll = function () {
   const KX = 2100;
   svg(`<g id="rJ2">
     ${G('bkJ', KX - 120, RY, block(560, 400, { sd: 9, nuts: 7, bub: 0, ns: 1.4 }))}
-    <g id="bsJ">${Array.from({ length: 40 }, (_, i) => `<circle cx="${f1(KX - 380 + hsh(i, 12) * 520)}" cy="${f1(RY - 180 + hsv(i, 12) * 360)}" r="${f1(6 + hsh(i, 5) * 12)}" fill="${BG}" stroke="${ACC}" stroke-width="4"/>`).join('')}</g>
+    <g id="bsJ">${Array.from({ length: 18 }, (_, i) => `<circle cx="${f1(KX - 370 + hsh(i, 12) * 500)}" cy="${f1(RY - 170 + hsv(i, 12) * 340)}" r="${f1(10 + hsh(i, 5) * 16)}" fill="${BG}" stroke="${ACC}" stroke-width="4"/>`).join('')}</g>
     <g id="wsJ">${['更软', '更轻', '更好嚼'].map((w, i) => G('ws' + i, KX + 300, RY - 140 + i * 130, T(0, 20, w, 60, { w: 900, a: 'start' }))).join('')}</g></g>`);
   region('rJ2', [[s(28, -0.2), s(30, -0.3)]]);
   hide('bsJ'); hide('wsJ');

@@ -30,17 +30,17 @@
   const box = tall ? { x: 40, y: 620 + oy, s: 0.98 } : k43 ? { x: 760, y: 360, s: 0.6 } : { x: 1000, y: 300, s: 0.78 };
   g.save(); g.translate(box.x, box.y); g.scale(box.s, box.s);
   g.lineCap = 'round'; g.lineJoin = 'round';
-  const hs = (i, sd) => ((i * 7919 + sd * 131) % 997) / 997, hv = (i, sd) => ((i * 6271 + sd * 71) % 991) / 991;
+  const fr = (x) => x - Math.floor(x), hs = (i, sd) => fr(Math.sin(i * 12.9898 + sd * 78.233) * 43758.5453), hv = (i, sd) => fr(Math.sin(i * 39.3468 + sd * 11.135) * 24634.6345);
   // the bar, cut face toward us, slightly tilted
   g.save(); g.translate(500, 390); g.rotate(-0.08);
   const bw = 820, bh = 480;
   g.fillStyle = INK; g.beginPath(); g.roundRect(-bw / 2, -bh / 2, bw, bh, 34); g.fill();
   // bubbles (dark) all over the face
-  for (let i = 0; i < 120; i++) { const r = 4 + hs(i, 3) * 10; g.fillStyle = BG; g.globalAlpha = 0.6; g.beginPath(); g.arc(-bw / 2 + 24 + hs(i, 8) * (bw - 48), -bh / 2 + 22 + hv(i, 8) * (bh - 44), r, 0, Math.PI * 2); g.fill(); }
+  for (let i = 0; i < 70; i++) { const r = 6 + hs(i, 3) * 12; g.fillStyle = BG; g.globalAlpha = 0.6; g.beginPath(); g.arc(-bw / 2 + 24 + hs(i, 8) * (bw - 48), -bh / 2 + 22 + hv(i, 8) * (bh - 44), r, 0, Math.PI * 2); g.fill(); }
   g.globalAlpha = 1;
   // peanuts in dark outline
-  const nut = (x, y, sc, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); g.strokeStyle = BG; g.lineWidth = 7 / sc * 1.4;
-    g.beginPath(); g.moveTo(-30, -12); g.quadraticCurveTo(-34, -26, -18, -24); g.quadraticCurveTo(-6, -22, 0, -14); g.quadraticCurveTo(6, -22, 18, -24); g.quadraticCurveTo(34, -26, 30, -12); g.quadraticCurveTo(36, 10, 14, 12); g.quadraticCurveTo(0, 8, -14, 12); g.quadraticCurveTo(-36, 10, -30, -12); g.closePath(); g.stroke(); g.restore(); };
+  const nut = (x, y, sc, rot) => { g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = BG; g.lineWidth = 10;
+    g.beginPath(); g.ellipse(0, 0, 26 * sc, 17 * sc, 0, 0, Math.PI * 2); g.stroke(); g.lineWidth = 7; g.beginPath(); g.moveTo(-16 * sc, 2 * sc); g.quadraticCurveTo(0, -6 * sc, 16 * sc, 2 * sc); g.stroke(); g.restore(); };
   [[-280, -120, 1.9, 0.4], [-60, -150, 1.7, -0.6], [190, -110, 2.0, 0.9], [-200, 90, 1.8, -0.2], [60, 60, 2.1, 0.3], [280, 120, 1.7, -0.9], [-330, 170, 1.4, 1.2]].forEach((a) => nut(...a));
   // the accent: a few bubbles ringed — the foam
   g.strokeStyle = ACC; g.lineWidth = 9;
