@@ -51,14 +51,14 @@ window.buildAll = function () {
   svg(`<g id="rA">
     ${G('bgA', 900, 380, bag(300, 400))}
     ${G('plA', 620, 640, pile(440, 200))}
-    <g id="grA">${Array.from({ length: 9 }, (_, i) => G('ga' + i, 400 + (i % 5) * 80 + (i > 4 ? 40 : 0), 260 + (i > 4 ? 60 : 0), `<g transform="rotate(${(i * 47) % 60 - 30})">${grain(1.05)}</g>`)).join('')}</g>
+    <g id="grA">${Array.from({ length: 9 }, (_, i) => G('ga' + i, 380 + (i % 5) * 68 + (i > 4 ? 34 : 0), 300 + (i > 4 ? 56 : 0), `<g transform="rotate(${(i * 47) % 60 - 30})">${grain(1.05)}</g>`)).join('')}</g>
     ${G('dpA', 560, 150, drop(1.1, INK, INK))}
     <g id="ckA">${G('ckAg', 980, 640, clock(56, 'ckAh'))}${T(980, 750, '十几个小时', 48, { w: 900 })}</g>
-    ${G('qA', 360, 330, T(0, 50, '?', 160, { w: 900, num: 1 }))}</g>`);
+    ${G('qA', 560, 470, T(0, 50, '?', 160, { w: 900, num: 1 }))}</g>`);
   const c0 = K.char('c0', 380, 700, 54);
   region('rA', [[-1, e(3, 0.2)]]); fade('c0', s(2, 0.2));
   ['grA', 'dpA', 'ckA', 'qA'].forEach(hide);
-  K.cut(0, [300, 140, 1100, 800], 'right');
+  K.cut(0, [300, 100, 1100, 820], 'right');
   to($('plA'), 0.05, 0.6, { scale: [0.9, 1] }, 'outBack'); to($('bgA'), 0.15, 0.6, { scale: [0.9, 1] }, 'outBack');
   // the grains replace the heap: flour → back to wheat
   fade('plA', s(0, 1.4), 0.3); show('grA', s(0, 1.4), 0.1); for (let i = 0; i < 9; i++) pop('ga' + i, s(0, 1.45 + i * 0.05));
