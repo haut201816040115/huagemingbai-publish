@@ -1,0 +1,27 @@
+parts: 2 | frames src 5310 rejoined 5310
+  面粉_横版_原画质_第1段.mp4  25.9 MiB
+  面粉_横版_原画质_第2段.mp4  26.3 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=177.000000
+parts: 2 | frames src 5310 rejoined 5310
+  面粉_竖版_原画质_第1段.mp4  22.9 MiB
+  面粉_竖版_原画质_第2段.mp4  23.1 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=177.000000
+[Parsed_ebur128_0 @ 0x7f989c002080] Summary:
+
+  Integrated loudness:
+    I:         -15.2 LUFS
+    Threshold: -25.2 LUFS
+
+  Loudness range:
+    LRA:         3.1 LU
+    Threshold: -35.2 LUFS
+    LRA low:   -16.4 LUFS
+    LRA high:  -13.3 LUFS
+
+  True peak:
+    Peak:       -1.4 dBFS
+[out#0/null @ 0x558e57770680] video:2157KiB audio:33188KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
