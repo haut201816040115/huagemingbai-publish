@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><title>年糕</title><link rel="stylesheet" href="../kit/kit.css"></head>
+<head><meta charset="utf-8"><title>面粉</title><link rel="stylesheet" href="../kit/kit.css"></head>
 <body><div id="stage"></div>
 <script>
   // build.json (name, dur, bgm_order) is shared with the render workflow; read it synchronously (file:// with --allow-file-access-from-files)
@@ -13,7 +13,7 @@
 <script>
   window.renderAt = (t) => { E.render(t); return true; };
   window.ready = (async () => {
-    await Promise.all(['900 64px "Noto Sans CJK SC"', '700 24px "Noto Sans CJK SC"', '900 64px "Inter Display"'].map((f) => document.fonts.load(f, '造个明白第期年糕粳米糯舂臼链淀粉0123')));
+    await Promise.all(['900 64px "Noto Sans CJK SC"', '700 24px "Noto Sans CJK SC"', '900 64px "Inter Display"'].map((f) => document.fonts.load(f, '造个明白第期面粉麦皮胚乳麸筛灰分精制标准普通低中筋0123456789GBT%~')));
     await document.fonts.ready; window.buildAll(); E.render(0); return true;
   })();
 </script>
