@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>年糕</title><link rel="stylesheet" href="../kit/kit.css"></head>
+<body><div id="stage"></div>
+<script>
+  // build.json (name, dur, bgm_order) is shared with the render workflow; read it synchronously (file:// with --allow-file-access-from-files)
+  (function () { const x = new XMLHttpRequest(); x.open('GET', 'build.json', false); try { x.send(); window.BUILD = JSON.parse(x.responseText); } catch (e) { window.BUILD = {}; console.warn('build.json not read: ' + e); } })();
+</script>
+<script src="../vo/vo.js"></script>
+<script src="../kit/engine.js"></script>
+<script src="../kit/kit.js"></script>
+<script src="timeline.js"></script>
+<script>
+  window.renderAt = (t) => { E.render(t); return true; };
+  window.ready = (async () => {
+    await Promise.all(['900 64px "Noto Sans CJK SC"', '700 24px "Noto Sans CJK SC"', '900 64px "Inter Display"'].map((f) => document.fonts.load(f, '造个明白第期年糕粳米糯舂臼链淀粉0123')));
+    await document.fonts.ready; window.buildAll(); E.render(0); return true;
+  })();
+</script>
+</body>
+</html>
