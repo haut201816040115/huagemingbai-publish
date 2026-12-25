@@ -89,7 +89,7 @@ window.buildAll = function () {
   say('b1', S(5), EE(5, 0.3), [{ t: '这层霜', size: 'M', col: 'sub' }, { t: '是糖', size: 'XL' }], { stagger: 0.6 });
   pop('nsB', s(6, 0.4)); K.cue(K.k(s(6, 0.4)), 'tick', 0.5);
   show('dtB', s(6, 1.6), 0.1);
-  for (let i = 0; i < 14; i++) { const a = -Math.PI * 0.9 + (i / 13) * Math.PI * 1.8 - Math.PI / 2; to($('bd' + i), s(6, 1.6 + i * 0.06), 1.0, { x: [0, Math.cos(a) * 200], y: [0, Math.sin(a) * 170] }, 'outCubic'); }
+  for (let i = 0; i < 14; i++) { const a = -Math.PI * 0.9 + (i / 13) * Math.PI * 1.8 - Math.PI / 2; to($('bd' + i), s(6, 1.6 + i * 0.06), 1.0, { x: [0, Math.cos(a) * 300], y: [0, Math.sin(a) * 260] }, 'outCubic'); }
   K.cue(K.k(s(6, 1.7)), 'rise', 0.5);
   say('b2', S(6), EE(6, 0.3), [{ t: '不是撒上去的', size: 'M', col: 'sub' }, { t: '是从柿子里面 自己跑出来的', size: 'L' }], { stagger: 1.2 });
 
