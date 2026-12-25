@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_柿饼_3比4.png
+cover src/snaps/cover/封面_柿饼_9比16.png
+cover src/snaps/cover/封面_柿饼_4比3.png
+cover src/snaps/cover/封面_柿饼_16比9.png
