@@ -40,7 +40,7 @@ window.buildAll = function () {
   const cake = (sc = 1, o = {}) => `<ellipse rx="${f1(150 * sc)}" ry="${f1(128 * sc)}" fill="${DEEP}" stroke="${INK}" stroke-width="${f1(Math.max(5, 10 * sc))}"/>`
     + `<path d="M${f1(-70 * sc)} ${f1(-30 * sc)} Q0 ${f1(-60 * sc)} ${f1(70 * sc)} ${f1(-30 * sc)} M${f1(-90 * sc)} ${f1(30 * sc)} Q0 ${f1(0)} ${f1(90 * sc)} ${f1(30 * sc)}" fill="none" stroke="${INK}" stroke-width="${f1(Math.max(3, 5 * sc))}" stroke-linecap="round" opacity="0.5"/>`
     + `<circle r="${f1(14 * sc)}" fill="${INK}"/>`
-    + (o.frost ? `<g${o.fid ? ` id="${o.fid}"` : ''}><ellipse rx="${f1(146 * sc)}" ry="${f1(124 * sc)}" fill="${INK}" opacity="0.28"/>${frost(o.n || Math.round(120 * sc * sc), 140 * sc, 118 * sc, o.sd || 1, 2.5 * Math.max(0.6, sc), 7 * Math.max(0.6, sc))}</g>` : '');
+    + (o.frost ? `<g${o.fid ? ` id="${o.fid}"` : ''}><ellipse rx="${f1(146 * sc)}" ry="${f1(124 * sc)}" fill="${INK}" opacity="0.28"/>${frost(o.n || Math.round(160 * sc * sc), 140 * sc, 118 * sc, o.sd || 1, 1.8 * Math.max(0.7, sc), 4.2 * Math.max(0.7, sc))}</g>` : '');
   // a water drop (black accent)
   const drop = (sc = 1, col = INK, fill = ACC) => `<path d="M0 ${-40 * sc} C${-22 * sc} ${-8 * sc} ${-28 * sc} ${6 * sc} ${-28 * sc} ${16 * sc} a${28 * sc} ${28 * sc} 0 0 0 ${56 * sc} 0 C${28 * sc} ${6 * sc} ${22 * sc} ${-8 * sc} 0 ${-40 * sc} Z" fill="${fill}" stroke="${col}" stroke-width="${f1(6 * sc)}"/>`;
   // a crystal (white diamond)
@@ -52,23 +52,23 @@ window.buildAll = function () {
 
   // ============ A · hook: a persimmon cake close up, white frost; flour? mould? both struck out ============
   svg(`<g id="rA">
-    ${G('ckA', 660, 470, cake(2.1, { frost: 1, sd: 3, n: 420 }))}
+    ${G('ckA', 660, 470, cake(2.1, { frost: 1, sd: 3, n: 900 }))}
     ${G('flA', 1100, 250, `<rect x="-90" y="-80" width="180" height="160" rx="20" fill="${BG}" stroke="${INK}" stroke-width="9"/>${T(0, 18, '面粉？', 46, { w: 900 })}`)}
     ${G('mdA', 1100, 520, `<rect x="-90" y="-80" width="180" height="160" rx="20" fill="${BG}" stroke="${INK}" stroke-width="9"/>${T(0, 18, '发霉？', 46, { w: 900 })}`)}
-    <g id="x1A">${P('M1020 180 L1180 320 M1180 180 L1020 320', { w: 16, col: ACC })}</g>
-    <g id="x2A">${P('M1020 450 L1180 590 M1180 450 L1020 590', { w: 16, col: ACC })}</g></g>`);
+    ${G('x1A', 1185, 175, `<circle r="34" fill="${ACC}"/>` + P('M-14 -14 L14 14 M14 -14 L-14 14', { w: 9, col: INK }))}
+    ${G('x2A', 1185, 445, `<circle r="34" fill="${ACC}"/>` + P('M-14 -14 L14 14 M14 -14 L-14 14', { w: 9, col: INK }))}</g>`);
   region('rA', [[-1, e(3, 0.2)]]);
   ['flA', 'mdA', 'x1A', 'x2A'].forEach(hide);
   K.cut(0, [330, 120, 1280, 820], 'right');
   to($('ckA'), 0.05, 0.7, { scale: [0.86, 1] }, 'outBack');
   pop('flA', s(0, 0.5)); K.cue(K.k(s(0, 0.5)), 'pop', 0.5);
-  show('x1A', s(0, 1.2), 0.1); K.cue(K.k(s(0, 1.2)), 'thud', 0.5);
+  pop('x1A', s(0, 1.2)); K.cue(K.k(s(0, 1.2)), 'thud', 0.5);
   pop('mdA', s(0, 1.9)); K.cue(K.k(s(0, 1.9)), 'pop', 0.5);
-  show('x2A', s(0, 2.5), 0.1); K.cue(K.k(s(0, 2.5)), 'thud', 0.5);
+  pop('x2A', s(0, 2.5)); K.cue(K.k(s(0, 2.5)), 'thud', 0.5);
   say('a0', S(0), EE(0, 0.2), [{ t: '柿饼上这层白霜', size: 'M', col: 'sub' }, { t: '不是面粉 也不是发霉', size: 'L' }], { stagger: 1.0 });
   ['flA', 'mdA', 'x1A', 'x2A'].forEach((id) => fade(id, s(1, 0.0)));
   to($('ckA'), s(1, 0.0), 0.8, { x: [0, 180], scale: [1, 1.12] }, 'inOutCubic');
-  const c0 = K.char('c0', 1180, 700, 54); hide('c0'); show('c0', s(1, 0.2)); c0.face(S(1, 0.3), 'surprised').emo(S(1, 0.5), 'q', 1.6);
+  const c0 = K.char('c0', 1180, 700, 54); hide('c0'); show('c0', s(1, 0.2)); c0.face(S(1, 0.3), 'surprised').emo(S(1, 0.5), 'q', 1.6); fade('c0', s(2, 0.0));
   say('a1', S(1), EE(1, 0.1), [{ t: '那它到底是什么？', size: 'XL' }], {});
   say('a2', S(2), EE(2, 0.6), [{ t: '造个明白', size: 'XL' }, { t: '第 9 期', size: 'M', col: 'acc' }], { stagger: 0.45 });
   say('a3', S(3), EE(3, 0.3), [{ t: '一个柿饼', size: 'M' }, { t: '是怎么做出来的？', size: 'L' }], { stagger: 0.5 });
@@ -78,7 +78,7 @@ window.buildAll = function () {
   const BX = 2000, BY = 470;
   svg(`<g id="rB">
     ${G('ckB', BX - 120, BY + 40, cake(1.8, {}))}
-    <g id="dtB">${Array.from({ length: 14 }, (_, i) => { const a = -Math.PI * 0.9 + (i / 13) * Math.PI * 1.8 - Math.PI / 2; return `<circle id="bd${i}" cx="${f1(BX - 120 + Math.cos(a) * 60)}" cy="${f1(BY + 40 + Math.sin(a) * 50)}" r="9" fill="${INK}"/>`; }).join('')}</g>
+    <g id="dtB">${Array.from({ length: 14 }, (_, i) => { const a = -Math.PI * 0.9 + (i / 13) * Math.PI * 1.8 - Math.PI / 2; return G('bd' + i, f1(BX - 120 + Math.cos(a) * 60), f1(BY + 40 + Math.sin(a) * 50), `<circle r="14" fill="${INK}"/>`); }).join('')}</g>
     ${G('sgB', BX + 330, BY - 40, T(0, 40, '糖', 200, { w: 900 }))}
     <g id="nsB">${T(BX + 330, BY + 160, '不是撒上去的', 46, { w: 900, col: ACC })}</g></g>`);
   region('rB', [[s(4, -0.2), s(7, -0.3)]]);
@@ -114,7 +114,7 @@ window.buildAll = function () {
   // ============ D · 02 削皮: calyx leaves off, the peel comes off in a spiral; a peeler, 3 s each ============
   const DX = 5000, DY = 470;
   svg(`<g id="rD">
-    ${G('kD', DX - 80, DY + 60, `<g id="kDs">${kaki(1.3, { nocal: 1 })}</g><g id="kDp">${kaki(1.3, { nocal: 1, fill: 'none', col: INK, w: 22 })}</g><g id="cDx" transform="translate(0 -114)">${calyx(1.3)}</g>`)}
+    ${G('kD', DX - 80, DY + 60, `<g id="kDs">${kaki(1.3, { nocal: 1 })}</g><g id="kDp">${kaki(1.3, { nocal: 1, fill: 'none', col: INK, w: 22 })}</g><g id="cDx" data-bt="translate(0 -114)" transform="translate(0 -114)">${calyx(1.3)}</g>`)}
     <path id="pD" d="M${DX + 60} ${DY - 40} Q${DX + 200} ${DY - 10} ${DX + 220} ${DY + 80} Q${DX + 240} ${DY + 180} ${DX + 340} ${DY + 200} Q${DX + 420} ${DY + 220} ${DX + 400} ${DY + 300}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" pathLength="1"/>
     ${G('knD', DX + 120, DY - 60, `<g id="knDi"><path d="M0 0 L120 -30 L130 -10 L8 18 Z" fill="${INK}"/><rect x="-90" y="-6" width="90" height="34" rx="12" fill="${BG}" stroke="${INK}" stroke-width="7"/></g>`)}</g>`);
   region('rD', [[s(9, -0.1), s(11, -0.3)]]);
@@ -244,7 +244,7 @@ window.buildAll = function () {
   // ============ J · how does it come out? water carries sugar to the surface, water leaves, sugar stays and crystallises ============
   const RY = 1900, JX = 700;
   svg(`<g id="rJ1">
-    ${G('ckJ', JX - 60, RY, cake(1.6, { frost: 1, sd: 7, n: 200 }))}</g>`);
+    ${G('ckJ', JX - 60, RY, cake(1.6, { frost: 1, sd: 7, n: 520 }))}</g>`);
   region('rJ1', [[s(24, -0.3), s(25, -0.3)]]);
   const c3 = K.char('c3', JX + 300, RY + 160, 50); hide('c3');
   K.cut(S(24, -0.2), [JX - 440, RY - 340, JX + 440, RY + 320], 'right');
@@ -256,7 +256,7 @@ window.buildAll = function () {
   svg(`<g id="rJ2">
     <rect x="${KX - 420}" y="${TOP}" width="840" height="340" rx="30" fill="${DEEP}" stroke="${INK}" stroke-width="${SW}"/>
     ${T(KX - 380, TOP + 300, '果肉', 40, { w: 900, a: 'start' })}${T(KX + 440, TOP - 20, '表面', 40, { w: 900, a: 'start' })}
-    ${Array.from({ length: NDR }, (_, i) => `<g id="jd${i}" transform="translate(${KX - 330 + i * 110} ${TOP + 250})"><g id="jw${i}">${drop(0.55)}</g><circle id="js${i}" cy="6" r="10" fill="${INK}"/></g>`).join('')}
+    ${Array.from({ length: NDR }, (_, i) => G('jd' + i, KX - 330 + i * 110, TOP + 250, `<g id="jw${i}">${drop(0.7)}</g><circle id="js${i}" cy="8" r="13" fill="${INK}"/>`)).join('')}
     <g id="vpJ">${Array.from({ length: NDR }, (_, i) => P(`M${KX - 330 + i * 110} ${TOP - 30} q-14 -24 0 -48 q14 -24 0 -48`, { w: 6, col: ACC })).join('')}</g>
     <g id="xtJ">${Array.from({ length: 22 }, (_, i) => G('xt' + i, KX - 390 + (i * 37) % 780 + (Math.floor(i / 21) * 18), TOP - 14 - Math.floor(i / 11) * 22 - (i % 3) * 6, xtal(0.55 + hsh(i, 4) * 0.35))).join('')}</g>
     <g id="lbJ">${T(KX, TOP - 170, '柿霜', 90, { w: 900 })}</g></g>`);
@@ -310,7 +310,7 @@ window.buildAll = function () {
   // ============ L · why the cold? warm days melt the frost back in; three things decide thick or thin ============
   const NX = 6800;
   svg(`<g id="rL1">
-    ${G('ckL', NX - 60, RY + 40, cake(1.4, { frost: 1, fid: 'frL', sd: 11, n: 160 }))}
+    ${G('ckL', NX - 60, RY + 40, cake(1.4, { frost: 1, fid: 'frL', sd: 11, n: 400 }))}
     ${G('snL', NX + 300, RY - 230, sun(50))}
     <g id="mlL">${Array.from({ length: 6 }, (_, i) => G('ml' + i, NX - 200 + i * 60, RY - 80 + (i % 2) * 40, drop(0.4, INK, INK))).join('')}</g></g>`);
   region('rL1', [[s(32, -0.2), s(34, -0.3)]]);
@@ -333,7 +333,7 @@ window.buildAll = function () {
 
   // ============ M · conclusion ============
   const ZX = 9800;
-  svg(`<g id="rM">${G('ckM', ZX, RY - 20, cake(1.9, { frost: 1, fid: 'frM', sd: 5, n: 380 }))}</g>`);
+  svg(`<g id="rM">${G('ckM', ZX, RY - 20, cake(1.9, { frost: 1, fid: 'frM', sd: 5, n: 760 }))}</g>`);
   region('rM', [[s(35, -0.2), s(36, -0.3)]]);
   hide('frM');
   K.cut(S(35, -0.1), [ZX - 420, RY - 340, ZX + 420, RY + 320], 'right');
@@ -363,7 +363,7 @@ window.buildAll = function () {
   say('n0', S(36), EE(36, 0.4), [{ t: '密封 放阴凉通风处', size: 'L' }, { t: '想放久一点 就冷藏', size: 'M', col: 'sub' }], { stagger: 1.4 });
   const QX = 12800;
   svg(`<g id="rQ">
-    ${G('ckQ', QX - 80, RY + 20, cake(1.3, { frost: 1, fid: 'frQ', sd: 13, n: 140 }))}
+    ${G('ckQ', QX - 80, RY + 20, cake(1.3, { frost: 1, fid: 'frQ', sd: 13, n: 340 }))}
     <g id="stQ">${Array.from({ length: 5 }, (_, i) => G('sq' + i, QX - 200 + i * 60, RY - 40 + (i % 2) * 50, drop(0.32))).join('')}</g>
     <g id="wnQ">${[0, 1, 2].map((i) => P(`M${QX + 230} ${RY - 120 + i * 70} q40 -20 80 0 t80 0`, { w: 8 })).join('')}</g>
     <g id="okQ">${T(QX - 80, RY + 270, '晾一晾', 56, { w: 900 })}</g></g>`);
