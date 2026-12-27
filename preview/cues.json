@@ -1,0 +1,93 @@
+{
+ "cues": [
+  {
+   "t": 0.027,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 1.527,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 4.957,
+   "name": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 6.027,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 6.827,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 11.577,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 11.957,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 13.981,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 14.224,
+   "name": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 15.43,
+   "name": "swish",
+   "gain": 0.7
+  },
+  {
+   "t": 15.727,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 19.427,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 22.25,
+   "name": "whoosh_down",
+   "gain": 0.6
+  },
+  {
+   "t": 22.58,
+   "name": "whoosh_up",
+   "gain": 0.6
+  },
+  {
+   "t": 22.597,
+   "name": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 22.78,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 23.397,
+   "name": "pop_big",
+   "gain": 0.9
+  }
+ ],
+ "warnings": [
+  "shot at 22.6 s holds 0.5 s < 3 s",
+  "dur 28 leaves 0.6 s after the narration (want ≈13)"
+ ]
+}
