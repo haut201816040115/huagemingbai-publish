@@ -3,7 +3,7 @@
 迁移验收分支：`dot/migration-smoke`。这是安全测试/迁移参考，不是待发布分支。不要在本分支创建 release/、触发投稿或合并历史成片到 main。
 
 ## 已核验
-- main 的 README、skills 和选题池；B站每日选题由 Dot 云端负责，默认早晨约 9 点，每天推荐三题并维护选题池。
+- main 的 README、skills 和选题池；B站每日选题由 Dot 云端负责，北京时间每日 11:40（B站）、12:20（视频号）、13:00（抖音）分别推送，每天推荐三题并维护选题池。
 - B站最近一条投稿记录为 2026-12-25「喝一口水就不渴」，BV1D1SMz7E7B。视频号第9期柿饼、抖音第4期眼镜在 GitHub Release 中均由 Muse 写入已发布（12月25日）；这是脚本记录，不是平台公开状态独立核验。
 - 原版 SVG kit 从 `claude/project-thread-nto49y`（5c5eafb）恢复，抽帧测试 GitHub Actions [#82](https://github.com/haut201816040115/huagemingbai-publish/actions/runs/52075690537) 成功；横竖各五帧、四比例封面已提交，日志有旧片节奏警告。没有运行 mux、full、投稿或配音。
 - 摄影第4期 `claude/douyin-paigemingbai` 的 ep4.py 原先 import ep1，后者依赖未入库的第1期配音 segs.json 和 sNN.wav。迁移分支的 `douyin/tools/common.py` 将原版绘图辅助函数与旧期配音解耦；试验时复制第4期代码并将 import ep1 as K 改为 import common as K，使用原 ep04/vo/vo.json，在 Linux Python3/Pycairo 真实抽出 1/8/25/45 秒竖版画面。没有更改线上生产分支。主字体缺失时用 Noto Bold 临时替代，正式制作应安装 Black 字体。封面脚本也有旧环境绝对路径，后续按本期相对路径修正并验收。
@@ -16,3 +16,10 @@
 - 先运行 render.yml mode=snap；检查横竖安全区、字幕、封面、日志；正式渲染与混音需单独通过验收。原曲素材不复制到公开仓库；音乐必须确认为用户提供或授权文件库内可用的素材，否则用原创或无 BGM。避免假定既存的全渲染流程在新环境已成功。
 - 发布：每一期必须主人明确确认；B站调用原投稿工作流；视频号/抖音只有确认才写 release/shipin-* 或 release/douyin-*；已有 Muse 消费端不重装、不重复推送；发布前核对 AI 标识要求、重复投稿防护、时间及发布文案。未确认绝不发布。
 - 当前 main 中封面规范仍引用不可访问 Claude Artifact，已有历史封面源文件可作真实版式参考；原独立 cover skill 尚未完全恢复。若需逐字复刻原规范，请补存原文。
+ 
+
+## 12-27 首集风格复盘（用户明确不接受 Canvas 信息图版）
+- 直接复用 B站 12-25 正式成片 `65082a6cae2962fd11c5051e0657a0b867ffd0e3` 的 `src/kit/engine.js`、`kit.js`、`kit.css`、`render.js`（原发布后删除分支，Git 对象仍可访问），另一参考是 12-24 `072cdb8fdcab657f16831c98bcfd8fa5ac0364c2`。可从这两个提交查看 `src/snaps` 和 `episode` 的实际画面；旧视频仅用于风格对照。不要改用自写纯 Canvas/PPT 信息图。
+- 原版 A+ 会动封面：cobalt 等高饱和三色主题、超粗动态大字、圆脸角色表情/肢体动作、白色 SVG 线条、强调色表示核心因果、角落小 HUD、低对比视差圆形背景。大字不是字幕复读，图形随着旁白逐句揭示机制。
+- 底层 `E.to`/`E.set` 是确定性关键帧与缓动、`E.render(t)` 可任意跳帧；`K.cam`/`K.cut` 镜头、`K.say` 文字遮罩、`K.char` 角色、`K.tr` 转场、`K.S/E/vo` 音频时间锚定；`E.onFrame` 实现真实机制运动与路径。`timeline.js` 需要逐句设计图形动作、状态变化，不只换文案或展示静图。
+- GitHub 原 `render.yml` 以 Chromium/Playwright 90fps 无损取帧并通过 FFmpeg 三合一至 30fps，横竖双版；先做 15–30 秒连续有声风格样片（手机静音看动作是否自解释、低音量看旁白能否听清），用户认可后再出整集。抽帧是布局检查而不是动态质量验收。首次修订小样独立分支 `dot/cocktail-style-preview`，不发布、不写 release、不覆盖上一版。保持低响度原创音效及现有 MiniMax；正式版若无授权可用音乐文件，不取旧曲。平台投稿时确认 AI 声明实际设置，不因未在视频内显示 AI 字样而遗漏。
