@@ -3,46 +3,52 @@ on:
   workflow_dispatch:
     inputs:
       episode:
-        description: 预览分支
+        description: 原版样片分支
         required: true
       mode:
-        description: 仅此分支的短样片
+        description: 仅本分支 BGM 混音
         type: choice
-        options: [snap, full]
-        default: full
+        options: [mux]
+        default: mux
 permissions:
   contents: write
 jobs:
-  preview:
+  mix-preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.episode }}
-      - uses: actions/setup-node@v4
+      - name: 核对用户原素材库连接
+        env:
+          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
+        run: test -n "$ASSETS_TOKEN" || { echo "::error::原素材库的 ASSETS_TOKEN 不可用"; exit 1; }
+      - name: 读取用户私有素材库的现有音频
+        uses: actions/checkout@v4
         with:
-          node-version: "22"
-      - name: 浏览器和字体
+          repository: haut201816040115/huagemingbai-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: .assets
+          persist-credentials: false
+          sparse-checkout: audio/remix.mp3
+          sparse-checkout-cone-mode: false
+      - name: 安装混音工具
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg python3-numpy
+      - name: 恢复原有 BGM（截取用户保存素材，旁白优先，不再生成配音）
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-inter python3-numpy
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i -s playwright@1
-          npx playwright install --with-deps chromium >/dev/null
-          echo "PW=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
-          echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: 28秒原版风格小样
-        run: |
-          mkdir -p preview
-          FAST=1 node src/kit/render.js src/ep "$RUNNER_TEMP/preview.mp4" 0 840 30 169 | tee "$RUNNER_TEMP/render.log"
-          if grep -q 'PAGE ERRORS' "$RUNNER_TEMP/render.log"; then exit 1; fi
-          python3 src/kit/sfx.py "$RUNNER_TEMP/preview.mp4.cues.json" 28 "$RUNNER_TEMP/sfx.wav"
-          ffmpeg -v error -y -i "$RUNNER_TEMP/preview.mp4" -i src/vo/vo.wav -i "$RUNNER_TEMP/sfx.wav" -filter_complex '[1:a]atempo=0.84,aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:28[v];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.12[s];[v][s]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]' -map 0:v -map '[a]' -vf scale=1280:720 -c:v libx264 -crf 20 -preset fast -c:a aac -b:a 160k -t 28 -movflags +faststart preview/style_preview.mp4
-          cp "$RUNNER_TEMP/preview.mp4.cues.json" preview/cues.json
-          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact preview/style_preview.mp4
-      - name: 保存预览
+          set -e
+          DUR=15.43
+          test -f .assets/audio/remix.mp3
+          ffprobe -v error -show_entries format=duration -of compact .assets/audio/remix.mp3
+          python3 src/kit/sfx.py preview/cues.json 28 "$RUNNER_TEMP/sfx.wav"
+          ffmpeg -v error -y -i preview/style_preview.mp4 -i src/vo/vo.wav -i .assets/audio/remix.mp3 -i "$RUNNER_TEMP/sfx.wav" -filter_complex "[1:a]atempo=0.84,aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,asplit=2[vo][key];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$DUR,volume=0.24[bg];[bg][key]sidechaincompress=threshold=0.012:ratio=12:attack=100:release=400:knee=3[bgd];[3:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:$DUR,volume=0.12[s];[vo][bgd][s]amix=inputs=3:normalize=0,afade=t=out:st=15.27:d=0.16,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" -map 0:v -map "[a]" -c:v libx264 -crf 20 -preset fast -c:a aac -b:a 160k -t "$DUR" -movflags +faststart preview/style_preview_with_bgm.mp4
+          ffprobe -v error -show_entries format=duration,size:stream=width,height,codec_name -of compact preview/style_preview_with_bgm.mp4
+          ffmpeg -hide_banner -i preview/style_preview_with_bgm.mp4 -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee preview/bgm_mix_report.txt
+      - name: 仅提交混音后审核视频（不提交私有原始音频、不投稿）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview
-          git commit -m "风格复刻 28 秒小样"
+          git add preview/style_preview_with_bgm.mp4 preview/bgm_mix_report.txt
+          git commit -m "15秒动画小样：恢复用户素材库 BGM"
           git push origin HEAD:${{ inputs.episode }}
