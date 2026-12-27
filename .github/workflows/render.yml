@@ -6,7 +6,7 @@ name: 渲染成片
 # mode=full：分块渲染两版（90fps → 三帧合成 30fps 运动模糊），混音（旁白在前、BGM 压低、音效），
 #            切成每段小于 30 MiB 的原画质切片：横版进 episode/（投稿用），竖版进 deliver/。
 # mode=mux：只重新混音和编码，复用 reuse_run 那次 full 渲染好的画面。
-# BGM 不放在本仓库：混音时用 Secret ASSETS_TOKEN 从私有仓库 huagemingbai-assets 取 audio/remix.mp3。
+# 本期是口播优先试听版，仅原旁白和合成声音提示，不读取外部音乐。
 # 这一步不会投稿。
 on:
   workflow_dispatch:
@@ -173,17 +173,6 @@ jobs:
       - run: |
           pip install -q numpy
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: 检查 ASSETS_TOKEN
-        env:
-          ASSETS_TOKEN: ${{ secrets.ASSETS_TOKEN }}
-        run: test -n "$ASSETS_TOKEN" || { echo "::error::没有设置 Secret：ASSETS_TOKEN（只读私有仓库 huagemingbai-assets 的细粒度 token）"; exit 1; }
-      - name: 取 BGM（私有素材仓库）
-        uses: actions/checkout@v4
-        with:
-          repository: haut201816040115/huagemingbai-assets
-          token: ${{ secrets.ASSETS_TOKEN }}
-          path: .assets
-          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           pattern: chunk-*
@@ -195,12 +184,11 @@ jobs:
         run: |
           set -e
           CH="$RUNNER_TEMP/ch"; O="$RUNNER_TEMP/o"; mkdir -p "$O"; ls -la "$CH"
-          read NAME DUR ORDER BGMVOL SFXVOL < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b['bgm_order'],b.get('bgm_vol',0.3),b.get('sfx_vol',0.35))")
-          python3 src/kit/extend_bgm.py .assets/audio/remix.mp3 "$O/bgm.wav" "$ORDER"
+          read NAME DUR SFXVOL VORATE < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b.get('sfx_vol',0.12),b.get('vo_rate',1))")
           python3 src/kit/sfx.py "$CH/cues.json" $DUR "$O/sfx.wav"
-          FADE=$(python3 -c "print(max(0,$DUR-2.8))")
-          ffmpeg -v error -y -i src/vo/vo.wav -i "$O/bgm.wav" -i "$O/sfx.wav" -filter_complex \
-            "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,asplit=2[vo][key];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$BGMVOL[bg];[bg][key]sidechaincompress=threshold=0.012:ratio=12:attack=100:release=400:knee=3[bgd];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$SFXVOL[s];[vo][bgd][s]amix=inputs=3:normalize=0,afade=t=out:st=$FADE:d=2.8,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" \
+          FADE=$(python3 -c "print(max(0,$DUR-2.0))")
+          ffmpeg -v error -y -i src/vo/vo.wav -i "$O/sfx.wav" -filter_complex \
+            "[0:a]atempo=$VORATE,aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR[vo];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$SFXVOL[s];[vo][s]amix=inputs=2:normalize=0,afade=t=out:st=$FADE:d=2,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" \
             -map "[a]" -c:a pcm_s16le -t $DUR "$O/mix.wav"
           mkdir -p episode deliver
           for R in 169 916; do
@@ -211,9 +199,19 @@ jobs:
             python3 src/kit/split.py "$O/${NAME}_${TAG}_HQ.mp4" "$DEST" "${NAME}_${TAG}_原画质" | tee -a "$O/report.txt"
             ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "$O/${NAME}_${TAG}_HQ.mp4" | tee -a "$O/report.txt"
           done
+          # Separate review file, never used as master or posted automatically.
+          ffmpeg -v error -y -i "$O/${NAME}_横版_HQ.mp4" -vf scale=1280:-2 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$O/review_169.mp4"
+          ffmpeg -v error -y -i "$O/${NAME}_竖版_HQ.mp4" -vf scale=720:-2 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$O/review_916.mp4"
+          cp src/snaps/cover/封面_谁在叫我_16比9.png episode/cover_16x9.png
           ffmpeg -hide_banner -i "$O/${NAME}_横版_HQ.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee -a "$O/report.txt"
           mkdir -p src/snaps && cp "$O/report.txt" src/snaps/render_report.txt
           { echo '```'; cat "$O/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-videos
+          path: ${{ runner.temp }}/o/review_*.mp4
+          retention-days: 7
+          compression-level: 0
       - name: 提交回分支
         run: |
           git config user.name "github-actions[bot]"

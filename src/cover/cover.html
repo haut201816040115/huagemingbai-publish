@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>谁在叫我</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#F1EEE5;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+window.COVER_NAME='谁在叫我';
+const p=new URLSearchParams(location.search),W=+(p.get('w')||1920),H=+(p.get('h')||1080),v=H>W,cv=document.querySelector('canvas'),g=cv.getContext('2d');
+cv.width=W*2;cv.height=H*2;cv.style.width=W+'px';cv.style.height=H+'px';g.scale(2,2);
+const BG='#F1EEE5',INK='#14354D',ACC='#E26531',M='#E3DFD4';
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=c;g.fill()}
+function rr(x,y,w,h,r,c){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=c;g.fill()}
+function txt(s,x,y,size,c,align='left',max=1e4){g.textAlign=align;g.textBaseline='middle';g.font='900 '+size+'px Noto Sans CJK SC, sans-serif';while(g.measureText(s).width>max&&size>18){size-=2;g.font='900 '+size+'px Noto Sans CJK SC, sans-serif'}g.fillStyle=c;g.fillText(s,x,y)}
+function wave(x,y,w,c,a=24){g.beginPath();for(let i=0;i<=90;i++){const t=i/90,yy=y+a*Math.sin(t*24)*(.5+.5*Math.sin(t*6)**2);i?g.lineTo(x+t*w,yy):g.moveTo(x,yy)}g.strokeStyle=c;g.lineWidth=8;g.lineCap='round';g.stroke()}
+function person(x,y,s,col,shock){g.save();g.translate(x,y);g.scale(s,s);dot(0,-100,105,col);rr(-102,25,204,210,90,col);dot(-35,-111,8,BG);dot(35,-111,8,BG);if(shock)dot(0,-55,14,BG);else{g.beginPath();g.arc(0,-67,23,.15,Math.PI-.15);g.strokeStyle=BG;g.lineWidth=6;g.stroke()}g.restore()}
+function hero(x,y,s){g.save();g.translate(x,y);g.scale(s,s);dot(0,0,380,M);person(-165,25,.83,INK,false);person(165,25,1.03,ACC,true);wave(-300,-210,215,INK);wave(-45,-210,250,ACC,38);rr(-2,-342,308,92,24,ACC);g.beginPath();g.moveTo(90,-252);g.lineTo(115,-222);g.lineTo(140,-252);g.fillStyle=ACC;g.fill();txt('小明！',152,-295,50,BG,'center');for(let i=0;i<3;i++){g.beginPath();g.arc(165,-70,122+i*24,-.4,1.1);g.strokeStyle=ACC;g.lineWidth=8;g.stroke()}g.restore()}
+window.ready=(async()=>{await document.fonts.ready;g.fillStyle=BG;g.fillRect(0,0,W,H);dot(W*.87,H*.16,Math.min(W,H)*.33,M);
+if(v){txt('谁在',W*.08,H*.16,W*.21,INK);txt('叫我？',W*.08,H*.30,W*.25,ACC);txt('饭桌那么吵',W*.08,H*.41,W*.059,INK);txt('名字却突然清晰了',W*.08,H*.46,W*.059,INK);hero(W*.51,H*.73,W/1000)}
+else{txt('谁在',W*.055,H*.32,H*.22,INK,'left',W*.48);txt('叫我？',W*.055,H*.52,H*.26,ACC,'left',W*.49);txt('饭桌那么吵，名字却突然清晰了',W*.062,H*.72,H*.052,INK,'left',W*.49);hero(W*.75,H*.54,Math.min(W*.49/760,H*.81/760))}return true})();
+</script></body></html>
