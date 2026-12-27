@@ -219,6 +219,9 @@ def check_meta(meta, folder):
 
 def build_cmd(biliup, cookie, video, m, line):
     cmd = [biliup, "-u", str(cookie), "upload"]
+    if m["extra"] and "creation_statement" in m["extra"]:
+        # 创作声明由 Web v3 投稿接口处理；biliup v1.3.8 默认 App，不能保证标注生效。
+        cmd += ["--submit", "web"]
     if line:
         cmd += ["--line", line]
     cmd += [
@@ -311,6 +314,8 @@ def main():
         print(f"标签   {' / '.join(m['tags'])}（{len(m['tags'])}/{TAG_MAX_COUNT}）")
         print(f"封面   {m['cover'].name if m['cover'] else '（无）'}")
         print(f"简介   {len(m['desc'])} 字")
+        if m["extra"] and "creation_statement" in m["extra"]:
+            print(f"创作声明 {json.dumps(m['extra']['creation_statement'], ensure_ascii=False)}（Web v3）")
         print(f"发布   {'定时 ' + m['dtime'].strftime('%Y-%m-%d %H:%M') if m['dtime'] else '审核通过后立即发布'}")
         for x in warns:
             print(f"⚠ {x}")
