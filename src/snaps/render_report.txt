@@ -1,0 +1,29 @@
+parts: 3 | frames src 10746 rejoined 10746
+  谁在叫我_横版_原画质_第1段.mp4  22.1 MiB
+  谁在叫我_横版_原画质_第2段.mp4  24.3 MiB
+  谁在叫我_横版_原画质_第3段.mp4  24.3 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=358.200000
+parts: 3 | frames src 10746 rejoined 10746
+  谁在叫我_竖版_原画质_第1段.mp4  19.2 MiB
+  谁在叫我_竖版_原画质_第2段.mp4  20.8 MiB
+  谁在叫我_竖版_原画质_第3段.mp4  21.4 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=358.200000
+[Parsed_ebur128_0 @ 0x7f6028002080] Summary:
+
+  Integrated loudness:
+    I:         -15.4 LUFS
+    Threshold: -25.8 LUFS
+
+  Loudness range:
+    LRA:         3.3 LU
+    Threshold: -35.8 LUFS
+    LRA low:   -17.5 LUFS
+    LRA high:  -14.2 LUFS
+
+  True peak:
+    Peak:       -1.4 dBFS
+[out#0/null @ 0x558a54687bc0] video:4366KiB audio:67164KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
