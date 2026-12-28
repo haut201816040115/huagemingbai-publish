@@ -216,7 +216,7 @@ jobs:
           # Separate review file, never used as master or posted automatically.
           ffmpeg -v error -y -i "$O/${NAME}_横版_HQ.mp4" -vf scale=1280:-2 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$O/review_169.mp4"
           ffmpeg -v error -y -i "$O/${NAME}_竖版_HQ.mp4" -vf scale=720:-2 -c:v libx264 -preset fast -crf 24 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "$O/review_916.mp4"
-          cp src/snaps/cover/封面_谁在叫我_16比9.png episode/cover_16x9.png
+          cp "src/snaps/cover/封面_${NAME}_16比9.png" episode/cover_16x9.png
           ffmpeg -hide_banner -i "$O/${NAME}_横版_HQ.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee -a "$O/report.txt"
           mkdir -p src/snaps && cp "$O/report.txt" src/snaps/render_report.txt
           { echo '```'; cat "$O/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
