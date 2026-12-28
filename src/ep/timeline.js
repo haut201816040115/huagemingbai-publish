@@ -2,7 +2,7 @@
 window.buildAll=function(){
  const B=window.BUILD||{}, V=window.VO, dur=B.dur||V.dur+10;
  if(!V||V.sentences.length!==39)throw new Error("Expected 39 timed narration lines");
- const K=KIT.init({pal:'vermilion',name:'造个明白',dur,vo:V,amp:t=>t<18?.22:.29});
+ const K=KIT.init({pal:'vermil',name:'造个明白',dur,vo:V,amp:t=>t<18?.22:.29});
  const {C,S,$}=K, {to,set}=E, ink=C.ink, acc=C.acc, bg=C.bg, deep=C.deep, darker=C.deeper;
  const sec=t=>({s:t}), at=(i,d=0)=>K.vo(i).s+d, end=i=>K.vo(i).e;
  const p=(d,col=ink,w=10,f='none')=>'<path d="'+d+'" fill="'+f+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
