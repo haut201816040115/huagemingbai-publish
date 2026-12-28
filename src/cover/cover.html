@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>牛油火锅底料</title><style>*{margin:0;padding:0;box-sizing:border-box}html,body{background:#E6452F;overflow:hidden}canvas{position:absolute;inset:0}.t{position:absolute;color:#fff;font:900 100px/1.05 'Noto Sans CJK SC';white-space:nowrap;letter-spacing:-.04em}.a{color:#0B0B0C}</style></head><body><canvas id="c"></canvas><div class="t" id="title">一块<span class="a">砖？</span></div><div class="t" id="sub">牛油火锅底料<br>是怎么做出来的？</div><script>
+window.COVER_NAME='牛油火锅底料';const Q=new URLSearchParams(location.search),W=+Q.get('w')||1080,H=+Q.get('h')||1440,tall=H>W;const BG='#E6452F',INK='#fff',ACC='#0B0B0C',DARK='#992C1D',DEEP='#C53526';document.body.style.width=W+'px';document.body.style.height=H+'px';
+const cv=document.getElementById('c');cv.width=W*2;cv.height=H*2;cv.style.width=W+'px';cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(2,2);
+const t=document.getElementById('title'),s=document.getElementById('sub');const shape=(d,f,c=INK,w=15)=>{const p=new Path2D(d);g.fillStyle=f;g.fill(p);g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke(p)};
+const dot=(x,y,r,f)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=f;g.fill()};const rand=(i,k)=>{let n=Math.sin(i*81.77+k*57.12)*43758.54;return n-Math.floor(n)};
+window.ready=(async()=>{await document.fonts.load('900 100px "Noto Sans CJK SC"','一块砖牛油火锅底料是怎么做出来的');await document.fonts.ready;g.fillStyle=BG;g.fillRect(0,0,W,H);dot(W*.79,H*.63,Math.min(W,H)*.42,DEEP);t.style.left=W*.065+'px';t.style.top=(tall?H*.16:H*.28)+'px';t.style.fontSize=(tall?W*.205:Math.min(H*.20,W*.117))+'px';s.style.left=W*.07+'px';s.style.top=(tall?H*.31:H*.53)+'px';s.style.fontSize=(tall?W*.07:Math.min(H*.064,W*.037))+'px';
+g.save();const x=tall?W*.51:W*.75,y=tall?H*.67:H*.52,sc=tall?W/780:Math.min(W*.46/650,H*.74/600);g.translate(x,y);g.scale(sc,sc);
+shape('M-278 -105 L40 -212 L283 -46 L-32 68 Z',DEEP);
+shape('M-278 -105 L-32 68 V250 L-278 75 Z',DARK);
+shape('M-32 68 L283 -46 V132 L-32 250 Z','#B33124');
+g.save();g.clip(new Path2D('M-265 -104 L40 -200 L267 -47 L-32 55 Z'));for(let i=0;i<150;i++)dot((rand(i,3)-.5)*540,(rand(i,2)-.5)*270-66,4+rand(i,4)*10,i%3===0?INK:ACC);g.restore();
+g.save();g.clip(new Path2D('M-28 73 L278 -38 V127 L-28 242 Z'));for(let i=0;i<90;i++)dot(rand(i,6)*310-28,rand(i,7)*265-35,4+rand(i,8)*9,i%4===0?INK:ACC);g.restore();
+g.strokeStyle=ACC;g.lineWidth=14;g.beginPath();g.arc(140,-78,120,0,Math.PI*2);g.stroke();g.beginPath();g.moveTo(225,-160);g.lineTo(306,-246);g.stroke();g.restore();return true})();
+</script></body></html>
