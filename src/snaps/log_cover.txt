@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_牛油火锅底料_3比4.png
+cover src/snaps/cover/封面_牛油火锅底料_9比16.png
+cover src/snaps/cover/封面_牛油火锅底料_4比3.png
+cover src/snaps/cover/封面_牛油火锅底料_16比9.png

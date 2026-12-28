@@ -1,0 +1,4 @@
+PACING:
+say sc_melt_head0: on screen 2.5 s < 3 s
+say sc_cool_head0: on screen 2.6 s < 3 s
+dur 176.3 leaves 8.0 s after the narration (want ≈13)
