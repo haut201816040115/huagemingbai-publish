@@ -26,3 +26,9 @@
 
 ## 12-27 原配乐接续验收
 用户在 17:22（北京时间）认可原版引擎的 15 秒动画，明确指出原工作流连接其私有 GitHub 素材库，并希望继续使用既存 BGM。连接器确认 `huagemingbai-assets` 是用户的私有素材库，指定原始文件存在；原有 GitHub Actions `ASSETS_TOKEN` 只读连接执行成功，[混音验收运行](https://github.com/haut201816040115/huagemingbai-publish/actions/runs/52087735689) 读取该用户保存文件，原样片画面不变。BGM 0.24、音效 0.12、旁白驱动 sidechain（阈值 0.012、比率 12、起 100ms、回 400ms），实际整体 -15.3 LUFS、真峰值 -1.5 dBFS。15 秒加 BGM 小样已发用户试听。原始音乐、私有文件和凭证不提交公开仓库或传送给第三方；只用用户授权的现有素材编辑混音，不从外部网站取曲或生成缺失段落。仅在用户认可后完成整期，仍需投稿前明确批准。
+
+## 12-28 视频号 Muse 交付链路验收
+- 已证实：第010期牛油火锅底料在新的 `ep-20261228-shipin-hotpot` 生产分支创建正确 `release/shipin-010-hotpot/` 后，Muse 仍只识别第009期。迁移到此前第009期已实际成功发布的 `claude/project-thread-nto49y` 分支后，Muse 于北京时间17:20创建回执并开始投稿，17:22提示扫码登录。这证实旧分支可消费，不证明 Muse 具体过滤实现。
+- 后续视频号独立制作分支仅留源文件和 `deliver/` 原画质；确认发布后，在原可识别的 `claude/project-thread-nto49y` 分支单次提交 `release/shipin-<NNN>-<slug>/{video.mp4,cover_9x16.png,publish.yaml}`，保留既有期数与文件。完整无损拼接的成片、封面、YAML 一次提交，正确填写实际 AI 声明，勿在多个活动分支放同名待发布目录。抖音用既有 `claude/douyin-paigemingbai`。不创建假回执、不替代 Muse 登录、不重复提交。
+- GitHub 发布包成功不是平台投稿成功，须以同一 tag 的 Muse Release 最新状态反馈。`需要扫码登录` 仅通知用户去 Muse 扫其新二维码；`已发布` 才确认发布。第010期回执：https://github.com/haut201816040115/huagemingbai-publish/releases/tag/shipin-010-hotpot 。
+- B站12月28日 `dot/reminder-memory-master` 已归档最终原画质横竖切片与源文件（634a79a6db54bb28a23fac03a5c86f32ba671ca1），原发布工作流已成功提交并19:00定时（BV1NG1fzuEHv）；避免分支自动删除时遗失母版。
