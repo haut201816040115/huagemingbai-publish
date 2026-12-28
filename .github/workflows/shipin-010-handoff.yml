@@ -1,0 +1,56 @@
+name: 交付视频号第010期（已确认）
+on:
+  push:
+    branches: [ep-20261228-shipin-hotpot]
+    paths:
+      - '.github/workflows/shipin-010-handoff.yml'
+permissions:
+  contents: write
+concurrency:
+  group: shipin-010-hotpot-handoff
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: 核对审核通过的版本
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "c0935db547ecef8361a90759a6e7eef64c2d8767"
+          test ! -e release/shipin-010-hotpot
+          test -s deliver/牛油火锅底料_竖版_原画质_第1段.mp4
+          test -s deliver/牛油火锅底料_竖版_原画质_第2段.mp4
+          test -s src/snaps/cover/封面_牛油火锅底料_9比16.png
+      - name: 无损拼接已审核原画质成片
+        run: |
+          set -euo pipefail
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          OUT="$RUNNER_TEMP/shipin-010-hotpot"
+          mkdir -p "$OUT"
+          printf "file '%s'\n" "$PWD/deliver/牛油火锅底料_竖版_原画质_第1段.mp4" "$PWD/deliver/牛油火锅底料_竖版_原画质_第2段.mp4" > "$RUNNER_TEMP/shipin-list.txt"
+          ffmpeg -v error -y -f concat -safe 0 -i "$RUNNER_TEMP/shipin-list.txt" -c copy -movflags +faststart "$OUT/video.mp4"
+          cp src/snaps/cover/封面_牛油火锅底料_9比16.png "$OUT/cover_9x16.png"
+          sed '1{/^#/d;}' src/视频号发布草案.yaml > "$OUT/publish.yaml"
+          python3 - "$OUT/video.mp4" <<'PY'
+          import json, subprocess, sys
+          p = json.loads(subprocess.check_output(['ffprobe','-v','error','-count_packets','-show_entries','stream=codec_type,width,height,nb_read_packets:format=duration','-of','json',sys.argv[1]]))
+          v = next(s for s in p['streams'] if s['codec_type']=='video')
+          assert (v['width'],v['height'],int(v['nb_read_packets'])) == (1080,1920,5289), v
+          assert abs(float(p['format']['duration'])-176.32)<0.15, p
+          assert any(s['codec_type']=='audio' for s in p['streams'])
+          print('1080x1920 5289 frames, duration',p['format']['duration'])
+          PY
+          mkdir -p release/shipin-010-hotpot
+          cp "$OUT/"* release/shipin-010-hotpot/
+      - name: 交给原Muse发布脚本（仅此期）
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- release/shipin-010-hotpot/
+          git commit -m "已确认发布：视频号第010期 牛油火锅底料"
+          git push origin HEAD:ep-20261228-shipin-hotpot
