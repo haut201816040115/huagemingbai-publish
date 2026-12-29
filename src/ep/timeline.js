@@ -1,4 +1,4 @@
-// 话个明白 · 手机提醒与记忆外包 / original Renji deterministic SVG motion kit.
+// 话个明白 · 自我邀请与社交预测 / original Renji deterministic SVG motion kit.
 window.buildAll=function(){
  const B=window.BUILD||{}, V=window.VO, dur=B.dur||V.dur+10;
  if(!V||V.sentences.length!==100)throw new Error("Expected 100 timed narration lines");
@@ -29,8 +29,8 @@ window.buildAll=function(){
  const divider=()=>p('M480 100 V670',ink,5);
  const focus=(label,col=acc)=>ring(0,0,123,col,11)+t(0,14,label,48,col);
  const chart=(label)=>p('M-200 -160 V130 H215',ink,9)+rect(-145,24,86,106,ink,0,ink,6)+rect(-17,-30,86,160,acc,0,acc,6)+rect(111,67,86,63,ink,0,ink,6)+t(0,196,label,33);
- const chapterNames=['记住将来','把任务交出去','可靠提醒实验','大脑改变分工','返回日常','回到手机'];
- const SPEC=[{"key":"hook","head":["明明怕忘","设个提醒"],"chapter":0},{"key":"question","head":["手机没响","你还记得吗？"],"chapter":0},{"key":"future","head":["记住过去","记住将来"],"chapter":1},{"key":"two","head":["记住要做","及时想起"],"chapter":0},{"key":"interference","head":["想做的事","和眼前的事"],"chapter":0},{"key":"outside","head":["大脑的任务","交给环境"],"chapter":0},{"key":"study1","head":["1196人","4项实验"],"chapter":2},{"key":"drag","head":["普通圆片 ↓","特殊圆片 ↑"],"chapter":0},{"key":"drag2","head":["先做记号","就不必全记"],"chapter":0},{"key":"benefit","head":["外部提示","任务完成率改善"],"chapter":0},{"key":"metacog","head":["知道可能忘","才会做提醒"],"chapter":0},{"key":"new","head":["320名学生","两轮实验"],"chapter":3},{"key":"reliability","head":["0%","50% / 100%"],"chapter":0},{"key":"early","head":["第一轮","提醒提供帮助"],"chapter":0},{"key":"late","head":["第二轮","信任发生变化"],"chapter":0},{"key":"withdraw","head":["突然撤掉提醒","取回表现下降"],"chapter":0},{"key":"turn","head":["不是多了备份","而是换了分工"],"chapter":4},{"key":"limit","head":["实验表现 ≠","脑力永久下降"],"chapter":0},{"key":"other","head":["提醒能帮你","但不会替你学习"],"chapter":0},{"key":"real","head":["回到生活","分清两件事"],"chapter":5},{"key":"action","head":["什么时候","做什么"],"chapter":0},{"key":"complete","head":["提醒出现","不等于已经做了"],"chapter":0},{"key":"learn","head":["需要学会的事","自己练习取回"],"chapter":0},{"key":"return","head":["不是记性差","是改变了分工"],"chapter":6},{"key":"end","head":["把事情记牢","不必全靠硬记"],"chapter":0}];
+ const chapterNames=['两种视角','实验现场','猜错了什么','把猜测放下','从两边开口','回到那条消息'];
+ const SPEC=[{"key":"hook","head":["跨年那天","你想问一句"],"chapter":0},{"key":"delete","head":["消息打了又删","你怕被拒绝"],"chapter":0},{"key":"twoMinds","head":["同一件事","两个人的想法"],"chapter":0},{"key":"study","head":["一个心理学问题","八项研究"],"chapter":1},{"key":"roles","head":["你的视角","组织者的视角"],"chapter":0},{"key":"museum","head":["周末去博物馆","159个人"],"chapter":2},{"key":"joiner","head":["想加入的人","会不会开口？"],"chapter":0},{"key":"host","head":["已有计划的人","希望对方开口吗？"],"chapter":0},{"key":"result","head":["57%","79%"],"chapter":0},{"key":"irritation","head":["预想的反感","比实际报告更高"],"chapter":0},{"key":"replica","head":["不是一次巧合","另一次实验"],"chapter":0},{"key":"limits","head":["数字说明什么","只在实验场景里"],"chapter":0},{"key":"why","head":["我们怕的","究竟是什么？"],"chapter":3},{"key":"twoCases","head":["没被想到","还是被排除？"],"chapter":0},{"key":"spur","head":["误会的起点","一件事两种解释"],"chapter":0},{"key":"guess","head":["你猜他的心","他却不知道"],"chapter":0},{"key":"known","head":["不确定减少","差异也减小"],"chapter":0},{"key":"turn","head":["不是被拒绝","可能只是没想到"],"chapter":4},{"key":"ask","head":["给自己一点空间","也给别人选择"],"chapter":0},{"key":"respect","head":["真诚表达","接受答案"],"chapter":0},{"key":"boundary","head":["活动的边界","不是所有邀请都一样"],"chapter":0},{"key":"other","head":["另一边的你","也可以少一点猜测"],"chapter":5},{"key":"returnText","head":["那条消息","可以不用删"],"chapter":0},{"key":"seat","head":["一个空座位","不必先判定结果"],"chapter":0},{"key":"end","head":["没被邀请","不等于被拒绝"],"chapter":6}];
  const clamp=(x)=>Math.max(0,Math.min(1,x));
  function scene(spec,n,fn){
    let i=n*4,j=i+3,start=n===0?0:at(i)-.045,stop=n===24?V.dur:at(j+1)-.045,ox=n*1520+1300;
@@ -66,150 +66,146 @@ window.buildAll=function(){
  }
  const xform=(x,y,scale,content)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+content+'</g>';
  const bouncy=(R,name,a,delta=10)=>R.update(time=>{const el=$(R.id(name));if(el){const child=el.firstElementChild;if(child&&child.tagName.toLowerCase()==='g')child.setAttribute('transform','translate(0 '+(Math.sin(time*3)*delta).toFixed(2)+')')}});
+
+ const bubble=(label,col=ink,w=330)=>rect(-w/2,-56,w,112,col,8,bg,18)+p('M-65 53 L-92 87 L-18 54',col,8,bg)+t(0,16,label,label.length>8?30:40,col);
+ const chat=(name,txt,side=0)=>rect(-180,-225,360,450,ink,10,deep,24)+p('M-175 -155 H175',ink,6)+t(0,-179,name,42)+rect(side?-145:-5,-122,150,75,ink,5,bg,15)+t(side?-70:70,-74,'周末',33)+rect(-154,-10,306,95,acc,8,bg,15)+t(0,47,txt,txt.length>8?25:31,acc)+rect(-155,144,310,53,ink,5,bg,12)+p('M105 159 L135 171 L105 184 Z',ink,5);
+ const chair=(col=ink)=>rect(-80,-130,160,158,col,10,deep,18)+rect(-99,32,198,40,col,10,bg,10)+p('M-72 76 V140 M72 76 V140',col,12);
+ const table=()=>rect(-305,-42,610,84,ink,10,deep,24)+p('M-235 44 V144 M235 44 V144',ink,12);
+ const plate=()=>ring(0,0,54,ink,8)+ring(0,0,28,ink,5);
+ const museum=()=>p('M-205 -87 L0 -196 L205 -87 Z M-200 -70 H200 M-197 122 H197 M-224 151 H224',ink,11,deep)+[-136,-46,46,136].map(x=>p('M'+x+' -62 V117',ink,20)).join('')+t(0,210,'博物馆',48);
+ const calendar31=()=>rect(-127,-103,254,206,ink,10,bg,18)+p('M-126 -43 H126 M-62 -128 V-80 M62 -128 V-80',ink,10)+t(0,65,'31',88,acc);
+ const message=(txt,col=ink)=>rect(-168,-57,336,114,col,8,bg,18)+t(0,15,txt,txt.length>8?32:39,col);
+ const personIcon=(col=ink)=>cir(0,-32,35,col)+p('M-60 85 Q-60 12 0 12 Q60 12 60 85',col,9,col);
+ const groupIcons=(num,highlight=-1)=>Array.from({length:num},(_,i)=>xform((i%5)*117-234,Math.floor(i/5)*110-55,.57,personIcon(i===highlight?acc:ink))).join('');
+ const bar=(pct,label,col=ink)=>rect(-149,-88,298,176,ink,6,'none',15)+rect(-139,-78,278*pct/100,156,col,0,col,10)+t(0,-112,pct+'%',66,col)+t(0,153,label,38);
+ const lineChart=(value,label,col=ink)=>p('M-92 105 H92',ink,5)+rect(-73,105-value*67,146,value*67,col,0,col,9)+t(0,90-value*67,value.toFixed(2),53,col)+t(0,163,label,38);
+ const door=()=>rect(-100,-178,200,356,ink,12,deep,15)+p('M-65 170 V-139 H65 V170',ink,8)+cir(43,20,9,acc);
+ const scenePeople=(R,left='worried',right='happy')=>{const a=R.char('left',232,385,113,left),b=R.char('right',728,385,113,right);R.label('ll',232,625,'想加入的人',38,ink,0);R.label('lr',728,625,'已有计划的人',38,ink,1);return [a,b]};
  const layouts={
  hook(R){
-   R.g('desk',470,615,rect(-410,-42,820,84,ink,9,deep,18)+p('M-345 42 V112 M345 42 V112',ink,12),0,0,'static');
-   const ch=R.char('hero',235,370,121,'worried');R.g('lap',245,557,xform(0,0,.76,laptop()),0,.2);
-   R.g('thought',290,135,card('回家别忘！',acc,310),0,.2);R.g('phone',715,355,phone(),1,.1);
-   R.g('alert',715,340,rect(-128,-40,256,95,acc,8,acc,20)+t(0,15,'19:00 提醒',37,bg),2,.1);
-   R.draw('flow','M430 132 Q565 132 620 285',2,acc);
-   R.move('thought',2,{x:220,y:130,scale:.48,opacity:0},.85);ch.face(S(R.i+3),'relieved');ch.hop(S(R.i+3,.45));R.g('ok',715,500,tick(),3,.12);R.cue('tick',3);
+  R.g('cal',170,180,xform(0,0,.67,calendar31()),0);
+  R.g('phone',700,345,xform(0,0,.95,chat('朋友群','跨年吃饭')),0,.1);
+  const a=R.char('hero',260,450,126,'happy');R.g('typed',490,640,bubble('能带我一个吗？',acc,430),2,.12);a.face(S(R.i+3),'worried');R.cue('tick',2);
  },
- question(R){
-   const ch=R.char('hero',260,395,135,'happy');R.g('phone',690,335,phone(),0);
-   R.g('bell',690,325,bell(acc),0,.2);R.g('bat',690,124,rect(-53,-20,106,40,ink,8,'none',8)+rect(54,-9,11,18,ink,4,ink,2)+rect(-43,-10,7,20,acc,0,acc,3),1);
-   R.fade('bell',2);R.g('dark',690,335,phone('off'),2,.05,'static');ch.face(S(R.i+2,.2),'surprised');ch.flinch(S(R.i+2,.4));ch.emo(S(R.i+3),'q',3);
-   R.g('mark',520,640,t(0,0,'？',100,acc),3);R.cue('tick',2);
+ delete(R){
+  R.g('phone',480,375,xform(0,0,1.28,chat('朋友群','能带我一个吗')),0);
+  R.g('delete',720,554,cross(),1);R.move('delete',1,{scale:1.24},.34);R.g('erase',480,382,rect(-192,-62,384,124,ink,6,deep,18)+t(0,14,'……',45),1,.22,'static');
+  R.g('question',480,100,t(0,0,'没叫我？',62,acc),2);R.g('warn',480,714,t(0,0,'怕打扰',46,acc),3);
  },
- future(R){
-   R.g('line',480,430,p('M-370 0 H370',ink,13)+arrow(260,0,370,0,acc,13),0,0,'static');
-   R.g('past',170,430,ring(0,0,95,ink,9)+xform(0,0,.55,calendar()),0);
-   R.g('now',480,430,cir(0,0,24,acc)+t(0,92,'现在',45,acc),1);
-   R.g('future',790,430,ring(0,0,95,ink,9)+xform(0,0,.55,envelope()),2);
-   R.label('p',170,259,'曾经发生',40,ink,0);R.label('f',790,259,'尚未发生',40,acc,2);
-   R.g('intent',480,630,card('到时记得做',acc,350),3);
+ twoMinds(R){
+  const [a,b]=scenePeople(R,'worried','neutral');R.g('leftBubble',220,144,bubble('他们不想叫我',acc,390),0);R.g('rightBubble',740,144,bubble('他也想去吗？',ink,390),2);
+  R.draw('split','M480 220 V600',1,ink);R.label('neq',480,680,'≠',85,acc,3);b.face(S(R.i+2),'surprised');
  },
- two(R){
-   const ch=R.char('hero',480,320,120,'determined');R.g('idea',220,560,card('做什么',ink,260),0);R.g('clock',740,560,xform(0,0,.8,clock(acc)),1);R.label('when',740,704,'什么时候',38,acc,1);
-   R.draw('link1','M310 540 Q420 505 440 455',1,ink);R.draw('link2','M665 540 Q550 505 520 455',2,acc);
-   R.g('miss',740,560,cross(),3,.2);ch.face(S(R.i+3),'worried');ch.emo(S(R.i+3,.2),'q',2);
+ study(R){
+  R.g('year',480,165,t(0,0,'2025',100,acc),0);R.g('paper',480,365,rect(-315,-106,630,212,ink,9,deep,20)+t(0,-18,'自我邀请',66)+t(0,51,'Self-invitation',36),1);
+  for(let i=0;i<8;i++)R.g('s'+i,155+i%4*216,550+Math.floor(i/4)*104,ring(0,0,38,i===7?ink:acc,9)+t(0,14,i+1,37),2,i*.085);
+  R.cue('tick',3);
  },
- interference(R){
-   const ch=R.char('ch',485,365,116,'worried');R.g('mail',210,165,xform(0,0,.78,envelope()),0);R.g('clock',760,165,clock(),1);
-   R.g('lap',200,580,xform(0,0,.72,laptop()),1,.3);R.g('note',760,580,card('还有一件事',acc,270),0,.3);
-   R.draw('a','M300 215 L410 310',1,ink);R.draw('b','M670 215 L560 310',2,ink);R.draw('c','M300 540 L410 430',2,ink);
-   R.move('note',3,{opacity:.15,scale:.75},.55);ch.face(S(R.i+3),'surprised');ch.emo(S(R.i+3,.5),'ex',2);
+ roles(R){
+  const [a,b]=scenePeople(R,'neutral','neutral');R.g('pl',235,145,bubble('想问能否加入',acc,370),2);
+  R.g('pr',725,145,bubble('已经约好活动',ink,370),3);R.draw('split','M480 238 V600',1,ink);
+  a.pose(S(R.i+2),'point');b.pose(S(R.i+3),'wave');
  },
- outside(R){
-   R.g('door',290,410,rect(-120,-240,240,480,ink,12,deep,8)+cir(78,42,12,ink),0);
-   R.g('bag',250,615,xform(0,0,.82,bag()),1);R.g('phone',730,390,xform(0,0,.95,phone()),2);
-   R.g('note',730,352,card('带文件',acc,225),2,.45);R.draw('path','M395 615 Q475 555 610 460',3,acc);
-   R.g('ok',730,625,tick(),3);R.cue('tick',3);
+ museum(R){
+  R.g('map',480,345,museum(),1);
+  R.g('n',480,105,t(0,0,'159 人',75,acc),0);R.g('week',790,580,xform(0,0,.52,calendar31()),2);
+  R.char('one',194,615,70,'happy',3);R.char('two',325,615,70,'happy',3);R.char('third',550,615,70,'worried',3);
+  R.draw('route','M378 608 Q430 535 478 608',3,acc);
  },
- study1(R){
-   R.g('n',480,148,t(0,0,'1196',105,acc)+t(0,68,'人 · 四项在线实验',45),1);
-   for(let z=0;z<10;z++)R.g('d'+z,140+(z%5)*169,360+Math.floor(z/5)*135,tile(z+1,z===3||z===8?acc:ink),2,z*.11);
-   R.g('box',480,652,p('M-390 -28 H390 M-390 -28 V-58 M390 -28 V-58',ink,8)+t(0,46,'模拟实验界面',35),3);
+ joiner(R){
+  const a=R.char('hero',480,356,118,'worried');R.g('ask',480,138,bubble('我可以一起去吗？',acc,460),1);
+  R.g('face',210,580,card('会不会烦',ink,270),2);R.g('face2',750,580,card('会不会尴尬',acc,310),3);R.draw('l','M410 434 Q325 460 245 525',2,ink);R.draw('r','M550 434 Q640 460 720 525',3,acc);a.emo(S(R.i+3),'q',2);
  },
- drag(R){
-   R.g('box',480,392,rect(-373,-305,746,610,ink,10,deep,16),0,0,'static');
-   const coords=[[260,300],[460,275],[655,315],[365,490],[595,475]];
-   coords.forEach((v,j)=>R.g('p'+j,v[0],v[1],tile(j+1,j===2?acc:ink),0,j*.07));
-   R.draw('down','M260 353 V640',1,ink);R.move('p0',1,{y:280,opacity:.3},.7);
-   R.draw('up','M655 260 V105',2,acc);R.move('p2',2,{y:-175},.65);R.label('label',485,710,'特殊编号要换方向',38,acc,3);
+ host(R){
+  const b=R.char('hero',480,350,119,'neutral');R.g('invite',480,139,bubble('朋友想一起去',ink,430),0);
+  R.g('optionA',250,581,card('希望他问',acc,285),2);R.g('optionB',730,581,card('会反感吗？',ink,285),3);
+  R.draw('l','M415 450 L295 526',2,acc);R.draw('r','M545 450 L685 526',3,ink);b.face(S(R.i+2),'happy');
  },
- drag2(R){
-   R.g('box',480,392,rect(-373,-305,746,610,ink,10,deep,16),0,0,'static');
-   R.g('tile1',280,360,tile(1),0);R.g('tile2',480,395,tile(2),0,.12);R.g('tile3',690,375,tile(3,acc),0,.25);
-   R.g('marker',690,125,ring(0,0,61,acc,9),1);R.draw('move','M690 315 V175',1,acc);R.move('tile3',1,{y:-247},.95,.2);
-   R.draw('hint','M480 450 V640',2,ink);R.move('tile2',2,{y:245},.7);R.g('tick',815,150,tick(),3);R.cue('tick',3);
+ result(R){
+  R.g('label',480,134,t(0,0,'159 人 · 情景实验',42),0);
+  R.g('left',246,375,bar(57,'愿意开口',ink),1);R.g('right',716,375,bar(79,'希望他问',acc),2);
+  R.g('gap',480,672,t(0,0,'相差 22 个百分点',47,acc),3);R.draw('connector','M402 575 H560',3,acc);R.cue('tick',3);
  },
- benefit(R){
-   R.g('head',235,260,xform(0,0,.72,brain()),0);R.g('notes',720,260,card('外部提醒',acc,290),1);
-   R.draw('arrow','M365 260 H560',1,acc);R.g('loads',235,509,card('多件待办',ink,280),2);R.g('inter',720,509,card('减少忘记',acc,280),3);
-   R.draw('a','M235 370 V440',2,ink);R.draw('b','M720 340 V440',3,acc);R.g('check',720,645,tick(),3,.4);
+ irritation(R){
+  R.g('title',480,126,t(0,0,'主观烦恼评分',46),0);
+  R.g('left',250,482,lineChart(2.52,'预想',acc),2);R.g('right',730,482,lineChart(1.49,'自报',ink),3);
+  R.draw('base','M100 590 H860',1,ink);R.g('compare',480,700,t(0,0,'预想比自报更高',42,acc),3);R.cue('tick',3);
  },
- metacog(R){
-   const ch=R.char('hero',480,310,111,'worried');R.g('b',255,525,card('记得住',ink,248),1);R.g('a',705,525,card('可能会忘',acc,268),2);
-   R.draw('bline','M425 390 Q360 450 255 465',1,ink);R.draw('aline','M535 390 Q610 450 705 465',2,acc);
-   R.g('phone',705,675,xform(0,0,.32,phone()),3);ch.face(S(R.i+3),'relieved');ch.pose(S(R.i+3,.2),'point');
+ replica(R){
+  R.g('head',480,116,t(0,0,'另一项实验 · 159 人',45),0);
+  R.g('left',245,370,bar(59,'愿意开口',ink),1);R.g('right',715,370,bar(92,'希望他问',acc),2);
+  R.g('again',480,665,t(0,0,'视角差异再次出现',48,acc),3);R.cue('tick',3);
  },
- new(R){
-   R.g('head',480,143,t(0,0,'320',120,acc)+t(0,77,'名学生',48),1);
-   for(let k=0;k<32;k++)R.g('person'+k,127+k%8*102,310+Math.floor(k/8)*72,cir(0,0,24,k%3?ink:acc),2,k*.035);
-   R.g('stage1',260,650,card('建立信任',ink,290),3);R.g('stage2',710,650,card('测试变化',acc,290),3,.3);R.draw('flow','M420 650 H540',3,acc,.5);
+ limits(R){
+  R.g('survey',246,350,rect(-130,-160,260,320,ink,9,deep,16)+t(0,-90,'问卷',48)+p('M-90 -35 H80 M-90 20 H80 M-90 75 H62',ink,7),0);
+  R.g('party',720,355,xform(0,0,.82,table())+xform(0,-90,.6,plate()),1);R.char('ch1',600,200,62,'neutral',1);R.char('ch2',835,200,62,'neutral',1);
+  R.g('neq',480,350,t(0,0,'≠',100,acc),2);R.label('l',246,605,'情景意愿',42);R.label('r',720,605,'真实接纳率',40,ink,2);
+  R.g('limits',480,703,t(0,0,'并非每次都会被接受',39,acc),3);
  },
- reliability(R){
-   for(let k=0;k<3;k++){let x=175+305*k,col=k===2?acc:ink;R.g('p'+k,x,358,xform(0,0,.77,phone(k===0?'off':'on')),0,k*.1);R.label('v'+k,x,135,['0%','50%','100%'][k],65,col,1);if(k>0)R.g('b'+k,x,345,xform(0,0,.7,bell(col)),1,k*.12);}
-   R.g('word',480,650,card('词汇判断任务',ink,390),2);R.g('q',810,630,t(0,0,'想什么？',38,acc),3);
+ why(R){
+  const a=R.char('hero',480,385,132,'worried');R.g('head',480,125,bubble('怕让朋友不舒服',acc,450),2);
+  R.g('left',170,525,t(0,0,'尴尬',52),1);R.g('right',790,525,t(0,0,'打扰',52),3);
+  R.draw('a','M240 483 Q320 420 353 410',1,ink);R.draw('b','M720 483 Q640 420 607 410',3,acc);a.emo(S(R.i+3),'q',3);
  },
- early(R){
-   const ch=R.char('hero',260,400,118,'determined');R.g('p',735,365,xform(0,0,.84,phone()),0);
-   R.g('l',245,160,card('目标意图',ink,245),1);R.g('m',735,350,card('同一目标',acc,220),1,.2);
-   R.draw('link','M380 160 Q550 155 650 275',2,acc);R.label('lab',480,650,'两边都保留',55,ink,3);ch.face(S(R.i+3),'happy');R.g('tick',735,580,tick(),3);
+ twoCases(R){
+  R.g('list',245,322,rect(-154,-182,308,364,ink,9,deep,18)+t(0,-95,'邀请名单',42)+p('M-110 -35 H72 M-110 25 H72 M-110 85 H72',ink,8),0);
+  R.g('cross',245,409,xform(0,0,.6,cross()),1);R.g('quick',725,322,rect(-150,-140,300,280,ink,9,deep,18)+t(0,-54,'临时约饭',45)+xform(0,52,.7,plate()),2);
+  R.label('one',245,580,'想过但没叫',40,ink,1);R.label('two',725,580,'尚未想到你',40,acc,3);R.g('neq',480,345,t(0,0,'≠',90,acc),3);
  },
- late(R){
-   const ch=R.char('hero',245,350,105,'determined');R.g('thought',245,143,card('目标意图',ink,255),0);R.g('p',727,365,xform(0,0,.84,phone()),1);
-   R.g('notice',727,345,card('可靠提醒',acc,250),1,.3);R.g('lap',245,585,xform(0,0,.85,laptop()),2);
-   R.move('thought',2,{x:450,y:150,scale:.68,opacity:.2},.8);R.draw('transfer','M380 145 Q570 156 685 255',2,acc);
-   ch.face(S(R.i+3),'relieved');R.g('beam',245,585,ring(0,0,213,acc,9),3);R.label('lab',610,665,'注意力转移',40,acc,3);
+ spur(R){
+  const a=R.char('a',235,320,98,'happy'),b=R.char('b',625,320,98,'happy',0);
+  R.g('l',480,125,bubble('一起吃饭？',ink,320),1);R.g('desk',480,515,xform(0,0,.90,table()),1);R.g('p1',335,510,xform(0,0,.7,plate()),1);R.g('p2',650,510,xform(0,0,.7,plate()),1);
+  R.char('c',840,620,71,'worried',2);R.g('thought',480,700,t(0,0,'未必存在完整名单',44,acc),3);R.cue('tick',3);
  },
- withdraw(R){
-   R.g('p',710,350,phone(),0);R.g('notice',710,335,card('目标提示',acc,245),0,.2);
-   const ch=R.char('hero',250,350,128,'neutral');R.g('broken',480,350,p('M-111 0 H-43 M43 0 H111',ink,12)+cross(),1);
-   R.fade('notice',1);R.g('off',710,350,phone('off'),1,.3,'static');
-   ch.face(S(R.i+2),'surprised');ch.emo(S(R.i+2,.3),'q',3);
-   R.g('missing',480,640,card('记取表现下降',acc,350),2,.5);R.g('q',250,135,t(0,0,'？',88,acc),3);R.cue('tick',1);
+ guess(R){
+  const [a,b]=scenePeople(R,'worried','neutral');R.g('ba',230,154,bubble('他会不好意思拒绝',acc,410),0);R.g('bb',730,154,bubble('他也喜欢这个吗',ink,400),2);
+  R.draw('dash','M370 370 H588',1,ink);R.g('unclear',480,370,t(0,0,'？',87,acc),2);a.face(S(R.i+3),'surprised');b.face(S(R.i+3),'worried');R.cue('tick',3);
+ },
+ known(R){
+  R.g('old',480,245,rect(-320,-92,640,184,ink,8,deep,24)+t(-110,-14,'上一次',38)+t(60,50,'邀请过你',50,acc),0);
+  R.char('hero',238,540,103,'worried',1);const b=R.char('friend',730,540,103,'happy',1);R.draw('path','M350 510 Q480 420 615 510',2,acc);
+  R.g('note',480,690,card('猜测变少',acc,300),3);b.pose(S(R.i+3),'wave');
  },
  turn(R){
-   R.g('brain',245,360,brain(),0);R.g('p',720,360,phone(),0,.2);
-   R.g('c1',245,150,card('待办',acc,200),1);R.g('c2',720,345,card('待办',acc,200),1,.2);
-   R.draw('flow','M383 350 H585',2,acc);R.move('c1',2,{x:477,y:195,opacity:0,scale:.7},.9);
-   R.label('l',245,645,'大脑',48,ink,1);R.label('r',720,645,'环境',48,acc,3);
-   R.g('equal',480,160,t(0,0,'≠',105,acc),3);
+  R.g('left',250,358,chair(),0);R.g('right',725,358,chair(acc),1);
+  R.g('no',250,148,bubble('没收到邀请',ink,330),1);R.g('yes',725,148,bubble('被拒绝',acc,330),2);
+  R.g('neq',480,357,t(0,0,'≠',115,acc),3);R.label('cap',480,681,'两者不是同一件事',48,acc,3);R.cue('tick',3);
  },
- limit(R){
-   R.g('brain',250,370,brain(),0);R.g('time',735,370,clock(acc),1);R.g('bar',480,370,t(0,0,'≠',100,acc),2);
-   R.label('left',250,585,'特定实验',48,ink,1);R.label('right',735,585,'多年变化',48,ink,2);
-   R.g('limit',480,150,card('不能外推',acc,300),3);
+ ask(R){
+  R.g('phone',480,377,xform(0,0,1.22,chat('朋友','我也想去')),0);
+  R.g('light',480,122,bubble('你们方便的话',acc,460),2);
+  R.g('ok',480,696,t(0,0,'不方便也没关系',46,acc),3);R.cue('tick',3);
+ },
+ respect(R){
+  const a=R.char('hero',238,375,117,'happy');const b=R.char('friend',728,375,117,'neutral',1);R.g('ask',230,150,bubble('我也挺想去',ink,350),0);
+  R.g('yes',730,150,bubble('可以',acc,300),2);R.g('respect',480,668,card('也尊重“不方便”',ink,450),3);b.face(S(R.i+3),'happy');R.draw('link','M360 370 H600',1,acc);
+ },
+ boundary(R){
+  R.g('private',245,350,door(),0);R.g('stop',245,350,ring(0,0,84,acc,11)+p('M-55 55 L55 -55',acc,13),1);
+  R.g('open',728,360,xform(0,0,.84,table()),2);R.char('p1',620,205,65,'happy',2);R.char('p2',835,205,65,'happy',2);
+  R.label('l',245,655,'私人空间',44);R.label('r',728,655,'日常聚会',44,acc,2);R.g('neq',480,350,t(0,0,'≠',96,acc),3);
  },
  other(R){
-   R.g('taskA',245,180,card('任务 A',ink,280),0);R.g('taskB',735,180,card('任务 B',acc,280),0,.2);
-   R.g('brain',245,410,xform(0,0,.8,brain()),1);R.g('p',735,410,xform(0,0,.7,phone()),1,.35);
-   R.g('rem',735,407,card('外部提醒',acc,240),1,.6);R.fade('rem',2);R.g('off',735,407,xform(0,0,.7,phone('off')),2,.15,'static');
-   R.g('minus',735,650,t(0,0,'取回 ↓',55,acc),2);R.g('vs',480,640,t(0,0,'≠',90,acc),3);R.label('left',245,650,'练习记忆',44,ink,3);
+  const [a,b]=scenePeople(R,'neutral','happy');R.g('bubble',730,151,bubble('你有兴趣吗？',acc,390),2);
+  R.draw('arrow','M610 375 H365',2,acc);a.face(S(R.i+3),'happy');a.hop(S(R.i+3,.35));R.g('answer',235,152,bubble('好啊！',ink,300),3);
  },
- real(R){
-   R.g('calendar',180,285,xform(0,0,.8,calendar()),0);R.g('card',480,285,rect(-117,-75,234,150,ink,10,bg,18)+p('M-95 -20 H95',acc,12)+t(0,38,'缴费',40),1);
-   R.g('bag',780,285,xform(0,0,.85,bag()),1,.3);R.g('phone',480,580,xform(0,0,.6,phone()),2);R.draw('a','M180 390 Q255 490 395 550',2,ink);R.draw('b','M780 390 Q690 490 565 550',2,ink);R.g('mark',480,570,tick(),3);
+ returnText(R){
+  R.g('phone',480,360,xform(0,0,1.08,chat('朋友','能带我一个吗')),0);
+  R.g('del',714,476,cross(),1);R.fade('del',2);
+  R.g('send',480,648,rect(-170,-49,340,98,acc,8,acc,19)+t(0,12,'发送',48,bg),3);R.cue('tick',3);
  },
- action(R){
-   R.g('p',480,400,xform(0,0,1.25,phone()),0);R.g('vague',480,245,card('别忘了！',ink,310),1);
-   R.g('cross',730,245,cross(),1,.65);R.fade('vague',2);R.fade('cross',2);
-   R.g('specific',480,245,rect(-190,-75,380,150,acc,9,acc,20)+t(0,-19,'18:30 下班',46,bg)+t(0,39,'回家带文件',46,bg),2,.1);
-   R.g('bell',480,495,bell(acc),3);R.cue('tick',3);
- },
- complete(R){
-   R.g('p',240,370,xform(0,0,.8,phone()),0);R.g('alert',240,365,card('该做了',acc,225),0,.4);
-   R.g('neq',480,370,t(0,0,'≠',112,acc),1);R.g('todo',745,350,checkcard('任务完成'),1);
-   R.g('todo2',745,350,checkcard('任务完成',true),2,.25,'static');R.g('tick',745,540,tick(),3);R.label('tag',480,675,'记录完成状态',48,acc,3);
- },
- learn(R){
-   R.g('notes',262,395,rect(-145,-192,290,384,ink,11,bg,14)+p('M-93 -108 H93 M-93 -49 H68 M-93 10 H93 M-93 70 H48 M-93 133 H93',ink,9),0);
-   const ch=R.char('hero',720,400,121,'determined');R.draw('line','M425 395 H580',1,acc);R.g('cover',262,395,rect(-150,-195,300,390,acc,9,deep,15)+t(0,13,'合上笔记',46,acc),2);
-   ch.face(S(R.i+2),'worried');ch.face(S(R.i+3),'happy');R.g('bubble',720,155,card('我想起来了',acc,300),3);R.g('tick',720,650,tick(),3,.3);
- },
- return(R){
-   const ch=R.char('hero',250,360,127,'relieved');R.g('p',735,360,phone(),0);R.g('alert',735,350,card('19:00 提醒',acc,260),1);
-   R.draw('line','M390 360 Q480 270 590 360',1,acc);R.g('brain',250,155,xform(0,0,.55,brain()),2);
-   R.g('shield',735,585,ring(0,0,67,acc,10)+tick(),3);ch.face(S(R.i+3),'happy');R.label('words',480,705,'合理分工',52,acc,3);
+ seat(R){
+  R.g('tbl',480,450,table(),0,0,'static');R.g('plate',480,433,plate(),0);
+  R.char('one',208,253,88,'happy');R.char('two',752,253,88,'happy');R.g('chair',480,590,xform(0,0,.73,chair(acc)),1);
+  R.char('new',480,240,94,'relieved',2);R.g('cap',480,115,t(0,0,'先问，再知道',52,acc),3);R.cue('tick',3);
  },
  end(R){
-   R.g('p',730,355,xform(0,0,.84,phone()),0);const ch=R.char('hero',245,360,135,'determined');
-   R.g('note',735,345,card('提醒',acc,200),1);R.draw('go','M580 360 H425',2,acc);R.g('done',245,600,tick(),3);
-   ch.face(S(R.i+3),'happy');ch.pose(S(R.i+3,.15),'wave');R.label('endline',480,718,'人决定怎样行动',52,acc,3);
- }};
+  R.g('chair',710,405,chair(acc),0);const a=R.char('hero',260,380,132,'relieved');
+  R.g('thought',260,142,bubble('别替他回答',ink,380),1);
+  R.draw('path','M400 380 Q480 304 590 380',2,acc);R.g('ok',710,643,tick(),3);a.pose(S(R.i+3),'wave');a.face(S(R.i+3),'happy');
+ }
+ };
  SPEC.forEach((s,n)=>scene(s,n,layouts[s.key]));
- K.end(sec(V.dur+.25),{line:'记住该做什么，不必每时每刻都惦记。',sources:'参考：Gilbert, 2015 · Dupre & Ball, 2026<br>Fellers & Storm, 2026 · Dupre 等, 2026<br>实验不代表使用手机使记忆长期衰退；完整文献见简介。'});
+ K.end(sec(V.dur+.25),{line:'没被想到，不等于被拒绝。',sources:'参考：Givi, Grossman, Kirk & Sedikides, 2025/2026<br>Personality and Social Psychology Bulletin · 10.1177/01461672251324232<br>八项研究；情景意愿并非现实接纳率。完整文献见简介。'});
  K.done();
 };

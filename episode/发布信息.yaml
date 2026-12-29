@@ -1,19 +1,14 @@
-# 未经账号主人确认成片，不投稿。
-title: "为什么设好提醒，你就不再惦记了？"
+title: "朋友没叫你，不一定是不想叫你"
+desc: |
+  朋友在聊跨年计划，想参加却不敢开口。八项心理学研究发现，我们可能高估了主动询问会给朋友造成的反感。情景实验结果不等于每次真实聚会的接纳率，尊重邀请边界。
+  
+  文献：Givi, J., Grossman, D. M., Kirk, C. P., & Sedikides, C. (2025 online / 2026 issue). Self-Invitation Hesitation: How and Why People Fail to Ask to Join the Plans of Others. Personality and Social Psychology Bulletin. https://doi.org/10.1177/01461672251324232
+  
+  你有没有打了半天“我能一起去吗”，最后又删掉的时刻？
+tags: [科普, 心理学, 社交心理学, 人际关系, 跨年, 朋友, 社交, 冷知识, 动画科普, 话个明白]
+cover: "cover_16x9.png"
 tid: 201
 copyright: 1
-tags: [科普, 大脑, 心理学, 记忆, 注意力, 认知科学, 手机, 冷知识, 动画科普, 话个明白]
-cover: cover_16x9.png
 extra_fields:
-  creation_statement: {id: 1}
-desc: |
-  明明刚才还怕忘，手机提醒一设，你怎么就放心去忙别的了？这期从前瞻记忆和记忆外包说起，看看可靠提醒如何改变大脑与工具的分工。研究不代表用手机会使大脑永久变笨。
-  
-  参考资料：
-  Gilbert (2015). DOI: 10.1080/17470218.2014.972963
-  Dupre & Ball (2026). DOI: 10.3758/s13423-026-02985-6
-  Fellers & Storm (2026). DOI: 10.1037/xlm0001630
-  Dupre et al. (2026). DOI: 10.1080/09658211.2026.2757051
-  
-  你有没有因为手机没响，忘了一件明明已经设好提醒的事？
-  本视频包含 AI 合成配音及辅助制作。
+  creation_statement:
+    id: 1
