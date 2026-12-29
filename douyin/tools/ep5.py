@@ -128,14 +128,13 @@ HEAD=[
 ]
 def draw(c,t,i):
     if i==0:
-      both(c,733,a=1);params(c,1210)
+      p=K.prog(t,.45,1.5);both(c,733,R=(-.65+1.3*p,.25+.58*p,1),a=1);params(c,1210)
     elif i==1 or i==2:
       g=1+.8*progress(t,1,.3,.85) if i==1 else 1.8
-      view(c,202,695,560,500,-.65,.25,g,label="背向窗 · ISO提高")
+      view(c,202,670,560,490,-.65,.25,g,label="背向窗 · ISO提高")
       params(c,1250,800 if g>1.4 else 400)
-      if i==2:txt(c,"阴影轮廓仍在",483,1325,42,1,True)
     elif i==3:
-      view(c,270,745,430,392,-.65,.25,label="相机不动")
+      view(c,270,735,430,392,-.65,.25)
       params(c,1220)
       for x in [180,350,540,720]:
         rect(c,x,1158,44,33,7,ACC,.95);circle(c,x+22,1155,14,ACC,1,False,6)
@@ -169,7 +168,7 @@ def draw(c,t,i):
       human(c,540,1000,1.55,.65,.83)
       lamp(c,215,898)
       for yy in [860,910,960]:arrow(c,312,yy,394,yy+20,1,ACC,7)
-      txt(c,"先决定光怎么落在脸上",483,1322,42,1,True)
+      txt(c,"先决定光怎么落在脸上",483,1380,42,1,True)
       txt(c,"参考：《拍出绝世光线》第7章 · 尼康曝光说明",483,1500,30,.7,True)
 def frame(t):
     surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H);c=cairo.Context(surf)
