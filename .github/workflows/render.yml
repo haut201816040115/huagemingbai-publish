@@ -9,6 +9,9 @@ name: 渲染成片
 # 使用用户明确认可的私有素材库既存 BGM 与原旁白，音量按已确认小样。
 # 这一步不会投稿。
 on:
+  push:
+    branches: [ep-20261229-shipin-down]
+    paths: ['.github/workflows/render.yml']
   workflow_dispatch:
     inputs:
       episode:
@@ -30,7 +33,7 @@ on:
         default: ""
 
 concurrency:
-  group: render-${{ inputs.episode }}
+  group: render-${{ (inputs.episode || github.ref_name) }}
   cancel-in-progress: false
 
 permissions:
@@ -38,7 +41,7 @@ permissions:
   actions: read
 
 env:
-  EPISODE: ${{ inputs.episode }}
+  EPISODE: ${{ (inputs.episode || github.ref_name) }}
 
 jobs:
   plan:
@@ -48,11 +51,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.episode }}
+          ref: ${{ (inputs.episode || github.ref_name) }}
           sparse-checkout: src/ep
       - id: p
         env:
-          CH: ${{ inputs.chunks }}
+          CH: ${{ (inputs.chunks || '8') }}
         run: |
           python3 - <<'PY'
           import json, math, os
@@ -69,13 +72,13 @@ jobs:
           PY
 
   snap:
-    if: ${{ inputs.mode == 'snap' }}
+    if: ${{ (inputs.mode || 'snap') == 'snap' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.episode }}
+          ref: ${{ (inputs.episode || github.ref_name) }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -88,7 +91,7 @@ jobs:
           echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: 抽帧
         env:
-          TIMES: ${{ inputs.times }}
+          TIMES: ${{ (inputs.times || '1 5 9 8.51 20.03 31.79 46.09 57.47 70.46 82.07 95.26 107.46 120.22 131.74 147.17 162.85 173') }}
         run: |
           mkdir -p src/snaps && git rm -q -r --ignore-unmatch src/snaps && mkdir -p src/snaps
           for R in 169 916; do
@@ -111,7 +114,7 @@ jobs:
 
   render:
     needs: plan
-    if: ${{ inputs.mode == 'full' }}
+    if: ${{ (inputs.mode || 'snap') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -120,7 +123,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.episode }}
+          ref: ${{ (inputs.episode || github.ref_name) }}
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -160,13 +163,13 @@ jobs:
 
   mux:
     needs: [plan, render]
-    if: ${{ always() && (inputs.mode == 'mux' || (inputs.mode == 'full' && needs.render.result == 'success')) }}
+    if: ${{ always() && ((inputs.mode || 'snap') == 'mux' || ((inputs.mode || 'snap') == 'full' && needs.render.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.episode }}
+          ref: ${{ (inputs.episode || github.ref_name) }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
