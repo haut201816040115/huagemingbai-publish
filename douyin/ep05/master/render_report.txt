@@ -1,0 +1,17 @@
+stream|codec_type=video|width=1080|height=1920|r_frame_rate=30/1
+stream|codec_type=audio|r_frame_rate=0/0
+format|duration=57.933333
+    I:         -15.5 LUFS
+    Threshold: -25.5 LUFS
+
+  Loudness range:
+    LRA:         2.0 LU
+    Threshold: -35.5 LUFS
+    LRA low:   -16.4 LUFS
+    LRA high:  -14.5 LUFS
+
+  True peak:
+    Peak:       -1.4 dBFS
+[out#0/null @ 0x55f2cf1a8100] video:0KiB audio:10852KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+size=N/A time=00:00:57.87 bitrate=N/A speed= 285x elapsed=0:00:00.20    
+Verified 1738 video frames
