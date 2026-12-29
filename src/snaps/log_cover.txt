@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_没叫你_3比4.png
+cover src/snaps/cover/封面_没叫你_9比16.png
+cover src/snaps/cover/封面_没叫你_4比3.png
+cover src/snaps/cover/封面_没叫你_16比9.png
