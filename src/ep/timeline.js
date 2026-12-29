@@ -98,7 +98,7 @@ shape(R){
 sorting(R){
  R.g('belt',480,526,belt(),0,0,'static');R.g('raw',205,384,raw(12),0);
  R.g('sieve',480,337,filterBar(),1);R.draw('flow','M310 393 H360',1,ink);
- R.g('dust',480,660,raw(4,4),1,.2);R.label('d',480,703,'粗梗 / 杂质',35,ink,1);
+ R.g('dust',350,643,xform(0,0,.56,raw(4,4)),1,.2);R.label('d',605,660,'粗梗 / 杂质',35,ink,1);
  R.g('clean',760,348,bagDown('预处理'),2);R.draw('next','M607 385 H645',2,acc);R.cue('tick',2);
 },
 fan(R){
@@ -112,7 +112,7 @@ suspend(R){
  R.g('tower',480,394,duct(660,560),0,0,'static');R.g('line',480,382,p('M-315 0 H315',ink,6),0);R.g('fan',480,618,xform(0,0,.73,fan()),0);
  R.g('low',480,510,xform(0,0,.65,feather())+xform(-138,20,.44,feather())+xform(138,20,.44,feather()),0);R.g('high',480,305,xform(0,0,.57,cluster())+xform(-150,-35,.55,cluster())+xform(145,-50,.48,cluster()),1);
  R.move('high',1,{y:-106},.9);R.g('label1',785,507,card('毛片',ink,170),0);R.g('label2',785,207,card('绒朵',acc,170),1);
- R.draw('up','M230 540 V180',1,ink);R.g('why',480,714,t(0,0,'形态 · 重量 · 气流',40,acc),2);
+ R.draw('up','M230 540 V180',1,ink);R.g('why',480,735,t(0,0,'形态 · 重量 · 气流',37,acc),2);
 },
 grades(R){
  R.g('separator',480,208,p('M-270 -115 H270 V100 H-270 Z M-90 -115 V100 M90 -115 V100',ink,11,deep),0);
