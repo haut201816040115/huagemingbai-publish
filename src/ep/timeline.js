@@ -162,7 +162,7 @@ window.buildAll=function(){
   R.draw('dash','M370 370 H588',1,ink);R.g('unclear',480,370,t(0,0,'？',87,acc),2);a.face(S(R.i+3),'surprised');b.face(S(R.i+3),'worried');R.cue('tick',3);
  },
  known(R){
-  R.g('old',480,245,rect(-320,-92,640,184,ink,8,deep,24)+t(-110,-14,'上一次',38)+t(60,50,'邀请过你',50,acc),0);
+  R.g('old',480,245,rect(-320,-92,640,184,ink,8,deep,24)+t(0,-14,'同一次活动',38)+t(0,50,'原本就邀请你',48,acc),0);
   R.char('hero',238,540,103,'worried',1);const b=R.char('friend',730,540,103,'happy',1);R.draw('path','M350 510 Q480 420 615 510',2,acc);
   R.g('note',480,690,card('猜测变少',acc,300),3);b.pose(S(R.i+3),'wave');
  },
