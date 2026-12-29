@@ -1,0 +1,4 @@
+PACING:
+say sc_shape_head0: on screen 2.4 s < 3 s
+say sc_loft_head0: on screen 2.5 s < 3 s
+dur 176 leaves 9.0 s after the narration (want ≈13)
