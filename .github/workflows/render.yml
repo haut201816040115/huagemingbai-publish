@@ -72,7 +72,7 @@ jobs:
           PY
 
   snap:
-    if: ${{ (inputs.mode || 'snap') == 'snap' }}
+    if: ${{ (inputs.mode || 'full') == 'snap' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -114,7 +114,7 @@ jobs:
 
   render:
     needs: plan
-    if: ${{ (inputs.mode || 'snap') == 'full' }}
+    if: ${{ (inputs.mode || 'full') == 'full' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -163,7 +163,7 @@ jobs:
 
   mux:
     needs: [plan, render]
-    if: ${{ always() && ((inputs.mode || 'snap') == 'mux' || ((inputs.mode || 'snap') == 'full' && needs.render.result == 'success')) }}
+    if: ${{ always() && ((inputs.mode || 'full') == 'mux' || ((inputs.mode || 'full') == 'full' && needs.render.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
