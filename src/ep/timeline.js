@@ -90,7 +90,7 @@ window.buildAll=function(){
  delete(R){
   R.g('phone',480,375,xform(0,0,1.28,chat('朋友群','能带我一个吗')),0);
   R.g('delete',720,554,cross(),1);R.move('delete',1,{scale:1.24},.34);R.g('erase',480,382,rect(-192,-62,384,124,ink,6,deep,18)+t(0,14,'……',45),1,.22,'static');
-  R.g('question',480,100,t(0,0,'没叫我？',62,acc),2);R.g('warn',480,714,t(0,0,'怕打扰',46,acc),3);
+  R.g('question',480,76,t(0,0,'没叫我？',49,acc),2);R.g('warn',480,714,t(0,0,'怕打扰',46,acc),3);
  },
  twoMinds(R){
   const [a,b]=scenePeople(R,'worried','neutral');R.g('leftBubble',220,144,bubble('他们不想叫我',acc,390),0);R.g('rightBubble',740,144,bubble('他也想去吗？',ink,390),2);
