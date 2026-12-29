@@ -1,0 +1,27 @@
+parts: 2 | frames src 5280 rejoined 5280
+  鹅绒筛选_横版_原画质_第1段.mp4  14.8 MiB
+  鹅绒筛选_横版_原画质_第2段.mp4  15.6 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=176.000000
+parts: 2 | frames src 5280 rejoined 5280
+  鹅绒筛选_竖版_原画质_第1段.mp4  14.4 MiB
+  鹅绒筛选_竖版_原画质_第2段.mp4  14.5 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=176.000000
+[Parsed_ebur128_0 @ 0x7f8068002080] Summary:
+
+  Integrated loudness:
+    I:         -15.4 LUFS
+    Threshold: -25.4 LUFS
+
+  Loudness range:
+    LRA:         2.5 LU
+    Threshold: -35.4 LUFS
+    LRA low:   -16.6 LUFS
+    LRA high:  -14.1 LUFS
+
+  True peak:
+    Peak:       -1.3 dBFS
+[out#0/null @ 0x559c6096f340] video:2145KiB audio:33000KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
