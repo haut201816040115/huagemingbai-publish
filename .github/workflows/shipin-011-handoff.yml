@@ -1,0 +1,59 @@
+name: 视频号011 · 已确认发布包交付Muse
+on:
+  push:
+    branches: [ep-20261229-shipin-down]
+    paths: ['.github/workflows/shipin-011-handoff.yml']
+permissions:
+  contents: write
+concurrency:
+  group: shipin-011-handoff
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f59bebced5aab642352a4dfde4114441b1d8b34d
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-nto49y
+          path: muse
+      - name: 核对源与目标，原画质无损拼接
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = f59bebced5aab642352a4dfde4114441b1d8b34d
+          D=muse/release/shipin-011-down
+          test ! -e "$D"
+          if git -C muse ls-remote --exit-code --tags origin refs/tags/shipin-011-down; then echo "Release tag already exists"; exit 1; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p "$D"
+          find "$PWD/source/deliver" -maxdepth 1 -type f -name '*.mp4' | sort | sed "s/^/file '/;s/$/'/" > "$RUNNER_TEMP/parts.txt"
+          test "$(wc -l < "$RUNNER_TEMP/parts.txt")" = 2
+          ffmpeg -v error -y -f concat -safe 0 -i "$RUNNER_TEMP/parts.txt" -c copy -movflags +faststart "$D/video.mp4"
+          test "$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$D/video.mp4")" = 5280
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$D/video.mp4")" = 1080,1920
+          cp "source/src/snaps/cover/封面_鹅绒筛选_9比16.png" "$D/cover_9x16.png"
+          cat > "$D/publish.yaml" <<'YAML'
+          description: "羽绒服里的鹅绒究竟是怎样被风筛出来的？绒子含量、充绒量、蓬松度有什么区别？#造个明白 #羽绒服 #制造工艺"
+          short_title: "羽绒服鹅绒怎么筛"
+          cover: "cover_9x16.png"
+          collection: 造个明白
+          original: true
+          ai_declaration: true
+          location: none
+          publish_time: ""
+          product_category: "羽绒服（参考）"
+          YAML
+          ls -lh "$D"
+      - name: 原Muse监听分支一次性交付
+        run: |
+          set -euo pipefail
+          cd muse
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release/shipin-011-down
+          git commit -m "用户确认投稿：造个明白011 鹅绒筛选"
+          git push origin HEAD:claude/project-thread-nto49y
