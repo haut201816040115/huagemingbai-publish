@@ -1,0 +1,59 @@
+name: 视频号012 · 已确认发布包交付Muse
+on:
+  push:
+    branches: [ep-20261230-shipin-coffee]
+    paths: ['.github/workflows/shipin-012-handoff.yml']
+permissions:
+  contents: write
+concurrency:
+  group: shipin-012-handoff
+  cancel-in-progress: false
+jobs:
+  handoff:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3bb1921d7500ab97f68e824188be1fe04f8d541c
+          path: source
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/project-thread-nto49y
+          path: muse
+      - name: 核对源与目标，原画质无损拼接
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = 3bb1921d7500ab97f68e824188be1fe04f8d541c
+          D=muse/release/shipin-012-coffee
+          test ! -e "$D"
+          if git -C muse ls-remote --exit-code --tags origin refs/tags/shipin-012-coffee; then echo "Release tag already exists"; exit 1; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          mkdir -p "$D"
+          find "$PWD/source/deliver" -maxdepth 1 -type f -name '*.mp4' | sort | sed "s/^/file '/;s/$/'/" > "$RUNNER_TEMP/parts.txt"
+          test "$(wc -l < "$RUNNER_TEMP/parts.txt")" = 2
+          ffmpeg -v error -y -f concat -safe 0 -i "$RUNNER_TEMP/parts.txt" -c copy -movflags +faststart "$D/video.mp4"
+          test "$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$D/video.mp4")" = 5005
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$D/video.mp4")" = 1080,1920
+          cp "source/src/snaps/cover/封面_冻干咖啡_9比16.png" "$D/cover_9x16.png"
+          cat > "$D/publish.yaml" <<'YAML'
+          description: "冻干咖啡为什么能直接溶于水？从咖啡液萃取、冻结到真空升华，看懂颗粒背后的制造工艺。#造个明白 #冻干咖啡 #制造工艺"
+          short_title: "冻干咖啡怎么做"
+          cover: "cover_9x16.png"
+          collection: 造个明白
+          original: true
+          ai_declaration: true
+          location: none
+          publish_time: "2026-12-30 19:00"
+          product_category: "冻干速溶咖啡（参考）"
+          YAML
+          ls -lh "$D"
+      - name: 原Muse监听分支一次性交付
+        run: |
+          set -euo pipefail
+          cd muse
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add release/shipin-012-coffee
+          git commit -m "用户确认投稿：造个明白012 冻干咖啡"
+          git push origin HEAD:claude/project-thread-nto49y
