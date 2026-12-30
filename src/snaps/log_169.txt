@@ -1,4 +1,0 @@
-PACING:
-say sc_extractIdea_head0: on screen 2.3 s < 3 s
-say sc_spray_head0: on screen 2.6 s < 3 s
-say sc_end_head0: on screen 2.5 s < 3 s
