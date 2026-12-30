@@ -59,9 +59,9 @@ window.buildAll=function(){
    R.mark=(a,coords)=>{K.cam(sec(at(i+a)),sec(at(i+a,.65)),[ox+coords[0],coords[1],ox+coords[2],coords[3]],'right',{quiet:true})};
    R.update=(f)=>E.onFrame(time=>{if(time>=start&&time<stop)f(time)});
    const first=spec.head[0], second=spec.head[1];
-   const mid=at(i+1)-.06;
-   K.say(elId('head0'),sec(start),sec(mid),[{t:first,size:first.length>7?'M':'L'}],{stagger:.3/E.BEAT});
-   K.say(elId('head1'),sec(mid),sec(stop-.16),[{t:second,size:second.length>7?'M':'L',col:'acc'}],{stagger:.35/E.BEAT});
+   const mid=Math.min(stop-3.7,Math.max(start+3.75,at(i+1)));
+   K.say(elId('head0'),sec(start),sec(mid-.44),[{t:first,size:first.length>7?'M':'L'}],{stagger:.3/E.BEAT});
+   K.say(elId('head1'),sec(mid+.02),sec(stop-.16),[{t:second,size:second.length>7?'M':'L',col:'acc'}],{stagger:.35/E.BEAT});
    fn(R);
  }
  const xform=(x,y,scale,content)=>'<g transform="translate('+x+' '+y+') scale('+scale+')">'+content+'</g>';
@@ -70,7 +70,7 @@ window.buildAll=function(){
 const seed=(i,s=1)=>{let n=Math.sin(i*12.9898+s*78.23)*43758.5453;return n-Math.floor(n)};
 const bean=(col=ink)=>'<ellipse cx="0" cy="0" rx="39" ry="55" fill="'+deep+'" stroke="'+col+'" stroke-width="7"/>'+p('M-5 -48 Q23 -22 -1 0 Q-21 28 5 48',col,6);
 const beans=(n=16,sd=1,col=ink)=>Array.from({length:n},(_,i)=>xform((seed(i,sd)-.5)*245,(seed(i,sd+2)-.5)*154,.32+seed(i,sd+3)*.36,'<g transform="rotate('+Math.round(seed(i,sd+4)*260-130)+')">'+bean(col)+'</g>')).join('');
-const granule=(col=ink,hollow=false)=>p('M-36 -10 L-22 -32 L13 -38 L37 -15 L32 19 L0 33 L-32 22 Z',col,6,deep)+(hollow?cir(-9,-10,7,bg)+cir(13,4,6,bg)+cir(-4,17,5,bg):p('M-18 -8 L13 -15 M-9 15 L18 9',col,4));
+const granule=(col=ink,hollow=false)=>p('M-36 -10 L-22 -32 L13 -38 L37 -15 L32 19 L0 33 L-32 22 Z',col,6,deep)+(hollow?cir(-9,-10,7,acc)+cir(13,4,6,acc)+cir(-4,17,5,acc):p('M-18 -8 L13 -15 M-9 15 L18 9',col,4));
 const gr=(n=12,col=ink,sd=7,hollow=false)=>Array.from({length:n},(_,i)=>xform((seed(i,sd)-.5)*236,(seed(i,sd+2)-.5)*125,.42+seed(i,sd+3)*.32,'<g transform="rotate('+Math.round(seed(i,sd+4)*200-100)+')">'+granule(col,hollow)+'</g>')).join('');
 const cup=(fill=acc,amount=.65)=>p('M-137 -135 H137 L105 145 H-105 Z',ink,11,deep)+p('M138 -72 Q230 -81 217 12 Q209 76 122 75',ink,10,'none')+p('M-124 '+(125-amount*260)+' H124 L102 136 H-102 Z',fill,5,fill)+p('M-137 -135 H137 L105 145 H-105 Z',ink,9);
 const drop=(col=ink)=>p('M0 -66 Q-55 -1 -55 36 A55 55 0 0 0 55 36 Q55 -1 0 -66 Z',col,8,deep);
@@ -104,7 +104,7 @@ roast(R){
  R.draw('a','M222 300 Q265 330 300 330',1,ink);R.draw('b','M616 330 H675',2,ink);
  for(let i=0;i<6;i++){R.g('b'+i,465,322,xform(0,0,.54,bean()),1,i*.12);R.move('b'+i,1,{x:(i%3-1)*47,y:(i%2)*50-25},.55,i*.1)}
  R.g('powder',790,515,xform(0,0,.76,grainField(18,acc)),2,.35);
- R.label('l',150,585,'清理筛选',40);R.label('m',460,585,'受控烘焙',40,ink,1);R.label('r',790,585,'研磨成粉',40,acc,2);
+ R.label('l',150,585,'清理筛选',40);R.label('m',460,585,'受控烘焙',40,ink,1);R.label('r',790,654,'研磨成粉',40,acc,2);
 },
 extract(R){
  R.g('col',300,342,rect(-150,-213,300,426,ink,11,deep,20)+xform(0,25,1.03,grainField(27,ink))+p('M-126 117 H126',ink,9),0,0,'static');
