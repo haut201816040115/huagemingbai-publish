@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>冻干咖啡</title><style>*{margin:0;padding:0;box-sizing:border-box}html,body{background:#E6452F;overflow:hidden}canvas{position:absolute;inset:0}.t{position:absolute;color:#fff;font:900 100px/1.05 'Noto Sans CJK SC';white-space:nowrap;letter-spacing:-.04em}.a{color:#0B0B0C}</style></head><body><canvas id="c"></canvas><div class="t" id="title">咖啡<span class="a">冻干？</span></div><div class="t" id="sub">咖啡液如何变成<br>一粒粒可溶颗粒？</div><script>
+window.COVER_NAME='冻干咖啡';const Q=new URLSearchParams(location.search),W=+Q.get('w')||1080,H=+Q.get('h')||1440,tall=H>W;const BG='#E6452F',INK='#fff',ACC='#0B0B0C',DARK='#992C1D',DEEP='#C53526';document.body.style.width=W+'px';document.body.style.height=H+'px';
+const cv=document.getElementById('c');cv.width=W*2;cv.height=H*2;cv.style.width=W+'px';cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(2,2);
+const t=document.getElementById('title'),s=document.getElementById('sub');const shape=(d,f,c=INK,w=15)=>{const p=new Path2D(d);g.fillStyle=f;g.fill(p);g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.lineCap='round';g.stroke(p)};
+const dot=(x,y,r,f)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=f;g.fill()};const rand=(i,k)=>{let n=Math.sin(i*81.77+k*57.12)*43758.54;return n-Math.floor(n)};
+window.ready=(async()=>{await document.fonts.load('900 100px "Noto Sans CJK SC"','咖啡冻干咖啡液如何变成一粒粒可溶颗粒');await document.fonts.ready;g.fillStyle=BG;g.fillRect(0,0,W,H);dot(W*.79,H*.63,Math.min(W,H)*.42,DEEP);t.style.left=W*.065+'px';t.style.top=(tall?H*.16:H*.28)+'px';t.style.fontSize=(tall?W*.17:Math.min(H*.20,W*.095))+'px';s.style.left=W*.07+'px';s.style.top=(tall?H*.31:H*.53)+'px';s.style.fontSize=(tall?W*.07:Math.min(H*.064,W*.037))+'px';
+g.save();const x=tall?W*.51:W*.75,y=tall?H*.67:H*.52,sc=tall?W/780:Math.min(W*.46/650,H*.74/600);g.translate(x,y);g.scale(sc,sc);
+
+const stroke=(d,col=INK,w=11)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(new Path2D(d))};
+
+function grain(x,y,sc=1){g.save();g.translate(x,y);g.scale(sc,sc);shape('M-48 -12 L-27 -46 L25 -40 L51 -12 L39 36 L-9 45 L-46 28 Z',DARK,INK,11);dot(-12,-10,8,INK);dot(17,12,7,INK);g.restore()}
+grain(-122,-180,1.15);grain(-5,-225,.72);grain(84,-128,.89);grain(175,-185,.54);
+shape('M-195 -35 H195 L152 240 H-152 Z',DARK,INK,14);
+shape('M-174 65 H174 L148 229 H-148 Z',ACC,INK,8);
+stroke('M196 0 Q310 -12 300 85 Q291 157 170 148',INK,15);
+stroke('M-80 -105 Q-118 -137 -83 -165 M76 -70 Q41 -110 80 -147',INK,12);
+stroke('M-17 -154 V4 M-43 -27 L-17 4 L10 -27',ACC,13);
+g.restore();return true})();
+</script></body></html>
