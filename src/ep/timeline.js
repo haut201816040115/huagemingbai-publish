@@ -66,8 +66,8 @@ window.buildAll=function(){
    const panel=(h)=>rect(-191,-127,382,254,ink,6,'rgba(255,248,218,.10)',21)+h;
    R.g('pick',235,225,panel(xform(0,-25,.92,bulb())+xform(125,-65,.46,check())),0);
    R.g('peel',725,225,panel(xform(-55,-13,.81,clove('white'),-14)+p('M55 -93 Q118 0 70 82 Q95 31 55 -93',WARM,7,LIGHT)),.24);
-   R.g('wash',235,545,panel(xform(0,23,.64,clove('white'))+xform(-75,-67,.36,drop('#A9DDE1'))+xform(75,-67,.36,drop('#A9DDE1'))),.49);
-   R.g('dry',725,545,panel(xform(0,-18,.65,clove('white'))+p('M-115 51 H115 L75 94 H-75 Z',ink,6)+[-65,0,65].map(x=>p('M'+x+' 54 V82',ink,4)).join('')), .73);
+   R.g('wash',235,545,panel(xform(0,-33,.58,clove('white'))+xform(-70,-74,.30,drop('#A9DDE1'))+xform(70,-74,.30,drop('#A9DDE1'))),.49);
+   R.g('dry',725,545,panel(xform(0,-46,.53,clove('white'))+p('M-115 18 H115 L75 57 H-75 Z',ink,6)+[-65,0,65].map(x=>p('M'+x+' 22 V47',ink,4)).join('')), .73);
    ['挑选','剥皮','洗净','沥干'].forEach((s,i)=>R.label('l'+i,i%2===0?235:725,i<2?333:653,s,43,ink,[0,.24,.49,.73][i]));
  },
  R=>{
