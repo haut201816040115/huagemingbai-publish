@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_腊八蒜_3比4.png
+cover src/snaps/cover/封面_腊八蒜_9比16.png
+cover src/snaps/cover/封面_腊八蒜_4比3.png
+cover src/snaps/cover/封面_腊八蒜_16比9.png
