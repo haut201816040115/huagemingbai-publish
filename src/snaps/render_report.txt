@@ -1,0 +1,29 @@
+parts: 3 | frames src 10132 rejoined 10132
+  普通话题_横版_原画质_第1段.mp4  20.3 MiB
+  普通话题_横版_原画质_第2段.mp4  20.9 MiB
+  普通话题_横版_原画质_第3段.mp4  20.4 MiB
+stream|width=1920|height=1080|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=337.733333
+parts: 3 | frames src 10132 rejoined 10132
+  普通话题_竖版_原画质_第1段.mp4  19.7 MiB
+  普通话题_竖版_原画质_第2段.mp4  20.2 MiB
+  普通话题_竖版_原画质_第3段.mp4  19.3 MiB
+stream|width=1080|height=1920|r_frame_rate=30/1
+stream|r_frame_rate=0/0
+format|duration=337.733008
+[Parsed_ebur128_0 @ 0x7f04fc002080] Summary:
+
+  Integrated loudness:
+    I:         -15.8 LUFS
+    Threshold: -25.8 LUFS
+
+  Loudness range:
+    LRA:         2.1 LU
+    Threshold: -35.8 LUFS
+    LRA low:   -16.7 LUFS
+    LRA high:  -14.6 LUFS
+
+  True peak:
+    Peak:       -4.4 dBFS
+[out#0/null @ 0x563622a3a280] video:4116KiB audio:63316KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
