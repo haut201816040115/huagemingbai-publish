@@ -68,7 +68,7 @@ window.buildAll=function(){
    R.g('peel',725,225,panel(xform(-55,-13,.81,clove('white'),-14)+p('M55 -93 Q118 0 70 82 Q95 31 55 -93',WARM,7,LIGHT)),.24);
    R.g('wash',235,545,panel(xform(0,23,.64,clove('white'))+xform(-75,-67,.36,drop('#A9DDE1'))+xform(75,-67,.36,drop('#A9DDE1'))),.49);
    R.g('dry',725,545,panel(xform(0,-18,.65,clove('white'))+p('M-115 51 H115 L75 94 H-75 Z',ink,6)+[-65,0,65].map(x=>p('M'+x+' 54 V82',ink,4)).join('')), .73);
-   ['挑选','剥皮','洗净','沥干'].forEach((s,i)=>R.label('l'+i,i%2===0?235:725,i<2?346:666,s,43,ink,[0,.24,.49,.73][i]));
+   ['挑选','剥皮','洗净','沥干'].forEach((s,i)=>R.label('l'+i,i%2===0?235:725,i<2?333:653,s,43,ink,[0,.24,.49,.73][i]));
  },
  R=>{
    R.g('jar',585,400,jarOutline(),0,'static');
@@ -89,7 +89,7 @@ window.buildAll=function(){
    const tri=(x,y,col)=>p('M'+x+' '+(y-26)+' L'+(x-28)+' '+(y+23)+' L'+(x+28)+' '+(y+23)+' Z',ink,5,col);
    R.g('substrate',230,246,ring(0,0,105,ink,8)+[-45,0,45].map((x,i)=>tri(x,(i%2)*48-30,'#F5CD66')).join(''),0);R.label('s',230,407,'含硫物质',44,ink,.08);
    R.g('enzyme',730,246,ring(0,0,105,ink,8)+p('M-62 -25 Q-37 -78 8 -43 Q24 -22 61 -27 L62 40 Q18 74 -41 41 Z',ink,6,'#F2BC83'),.13);R.label('e',730,407,'蒜酶',44,ink,.18);
-   R.draw('path1','M265 362 Q333 477 452 491',.34,ink);R.draw('path2','M695 362 Q627 477 508 491',.37,ink);
+   R.draw('path1','M331 281 Q396 346 420 469',.34,ink);R.draw('path2','M629 281 Q564 346 540 469',.37,ink);
    R.g('products',480,535,ring(0,0,101,ink,8)+cir(-39,-12,27,BLUE)+cir(41,16,32,YELLOW)+cir(-8,37,14,BLUE),.58);
    R.label('p',480,706,'形成有色反应产物（示意）',36,CREAM,.76);
  },
@@ -107,7 +107,7 @@ window.buildAll=function(){
  R=>{
    R.g('g',235,338,xform(0,0,2.0,clove('green'),-9),0);R.g('y',725,338,xform(0,0,2.0,clove('yellow'),9),.24);
    R.g('arrow',480,345,arrow(-72,0,72,0,ink,12),.27);R.label('l',235,608,'偏绿',50,ink,.05);R.label('r',725,608,'偏黄',50,ink,.28);
-   R.g('warn',480,685,capsule('颜色 ≠ 食品安全',ink,630),.64);R.label('small',480,742,'不以颜色单独判断',31,ink,.76);
+   R.g('warn',480,692,capsule('颜色 ≠ 食品安全',ink,630),.64);
  },
  R=>{
    R.g('dumplings',221,370,xform(0,0,1.22,dishDumplings()),0,'static');R.g('noodles',739,370,xform(0,0,1.20,noodles()),0,'static');
