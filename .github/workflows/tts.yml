@@ -4,6 +4,9 @@ name: 合成配音
 # 把 vo.wav、vo.json、vo.srt、vo.js 提交回同一个分支的 src/vo/。
 # 密钥在仓库 Secret：MINIMAX_API_KEY，只在这一步里用，不写进任何文件。
 on:
+  push:
+    branches: [ep-20270101-leisure-guilt]
+    paths: ['src/逐字稿.txt']
   workflow_dispatch:
     inputs:
       episode:
@@ -17,7 +20,7 @@ on:
         default: "1.0"
 
 concurrency:
-  group: tts-${{ inputs.episode }}
+  group: tts-${{ inputs.episode || github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -36,7 +39,7 @@ jobs:
       - name: 取这一期
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.episode }}
+          ref: ${{ inputs.episode || github.ref_name }}
           path: ep
       - uses: actions/setup-python@v5
         with:
@@ -48,14 +51,14 @@ jobs:
       - name: 合成
         env:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
-          VO_SPEED: ${{ inputs.speed }}
-          SCRIPT: ${{ inputs.script }}
+          VO_SPEED: ${{ inputs.speed || '1.0' }}
+          SCRIPT: ${{ inputs.script || 'src/逐字稿.txt' }}
         run: |
           python main/tools/vo.py "ep/$SCRIPT" ep/src/vo | tee "$RUNNER_TEMP/vo.log"
           tail -n 3 "$RUNNER_TEMP/vo.log" >> "$GITHUB_STEP_SUMMARY"
       - name: 提交回分支
         env:
-          EPISODE: ${{ inputs.episode }}
+          EPISODE: ${{ inputs.episode || github.ref_name }}
         run: |
           cd ep
           git config user.name "github-actions[bot]"
