@@ -91,7 +91,7 @@ jobs:
           echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - name: 抽帧
         env:
-          TIMES: ${{ inputs.times || '1.20 4.40 5.78 13.43 23.08 31.58 40.22 48.70 58.01 68.63 78.45 88.40 98.42 107.65 115.46 126.95 135.33 145.46 156.61 166.60 177.72 189.15 199.94 210.49 221.69 231.25 242.43 250.70' }}
+          TIMES: ${{ inputs.times || '13.43 40.22 115.46 126.95 135.33 242.43 250.70' }}
         run: |
           mkdir -p src/snaps && git rm -q -r --ignore-unmatch src/snaps && mkdir -p src/snaps
           for R in 169 916; do

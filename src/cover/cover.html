@@ -6,7 +6,7 @@ const arc=(x,y,r,col,fill=true,w=8)=>{g.beginPath();g.arc(x,y,r,0,Math.PI*2);if(
 const stroke=(d,col=INK,w=9)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(new Path2D(d))};
 function rr(x,y,w,h,r,f,s,l=9){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=f;g.fill();g.strokeStyle=s;g.lineWidth=l;g.stroke()}
 window.ready=(async()=>{await document.fonts.load('900 100px "Noto Sans CJK SC"','难得放假怎么还内疚休息不需要先证明自己有用');await document.fonts.ready;g.fillStyle=BG;g.fillRect(0,0,W,H);arc(W*.83,H*.35,Math.min(W,H)*.37,'#ECD6B5');arc(W*.12,H*.96,Math.min(W,H)*.30,'#DDAA77',false,Math.min(W,H)*.012);
-const fs=tall?W*.143:Math.min(H*.20,W*.102);T.style.left=W*.06+'px';T.style.top=(tall?H*.07:H*.18)+'px';T.style.fontSize=fs+'px';L.style.left=W*.067+'px';L.style.top=(tall?H*.39:H*.70)+'px';L.style.fontSize=(tall?W*.047:Math.min(H*.046,W*.032))+'px';
+const fs=tall?W*.143:Math.min(H*.18,W*.091);T.style.left=W*.06+'px';T.style.top=(tall?H*.07:H*.18)+'px';T.style.fontSize=fs+'px';L.style.left=W*.067+'px';L.style.top=(tall?H*.39:H*.70)+'px';L.style.fontSize=(tall?W*.047:Math.min(H*.046,W*.032))+'px';
 g.save();const x=tall?W*.53:W*.77,y=tall?H*.75:H*.57,sc=tall?W/820:Math.min(W*.43/680,H*.78/630);g.translate(x,y);g.scale(sc,sc);
 arc(-212,-165,88,'#E3AD76');stroke('M-213 -276 V-295 M-323 -165 H-340 M-100 -165 H-82',ACC,9);
 rr(-305,78,610,220,44,DARK,INK,11);rr(-276,-31,552,209,45,'#E9BF8C',INK,10);rr(-320,65,112,188,36,DARK,INK,9);rr(208,65,112,188,36,DARK,INK,9);stroke('M-240 294 V329 M240 294 V329',INK,14);arc(-55,12,112,INK);arc(-95,-4,13,BG);arc(-17,-4,13,BG);stroke('M-85 48 Q-55 33 -25 48',BG,10);stroke('M-155 129 Q-55 81 45 129',INK,13);
