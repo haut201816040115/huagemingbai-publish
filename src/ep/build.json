@@ -1,0 +1,10 @@
+{
+  "name": "腊八粥",
+  "dur": 77,
+  "vo_rate": 0.981,
+  "first_cut": 2.38,
+  "first_rate": 1.19,
+  "sfx_vol": 0.09,
+  "bgm_vol": 0.22,
+  "bgm_order": "1,2,3,0,4,6,7,5,8"
+}
