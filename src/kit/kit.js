@@ -7,6 +7,7 @@
 
   // ---------- palettes (same as the cover system) ----------
   const PAL = {
+    caramel: { bg: '#F6EAD4', ink: '#43291D', acc: '#B94C20' },
     cobalt: { bg: '#2447F5', ink: '#FFFFFF', acc: '#FF8A5C' },
     ink: { bg: '#0B0B0C', ink: '#F4F4F2', acc: '#FF5A36' },
     mustard: { bg: '#F2C230', ink: '#0B0B0C', acc: '#E23D28' },
@@ -110,7 +111,7 @@
       const sl = SLOT[slotOf(so.slot || 'L')] || SLOT[V ? 'T' : 'L'];
       const box = document.createElement('div'); box.id = id; box.style.cssText = `position:absolute;left:0;top:0;width:${W}px;height:${H}px`; K.type.appendChild(box);
       const els = lines.map((ln, i) => {
-        const fs = SIZE[ln.size || 'M'], col = ln.col === 'acc' ? C.acc : ln.col === 'sub' ? 'rgba(' + (C.ink === '#0B0B0C' ? '11,11,12' : '255,255,255') + ',.66)' : C.ink;
+        const fs = SIZE[ln.size || 'M'], col = ln.col === 'acc' ? C.acc : ln.col === 'sub' ? 'rgba(' + (C.ink === '#0B0B0C' ? '11,11,12' : C.ink === '#43291D' ? '67,41,29' : '255,255,255') + ',.66)' : C.ink;
         const w = document.createElement('div'); w.className = 'mw'; w.innerHTML = `<span class="mi ${ln.num ? 'num' : ''} ${ln.size === 'S' ? 'sub' : ''}" style="color:${col};font-size:${fs}px">${ln.t}</span>`;
         box.appendChild(w); return { w, inner: w.firstChild, fs, gap: ln.gap ?? (ln.size === 'S' ? 0.15 : 0.05) };
       });
