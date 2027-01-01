@@ -1,0 +1,2 @@
+PACING:
+dur 255.7 leaves 8.0 s after the narration (want ≈13)

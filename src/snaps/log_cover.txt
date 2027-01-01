@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_休闲负罪感_3比4.png
+cover src/snaps/cover/封面_休闲负罪感_9比16.png
+cover src/snaps/cover/封面_休闲负罪感_4比3.png
+cover src/snaps/cover/封面_休闲负罪感_16比9.png
