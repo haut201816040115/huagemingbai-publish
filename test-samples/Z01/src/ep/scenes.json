@@ -1,0 +1,192 @@
+{
+  "pal": "pine",
+  "name": "造个明白",
+  "hook": "别只看白壳",
+  "line": "白壳不是品质或安全的证明。",
+  "question": "带壳的，还是直接买仁？",
+  "sources": "USDA AMS · UC IPM · 湖南省市场监督管理局",
+  "scenes": [
+    {
+      "id": "market",
+      "start_line": 0,
+      "end_line": 1,
+      "chapter": "买前反差",
+      "layout": "hook",
+      "headline": "别只挑白壳",
+      "visual": "两只不同色调的开心果躺在年货货架；放大镜先贴近浅色，再移向另一只",
+      "actions": [
+        "选购视角的放大镜移动"
+      ],
+      "prompt_en": "Close-up flat vector two pistachios in retail trays, magnifier shifts between shells, pine green ivory golden yellow, clear text-free composition"
+    },
+    {
+      "id": "color",
+      "start_line": 2,
+      "end_line": 3,
+      "chapter": "买前反差",
+      "layout": "explain",
+      "headline": "白壳≠品质",
+      "visual": "两种壳色并列，中间画不等号，留出反差",
+      "actions": [
+        "不等号落下，描线"
+      ],
+      "prompt_en": "Paired open pistachio shells in light and warm cream stylized tones, inequality symbol separated from nuts, pine green editorial vector"
+    },
+    {
+      "id": "anatomy",
+      "start_line": 4,
+      "end_line": 6,
+      "chapter": "脱果皮",
+      "layout": "explain",
+      "headline": "果皮·硬壳·仁",
+      "visual": "新鲜果与开心果三层剖面；外果皮从硬壳分离，再露出果仁",
+      "actions": [
+        "三层逐步展开，标注三层结构"
+      ],
+      "prompt_en": "Exploded section of fresh pistachio, fleshy hull, hard split shell and edible kernel, flat technical illustration separated layers, no gradients"
+    },
+    {
+      "id": "hull",
+      "start_line": 7,
+      "end_line": 8,
+      "chapter": "脱果皮",
+      "layout": "explain",
+      "headline": "趁早脱皮",
+      "visual": "滚刷与果皮的示意画面，单宁油脂以箭头表示可能渗出",
+      "actions": [
+        "果皮小部件离开硬壳，匹配剪辑至收集框"
+      ],
+      "prompt_en": "Industrial hulling conceptual diagram with rotating rollers and fleshy pistachio hull separating, arrows indicating shell contact, technical vector"
+    },
+    {
+      "id": "stain",
+      "start_line": 9,
+      "end_line": 11,
+      "chapter": "脱果皮",
+      "layout": "explain",
+      "headline": "色斑从哪来",
+      "visual": "放大一颗仍带肉质果皮和一颗及时脱皮果，局部色斑出现；标注示意",
+      "actions": [
+        "染色标记逐个出现，随后镜头转到及时去皮"
+      ],
+      "prompt_en": "Magnified shell with attached outer hull showing symbolic localized stains, contrasted with promptly hulled pistachio, illustrative not diagnostic"
+    },
+    {
+      "id": "dry",
+      "start_line": 12,
+      "end_line": 13,
+      "chapter": "干燥与分级",
+      "layout": "explain",
+      "headline": "带走水分",
+      "visual": "暖风吹过筛网托盘，示意水滴离开果仁",
+      "actions": [
+        "送风路径描绘、水滴依句离开"
+      ],
+      "prompt_en": "Pistachios in perforated drying tray with airflow arrows and moisture droplets, schematic machine, white ink on pine green"
+    },
+    {
+      "id": "clock",
+      "start_line": 14,
+      "end_line": 16,
+      "chapter": "干燥与分级",
+      "layout": "explain",
+      "headline": "24小时",
+      "visual": "加州大学指南的时钟配脱皮及干燥小图；标注非通用时限",
+      "actions": [
+        "时钟描线，视觉数字稳定"
+      ],
+      "prompt_en": "Large 24-hour clock with simplified hulling and drying signs, technically accurate label-only diagram without universalizing timing"
+    },
+    {
+      "id": "sort",
+      "start_line": 17,
+      "end_line": 18,
+      "chapter": "干燥与分级",
+      "layout": "explain",
+      "headline": "按缺陷分级",
+      "visual": "示意输送带上的空壳、完整果、明显缺陷分流",
+      "actions": [
+        "果实随输送带滚动，明显缺陷分流"
+      ],
+      "prompt_en": "Sorting conveyor of pistachios, empty shell, filled nut and conspicuous defect diverge to trays, flat engineering motion schematic"
+    },
+    {
+      "id": "range",
+      "start_line": 19,
+      "end_line": 20,
+      "chapter": "干燥与分级",
+      "layout": "explain",
+      "headline": "色差≠漂白",
+      "visual": "三颗不同壳色，不把任一种标为安全或危险",
+      "actions": [
+        "不同果实标注自然可能色差，出现不等式"
+      ],
+      "prompt_en": "Three pistachio shells with varied schematic tones, no safe or unsafe label, visual range illustration"
+    },
+    {
+      "id": "pack",
+      "start_line": 21,
+      "end_line": 24,
+      "chapter": "选购清单",
+      "layout": "explain",
+      "headline": "先看包装",
+      "visual": "独立站立的食品袋、标签日期与完好封口放大；裂口袋示意不要选",
+      "actions": [
+        "放大镜扫封口、日期和保质期"
+      ],
+      "prompt_en": "Retail nut package label and seal inspection, magnified date and shelf life text placeholders, damaged package schematic"
+    },
+    {
+      "id": "label",
+      "start_line": 25,
+      "end_line": 27,
+      "chapter": "选购清单",
+      "layout": "explain",
+      "headline": "再看配料和钠",
+      "visual": "食品配料表和实际营养表结构；只展示每百克钠栏目，不虚构数值",
+      "actions": [
+        "逐项勾选、钠一栏亮起"
+      ],
+      "prompt_en": "Ingredient panel and nutrition label structure, sodium per 100 grams highlighted without fabricated numeric values"
+    },
+    {
+      "id": "quality",
+      "start_line": 28,
+      "end_line": 31,
+      "chapter": "选购清单",
+      "layout": "explain",
+      "headline": "不是检测",
+      "visual": "鼻子与剖开果仁的警示示意；检测标签与壳色不相等",
+      "actions": [
+        "鼻子岛状气味线出现，检测盾牌不等号显现"
+      ],
+      "prompt_en": "Nut kernel visible mold warning and odor icon, no claim of diagnosing contamination, separate lab-test shield icon"
+    },
+    {
+      "id": "checklist",
+      "start_line": 32,
+      "end_line": 34,
+      "chapter": "选购清单",
+      "layout": "share",
+      "headline": "别只看白壳",
+      "visual": "三项大图标：正规渠道、标签和包装、配料与钠；可保存画面",
+      "actions": [
+        "依旁白逐项勾选再定格"
+      ],
+      "prompt_en": "Clean screenshot-ready checklist with sealed package, label and sodium/ingredients icons, strong contrast, open pistachio motif"
+    },
+    {
+      "id": "choice",
+      "start_line": 35,
+      "end_line": 35,
+      "chapter": "选购清单",
+      "layout": "end",
+      "headline": "带壳还是买仁",
+      "visual": "左右对照带壳与裸仁，口播二选一",
+      "actions": [
+        "剥开的开心果向左右分离，随后片尾"
+      ],
+      "prompt_en": "Side by side in-shell pistachios and shelled kernels, simple adult-friendly vector choice, pine green background"
+    }
+  ]
+}

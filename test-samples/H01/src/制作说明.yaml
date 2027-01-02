@@ -1,0 +1,75 @@
+spec_version: '2027-01-02'
+series: huagemingbai
+episode_id: test-H01-metal-wood
+platform: bilibili
+category: 生活物理
+palette: pine
+hook_type: 反预期型
+duration_target_sec: 250
+has_live_footage: false
+product_category: ''
+commercial: false
+score:
+  emotion: 2
+  entry: 2
+  reversal: 2
+  shareability: 2
+  audience: 2
+  evidence: 1
+  history: 1
+  search: 1
+  commerce: 1
+  notes: 14/17；历史同类数据与平台搜索需求均未知，分别暂记1。成熟理论与受控热觉实验，非自测数据。木质隔热手柄为宽泛自然关联，不商用。
+hooks:
+- version: A
+  title: 摸同温的金属和木头，你为啥觉得金属更凉？
+  cover_hook: 同温不同感
+  opening: 金属不一定更冷！
+  explanation: 手指的热交换快慢不一样
+- version: B
+  title: 门把手冰手，不一定是它温度更低
+  cover_hook: 冰手不等于低温
+  opening: 门把手冰，不一定温度低！
+  explanation: 热从手指流走得更快
+- version: C
+  title: 都是二十度，为什么金属摸起来更凉？
+  cover_hook: 都是20℃
+  opening: 它们可以同样二十度！
+  explanation: 热交换速度不同
+interaction:
+  mid_question: 金属本身更冷，还是让你的手降温更快？
+  end_question: 你冬天更爱摸木质把手，还是金属把手？
+  pinned_comment: 你冬天更喜欢木质把手，还是金属把手？同温材料的触感取决于热交换，不能单凭手感测物温。想看下一集讲哪件事，也可以告诉我。
+footage_slots: []
+product:
+  candidates: []
+  criteria: []
+  audience: ''
+  not_for: ''
+  timestamps: []
+  verified_on_platform: false
+  cart_status: none
+  disclosure: ''
+compliance:
+  sources_checked: true
+  medical_disclaimer: false
+  finance_disclaimer: false
+  copyright_ok: true
+  no_private_info: true
+  employer_allows_collab: false
+  platform_ai_declared: false
+  collection_created: false
+  human_confirmed: false
+test_only: true
+sources:
+- title: 'University of Illinois Physics Van: Why do Metals Feel Cold or hot to the Touch?'
+  url: https://van.physics.illinois.edu/ask/listing/44029
+- title: Bergmann Tiest & Kappers (2009). Tactile perception of thermal diffusivity.
+    Perception & Psychophysics 71, 481–489.
+  url: https://pubmed.ncbi.nlm.nih.gov/19304639/
+  note: 受控降温比较，初始速度和最终温度均提供线索，速度似乎更重要。图示不声称为实测曲线。
+- title: Engineering Evaluation of Tactile Warmth for Wood
+  url: https://www.jstage.jst.go.jp/article/ijsmer1993/10/1/10_1_14/_article
+  note: 基于接触温度和热感受率模型的触温研究。
+chosen_hook: A（测试暂定，待主人验收）
+hook_chosen: A（测试暂定）

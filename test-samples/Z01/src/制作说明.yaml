@@ -1,0 +1,75 @@
+# 独立测试制作单：不构成发布授权。
+spec_version: '2027-01-02'
+series: zaogemingbai
+episode_id: test-Z01
+platform: shipinhao
+category: 坚果制造与选购
+palette: pine
+hook_type: 反预期
+duration_target_sec: 110
+has_live_footage: false
+product_category: 带壳开心果、开心果仁
+commercial: false
+score:
+  emotion: 2
+  entry: 2
+  reversal: 2
+  shareability: 2
+  audience: 2
+  evidence: 1
+  history: 1
+  search: 1
+  commerce: 2
+  notes: 15/18；原料及加工成熟证据；往期台账空、搜索需求未核实均记1。
+hooks:
+- version: A
+  title: 开心果一定要漂白吗？
+  cover_hook: 别只挑白壳
+- version: B
+  title: 买开心果，你还专挑白壳？
+  cover_hook: 白壳就好？
+- version: C
+  title: 买开心果，壳黄未必差
+  cover_hook: 淡黄正常
+chosen: ''
+interaction:
+  mid_question: ''
+  end_question: 你买开心果，喜欢带壳的，还是直接买仁？
+  pinned_comment: 你买开心果，喜欢带壳的，还是直接买仁？壳色不能鉴定安全性，关键看渠道、包装和配料。想看下一集讲哪件东西，也可以告诉我。
+footage_slots:
+- id: slot1
+  start_line: 4
+  end_line: 6
+  start: 0
+  end: 4
+  file: ''
+  shows: 鲜果外果皮、硬壳、果仁拆解；没有实拍，动画示意
+  label: 动画示意
+product:
+  candidates:
+  - 带壳开心果
+  - 开心果仁
+  criteria:
+  - 正规来源、标签完整
+  - 包装完好
+  - 配料和营养成分表：按每百克钠含量比较
+  - 异常异味或霉变不吃；感官不作安全鉴定
+  audience: 过年买坚果、控制咸味、日常备零食
+  not_for: 对开心果过敏的人；不针对特殊饮食人群给出效果承诺
+  timestamps:
+  - 选购清单（实际配音后自动生成精确时间）
+  verified_on_platform: false
+  cart_status: none
+  disclosure: 仅测试，未挂车；若未来挂车须人工确认商品与平台权限，并如实披露商业关系
+compliance:
+  sources_checked: true
+  medical_disclaimer: false
+  finance_disclaimer: false
+  copyright_ok: true
+  no_private_info: true
+  employer_allows_collab: false
+  platform_ai_declared: false
+  collection_created: false
+  human_confirmed: false
+test_preview: A（推荐：回应购买误区、好奇心强，保留用户验收选择）
+test_only: true

@@ -1,0 +1,111 @@
+{
+  "pal": "ink",
+  "name": "拍个明白 · 用光",
+  "scenes": [
+    {
+      "id": "hook",
+      "start_line": 0,
+      "end_line": 1,
+      "chapter": "入口瞬间",
+      "layout": "hook",
+      "visual": "同一扇橱窗前后对比：咖啡器具原位固定；楼影变化；明确动画示意。",
+      "actions": [
+        "对比: 同机位/同曝光/仅旋转滤镜"
+      ],
+      "render_key": "compare"
+    },
+    {
+      "id": "exposure",
+      "start_line": 2,
+      "end_line": 2,
+      "chapter": "曝光误区",
+      "layout": "explain",
+      "visual": "同一橱窗原曝光与压低曝光，主体和倒影一起暗。",
+      "actions": [
+        "亮度整体下降"
+      ],
+      "render_key": "exposure"
+    },
+    {
+      "id": "polar",
+      "start_line": 3,
+      "end_line": 5,
+      "chapter": "偏振机制",
+      "layout": "diagram",
+      "visual": "顶视光路：同一玻璃，一束入射光；部分反射，反射光含方向偏振；滤镜方向选择示意。",
+      "actions": [
+        "出现光路",
+        "环形匹配剪辑到镜片"
+      ],
+      "render_key": "polar"
+    },
+    {
+      "id": "rotate",
+      "start_line": 6,
+      "end_line": 8,
+      "chapter": "控制变量",
+      "layout": "demonstrate",
+      "visual": "镜头位置、曝光锁定；滤镜外圈旋转；选择性反光减少，不暗改被摄物。",
+      "actions": [
+        "只改变滤镜方向",
+        "反射衰减模拟"
+      ],
+      "render_key": "rotate"
+    },
+    {
+      "id": "angle",
+      "start_line": 9,
+      "end_line": 10,
+      "chapter": "免费做法",
+      "layout": "diagram",
+      "visual": "顶视固定玻璃和亮源，示意相机从倒影光路挪开半步，主体仍入画。",
+      "actions": [
+        "先显示反射路径",
+        "相机移位"
+      ],
+      "render_key": "angle"
+    },
+    {
+      "id": "fit",
+      "start_line": 11,
+      "end_line": 13,
+      "chapter": "配件判断",
+      "layout": "object",
+      "visual": "圆形偏振镜和镜头卡口：示意口径Ø67（非指定购买尺寸），滤镜损失部分光，区别焦距。",
+      "actions": [
+        "旋转环",
+        "入射光减弱",
+        "匹配口径"
+      ],
+      "render_key": "fit"
+    },
+    {
+      "id": "share",
+      "start_line": 14,
+      "end_line": 14,
+      "chapter": "可截图总结",
+      "layout": "share",
+      "visual": "定格前后对照和可转发句，4秒以上。",
+      "actions": [
+        "图文保持可截图"
+      ],
+      "render_key": "share"
+    },
+    {
+      "id": "question",
+      "start_line": 15,
+      "end_line": 15,
+      "chapter": "二选一",
+      "layout": "end",
+      "visual": "橱窗、水面两幅并列线稿，末尾来源卡。",
+      "actions": [
+        "真诚提问，2–4秒尾段"
+      ],
+      "render_key": "question"
+    }
+  ],
+  "hook": "先避倒影",
+  "line": "先避倒影，再调曝光。",
+  "sources": "FUJIFILM · Nikon 官方摄影指南",
+  "question": "你拍橱窗多，还是拍水面多？"
+}

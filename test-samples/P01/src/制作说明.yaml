@@ -1,0 +1,91 @@
+spec_version: '2027-01-02'
+series: paigemingbai
+episode_id: test-P01-polarizer
+platform: douyin
+category: 摄影用光·偏振
+palette: ink
+hook_type: 入口瞬间型
+duration_target_sec: 55
+has_live_footage: false
+product_category: 圆形偏振镜
+commercial: false
+score:
+  emotion: 2
+  entry: 2
+  reversal: 2
+  shareability: 2
+  audience: 1
+  evidence: 1
+  history: 1
+  search: 1
+  commerce: 2
+  notes: 14/18；搜索需求、同类数据均未知暂记1。富士及尼康官方说明支持转动滤镜选择性减少非金属反射；无流量数据造数。
+hooks:
+- version: A
+  title: 拍橱窗全是倒影？转一下就不同
+  cover_hook: 倒影退场
+  cover_line: 先避倒影，再调曝光
+- version: B
+  title: 你以为玻璃反光要靠调暗照片
+  cover_hook: 不是调暗
+  cover_line: 先避倒影，再调曝光
+- version: C
+  title: 隔着玻璃拍照，也能让主体更清楚
+  cover_hook: 玻璃穿透感
+  cover_line: 先避倒影，再调曝光
+hook_chosen: ''
+interaction:
+  mid_question: ''
+  end_question: 你拍橱窗多，还是拍水面多？
+  pinned_comment: 你平时拍橱窗多，还是拍水面多？偏振镜不一定能消除所有反光，入射角、反射材质和滤镜转角都会影响效果。想看下一集讲哪件事，也可以告诉我。
+footage_slots:
+- id: slot1
+  start_line: 0
+  end_line: 0
+  start: 0
+  end: 3
+  file: ''
+  shows: 同机位同曝光同玻璃，固定其他条件，只旋转滤镜外圈；结尾截图复用。
+  label: 动画示意
+product:
+  candidates:
+  - 圆形偏振镜
+  criteria:
+  - 镜头滤镜口径（Ø标识，不是焦距）
+  - 可转动外圈
+  - 注意进光量损失和广角画面不均等局限
+  audience: 经常拍玻璃反光或水面的摄影者
+  not_for: 偶尔拍摄且移动机位就能避开倒影；弱光中尤其注意损失的光量
+  timestamps: []
+  verified_on_platform: false
+  cart_status: none
+  disclosure: 仅品类科普，本测试无挂车，无合作，无品牌推荐。
+compliance:
+  sources_checked: true
+  medical_disclaimer: false
+  finance_disclaimer: false
+  copyright_ok: true
+  no_private_info: true
+  employer_allows_collab: false
+  platform_ai_declared: false
+  collection_created: false
+  human_confirmed: false
+hook_recommendation: A：橱窗瞬间最直观；画面固定不换场，只转滤镜，第一秒看见差别。三版供验收，测试暂用 A，不代表主人定稿或发布。
+test_only: true
+opening_candidates:
+- 转一下，玻璃倒影就淡了。
+- 别只调暗照片，你可以先避开倒影。
+- 同一扇玻璃，转个角度就不一样。
+shareable_sentence: 先避倒影，再调曝光。
+share_recipient: 喜欢拍橱窗、博物馆展柜或湖面的摄影搭子。
+screenshot_frame: 固定机位同一扇橱窗的前后对照线稿＋先避倒影，再调曝光。
+sources:
+- title: 'FUJIFILM: The Filters You Need to Own'
+  url: https://www.fujifilm-x.com/en-us/stories/advanced-month-10-lens-choices-37-filters-you-need-to-own/
+  supports: 非金属反光、转角与方向性、镜头前圆形偏振镜
+- title: 'Nikon: Polarizing Filters Add POW to Pictures'
+  url: https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/polarizing-filters-add-pow-to-pictures
+  supports: 旋转外圈、反射降低、损失进光
+- title: 'Nikon: A Guide to Lens Filters'
+  url: https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography
+  supports: 玻璃、水面与滤镜口径

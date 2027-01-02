@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>封面模板</title>
+  <style>
+    * { margin: 0; box-sizing: border-box; }
+    html, body { overflow: hidden; }
+    canvas { position: absolute; inset: 0; }
+    #kicker { position: absolute; font: 700 28px/1.2 "Noto Sans CJK SC", sans-serif; }
+    #title { position: absolute; font: 900 100px/1.12 "Noto Sans CJK SC", sans-serif; letter-spacing: -.04em; }
+    #line { position: absolute; font: 900 42px/1.3 "Noto Sans CJK SC", sans-serif; }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="kicker"></div>
+<div id="title"></div>
+<div id="line"></div>
+<script>
+window.COVER_NAME = window.COVER_NAME || 'P01';
+const Q = new URLSearchParams(location.search);
+const W = +Q.get('w') || 1080, H = +Q.get('h') || 1440, tall = H > W;
+const PAL_ID = Q.get('pal') || 'ink';
+const versions = {A:'倒影退场',B:'不是调暗',C:'玻璃穿透感'};
+const HOOK = Q.get('hook') || versions[Q.get('version')] || versions.A;
+const LINE = Q.get('line') || '先避倒影，再调曝光';
+const KICKER = Q.get('kicker') || '拍个明白 · 用光 07';
+
+function hex2rgb(h) {
+  h = h.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+window.ready = (async () => {
+  let palettes = {};
+  try {
+    const x = new XMLHttpRequest();
+    x.open('GET', '../palettes.json', false);
+    x.send();
+    palettes = (JSON.parse(x.responseText).palettes) || {};
+  } catch (e) {
+    throw new Error('必须读取复制后的 src/palettes.json: ' + e);
+  }
+  const pal = palettes[PAL_ID] || palettes.pine;
+  const bg = pal.bg, ink = pal.ink, acc = PAL_ID==='ink'?'#FFC23D':pal.acc; // series exception
+  const titleCol = pal[pal.text_on_bg || 'ink'] || ink;
+  const smallCol = pal[pal.small_text || 'ink'] || ink;
+  document.body.style.background = bg;
+  document.body.style.width = W + 'px';
+  document.body.style.height = H + 'px';
+  const cv = document.getElementById('c');
+  cv.width = W * 2; cv.height = H * 2;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d');
+  g.scale(2, 2);
+  await document.fonts.load('900 100px "Noto Sans CJK SC"', HOOK + LINE + KICKER);
+  await document.fonts.ready;
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  // Draw a single two-state motif: precisely the same cup and window before/after rotating CPL.
+  const round=(x,y,w,h,r,fill,stroke,sw=2)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=sw;g.stroke();}};
+  const lineTo=(x,y,X,Y,color,width)=>{g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.strokeStyle=color;g.lineWidth=width;g.lineCap='round';g.stroke();};
+  const mug=(cx,cy)=>{g.save();g.translate(cx,cy);g.beginPath();g.moveTo(-51,-54);g.lineTo(51,-54);g.lineTo(42,50);g.quadraticCurveTo(40,68,0,68);g.quadraticCurveTo(-40,68,-42,50);g.closePath();g.fillStyle='#6D6D69';g.fill();g.strokeStyle=ink;g.lineWidth=6;g.stroke();g.beginPath();g.moveTo(51,-24);g.quadraticCurveTo(113,-40,98,13);g.quadraticCurveTo(92,43,46,40);g.stroke();g.restore();};
+  const panel=(x,y,w,h,after)=>{g.save();g.translate(x,y);g.scale(w/520,h/410);
+    round(0,0,520,410,17,'#151517',ink,3);round(18,20,484,322,7,'#28282A');
+    for(let i=0;i<5;i++) lineTo(45+i*104,23,45+i*104,340,'#5B5B58',2);
+    lineTo(20,298,500,298,'#999995',4);mug(260,201);
+    round(205,273,126,15,5,'#3B3B3D','#9C9C97',2);
+    g.globalAlpha=after?.16:.73;g.strokeStyle=ink;g.lineWidth=8;
+    for(let i=0;i<6;i++)lineTo(31,45+i*47,489,45+i*47,ink,7);
+    for(let i=0;i<4;i++)lineTo(72+i*121,24,72+i*121,339,ink,7);
+    lineTo(24,339,496,23,ink,13);
+    g.globalAlpha=1;
+    round(14,12,135,50,6,bg,ink,2);g.fillStyle=ink;g.font='900 27px "Noto Sans CJK SC"';g.textAlign='center';g.fillText(after?'改之后':'改之前',81.5,46);
+    g.restore();};
+  const xx=tall?W*.065:W*.515, yy=tall?H*.48:H*.25, ww=tall?W*.87:W*.44, hh=tall?H*.42:H*.60;
+  const gap=ww*.048,pw=(ww-gap)/2;
+  panel(xx,yy,pw,hh,false);panel(xx+pw+gap,yy,pw,hh,true);
+  // Thin warm-gold directional marker reinforces that only the filter orientation changes.
+  const xc=xx+pw+gap/2, yc=yy+hh*.5;
+  g.beginPath();g.arc(xc,yc,Math.min(ww,hh)*.047,0,Math.PI*2);g.fillStyle=acc;g.fill();
+  lineTo(xc-9,yc,xc+9,yc,bg,4);lineTo(xc+2,yc-7,xc+9,yc,bg,3);lineTo(xc+2,yc+7,xc+9,yc,bg,3);
+  g.font='700 '+Math.max(26,Math.round(W*.025))+'px "Noto Sans CJK SC"';g.fillStyle=ink;g.textAlign='left';g.fillText('动画示意',xx,yy+hh+Math.min(H*.039,45));
+  const kicker = document.getElementById('kicker');
+  const title = document.getElementById('title');
+  const line = document.getElementById('line');
+  kicker.textContent = KICKER;
+  kicker.style.color = smallCol;
+  kicker.style.left = W * 0.06 + 'px';
+  kicker.style.top = (tall ? H * 0.05 : H * 0.08) + 'px';
+  title.textContent = HOOK;
+  title.style.color = titleCol;
+  title.style.left = W * 0.06 + 'px';
+  title.style.top = (tall ? H * 0.16 : H * 0.28) + 'px';
+  title.style.fontSize = (tall ? W * 0.135 : Math.min(H * 0.135, W * 0.078)) + 'px';
+  title.style.maxWidth = (W * (tall ? .88 : .43)) + 'px';
+  line.textContent = LINE;
+  line.style.color = smallCol;
+  line.style.left = W * 0.068 + 'px';
+  line.style.top = (tall ? H * 0.36 : H * 0.66) + 'px';
+  line.style.fontSize = (tall ? W * 0.045 : Math.min(H * 0.045, W * 0.03)) + 'px';
+  line.style.maxWidth = (W * (tall ? .88 : .43)) + 'px';
+  // 16:9 右下角避开 B 站时长标记
+  if (!tall && W / H > 1.5) {
+    g.clearRect(W * 0.82, H * 0.86, W * 0.18, H * 0.14);
+    g.fillStyle = bg;
+    g.fillRect(W * 0.82, H * 0.86, W * 0.18, H * 0.14);
+  }
+  return true;
+})();
+</script>
+</body>
+</html>

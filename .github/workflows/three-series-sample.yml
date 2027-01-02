@@ -1,0 +1,246 @@
+name: 三系列新规范样片（仅测试）
+on:
+  push:
+    branches: [test/three-series-upgrade-20270102]
+    paths:
+      - 'test-samples/**/src/逐字稿.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: three-series-upgrade-test-20270102
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/test/three-series-upgrade-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: H01, speed: '0.92', platform: bilibili, ratios: '169 916'}
+          - {id: Z01, speed: '1.00', platform: shipinhao, ratios: '916'}
+          - {id: P01, speed: '1.00', platform: douyin, ratios: '916'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install rendering and verification dependencies
+        run: |
+          pip install -q numpy pyyaml pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-inter
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i -s playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+          echo "PW=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: Check episode and synthesize authorized voice
+        env:
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          VO_SPEED: ${{ matrix.speed }}
+          VO_LEAD: '0.2'
+          ID: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          D="test-samples/$ID"
+          mkdir -p "$D/preview"
+          python tools/check_episode.py --script "$D/src/逐字稿.txt" --scenes "$D/src/ep/scenes.json" | tee "$D/preview/check_before_tts.txt"
+          python tools/vo.py "$D/src/逐字稿.txt" "$D/src/vo" | tee "$D/preview/tts_report.txt"
+          rm -rf "$D/src/vo/cache"
+      - name: Finish timeline, covers, and offline preflight (no upload)
+        env:
+          ID: ${{ matrix.id }}
+          PLATFORM: ${{ matrix.platform }}
+          RATIOS: ${{ matrix.ratios }}
+        run: |
+          set -euo pipefail
+          export TOOLS_DIR="$GITHUB_WORKSPACE/tools"
+          D="test-samples/$ID"
+          (cd "$D" && python prepare_test.py)
+          python test-samples/ci/prepare_checks.py "$D" "$PLATFORM"
+          if [ "$ID" = H01 ]; then
+            python tools/make_chapters.py --script "$D/src/逐字稿.txt" --scenes "$D/src/ep/scenes.json" --vo "$D/src/vo/vo.json" --build "$D/src/ep/build.json" --out "$D/preview/chapters.txt"
+            python test-samples/ci/chapters_to_meta.py "$D"
+            DUR=$(python -c "import json;print(json.load(open('$D/src/ep/build.json'))['dur'])")
+            python tools/check_episode.py --script "$D/src/逐字稿.txt" --scenes "$D/src/ep/scenes.json" --chapters "$D/preview/chapters.txt" --duration "$DUR" | tee "$D/preview/check_episode.txt"
+          else
+            python tools/check_episode.py --script "$D/src/逐字稿.txt" --scenes "$D/src/ep/scenes.json" | tee "$D/preview/check_episode.txt"
+          fi
+          FLAGS=()
+          if [ "$ID" = P01 ]; then FLAGS+=(--require-collection); fi
+          python tools/preflight_publish.py --platform "$PLATFORM" --folder "$D/preview" "${FLAGS[@]}" | tee "$D/preview/preflight.txt"
+          # Before frame rendering, all actual content/cover preflight checks have passed.
+          test ! -d "$D/release"
+          printf '%s\n' 'ONLY TEST - no publishing workflow triggered, no release directory created.' > "$D/preview/TEST_ONLY.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared-${{ matrix.id }}
+          path: test-samples/${{ matrix.id }}/
+          retention-days: 7
+          compression-level: 0
+  plan:
+    needs: prepare
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prepared-*
+          path: prepared
+      - id: plan
+        run: |
+          python - <<'PY'
+          import json, math, os
+          matrix=[]
+          for id,rs,c in [('H01',['169','916'],6),('Z01',['916'],4),('P01',['916'],3)]:
+              b=json.load(open(f'prepared/prepared-{id}/src/ep/build.json'))
+              n=math.ceil(b['dur']*30)
+              for r in rs:
+                  for i in range(c):matrix.append(dict(id=id,r=r,c=i,f0=3*(n*i//c),f1=3*(n*(i+1)//c)))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('matrix='+json.dumps({'include':matrix})+'\n')
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-${{ matrix.id }}
+          path: sample
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Browser and fonts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra fonts-inter
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i -s playwright@1
+          npx playwright install --with-deps chromium >/dev/null
+          echo "PW=$RUNNER_TEMP/pw/node_modules/playwright" >> "$GITHUB_ENV"
+          echo "CHROME=$(node -e "console.log(require('$RUNNER_TEMP/pw/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: Render high-quality chunk
+        env:
+          R: ${{ matrix.r }}
+          C: ${{ matrix.c }}
+          F0: ${{ matrix.f0 }}
+          F1: ${{ matrix.f1 }}
+        run: |
+          set -euo pipefail
+          O="$RUNNER_TEMP/out"; mkdir -p "$O/up"
+          M=$(( (F0 + F1) / 6 * 3 ))
+          node sample/src/kit/render.js sample/src/ep "$O/a.mp4" "$F0" "$M" 90 "$R" > "$O/la" 2>&1 &
+          PID=$!
+          node sample/src/kit/render.js sample/src/ep "$O/b.mp4" "$M" "$F1" 90 "$R" > "$O/lb" 2>&1
+          wait "$PID"; tail -n 10 "$O/la" "$O/lb"
+          if grep -q "PAGE ERRORS" "$O/la" "$O/lb"; then exit 1; fi
+          printf "file '%s'\nfile '%s'\n" "$O/a.mp4" "$O/b.mp4" > "$O/l.txt"
+          OUTF="$O/up/chunk_${R}_$(printf %02d "$C").mp4"
+          ffmpeg -v error -y -f concat -safe 0 -i "$O/l.txt" -vf "tmix=frames=3,select='eq(mod(n\,3)\,2)',setpts=N/30/TB" -r 30 -c:v libx264 -preset slow -crf 5 -pix_fmt yuv420p -profile:v high -tune animation -g 60 -keyint_min 60 -sc_threshold 0 "$OUTF"
+          N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUTF")
+          test "$N" -eq "$(( (F1 - F0) / 3 ))"
+          if [ "$F0" = 0 ]; then cp "$O/a.mp4.cues.json" "$O/up/cues_${R}.json"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.id }}-${{ matrix.r }}-${{ matrix.c }}
+          path: ${{ runner.temp }}/out/up/
+          retention-days: 3
+          compression-level: 0
+  mux:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: H01, ratios: '169 916'}
+          - {id: Z01, ratios: '916'}
+          - {id: P01, ratios: '916'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          pip install -q numpy pillow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-${{ matrix.id }}
+          path: sample
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ matrix.id }}-*
+          merge-multiple: true
+          path: chunks
+      - name: Access configured private BGM (read only)
+        uses: actions/checkout@v4
+        with:
+          repository: haut201816040115/huagemingbai-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: .assets
+          persist-credentials: false
+          sparse-checkout: audio/remix.mp3
+          sparse-checkout-cone-mode: false
+      - name: Mix, encode, split, and extract review stills
+        env:
+          ID: ${{ matrix.id }}
+          RATIOS: ${{ matrix.ratios }}
+        run: |
+          bash test-samples/ci/mux.sh "$ID" "$RATIOS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.id }}
+          path: result/
+          retention-days: 7
+          compression-level: 0
+  collect:
+    needs: mux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: test/three-series-upgrade-20270102
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          path: final-review
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prepared-*
+          path: prepared-review
+      - name: Save review-only files in test-samples, not release/ or episode/
+        run: |
+          set -euo pipefail
+          for ID in H01 Z01 P01; do
+            D="test-samples/$ID"
+            mkdir -p "$D/outputs"
+            cp -r "final-review/result-$ID/." "$D/outputs/"
+            cp -r "prepared-review/prepared-$ID/preview/." "$D/preview/"
+            cp "prepared-review/prepared-$ID/src/ep/build.json" "$D/src/ep/build.json"
+            cp "prepared-review/prepared-$ID/src/制作说明.yaml" "$D/src/制作说明.yaml"
+            for story in "prepared-review/prepared-$ID/src/"分镜脚本*.md; do
+              [ ! -f "$story" ] || cp "$story" "$D/src/"
+            done
+            # Keep actual voice timing and subtitles, not raw voice or music.
+            mkdir -p "$D/src/vo"
+            cp "prepared-review/prepared-$ID/src/vo/"{vo.json,vo.srt,vo.js} "$D/src/vo/"
+            test ! -d "$D/release"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add test-samples/H01 test-samples/Z01 test-samples/P01
+          git diff --cached --name-only | grep -E '(^|/)release/' && exit 1 || true
+          git commit -m "test: verified sample renders and review frames only"
+          git push origin HEAD:test/three-series-upgrade-20270102

@@ -1,0 +1,34 @@
+title: 摸同温的金属和木头，你为啥觉得金属更凉？
+desc: '同温度的材料，为什么摸起来不一样？
+
+
+  章节（配音生成后填充）
+
+
+  参考来源：
+
+  University of Illinois Physics Van: Why do Metals Feel Cold or hot to the Touch? https://van.physics.illinois.edu/ask/listing/44029
+
+  Bergmann Tiest & Kappers (2009). Tactile perception of thermal diffusivity. Perception
+  & Psychophysics 71, 481–489. https://pubmed.ncbi.nlm.nih.gov/19304639/
+
+  Engineering Evaluation of Tactile Warmth for Wood https://www.jstage.jst.go.jp/article/ijsmer1993/10/1/10_1_14/_article
+
+  图表为物理原理示意；并非具体材料实测值。
+
+  你冬天更爱摸木质把手，还是金属把手？'
+tags:
+- 生活物理
+- 科普
+- 热传导
+- 温度
+- 材料
+cover: 封面_金属木头_16比9.png
+tid: 201
+copyright: 1
+palette: pine
+spec_version: '2027-01-02'
+extra_fields:
+  creation_statement:
+    id: 1
+test_only: true

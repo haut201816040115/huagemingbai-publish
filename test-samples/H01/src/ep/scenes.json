@@ -1,0 +1,278 @@
+{
+  "pal": "pine",
+  "name": "话个明白",
+  "title": "同温度的金属和木头，你为什么觉得金属更冷？",
+  "hook": "同温不同感",
+  "line": "同温的金属和木头，差别在热交换的快慢。",
+  "question": "",
+  "next": "",
+  "sources": "Bergmann Tiest & Kappers · 2009 · Percept Psychophys\nUniversity of Illinois Physics Van",
+  "scenes": [
+    {
+      "id": "door",
+      "start_line": 0,
+      "end_line": 2,
+      "chapter": "同温度的把手",
+      "layout": "hook",
+      "visual": "冬夜室内，门上的金属把手与木质把手并排；手指先触金属再收回，角色惊讶。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "金属更冷？"
+    },
+    {
+      "id": "question",
+      "start_line": 3,
+      "end_line": 5,
+      "chapter": "同温度的把手",
+      "layout": "explain",
+      "visual": "两块门把示意，两个接触温度计逐个亮起；片名及时出现。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "同温不同感"
+    },
+    {
+      "id": "equal",
+      "start_line": 6,
+      "end_line": 9,
+      "chapter": "同温度的把手",
+      "layout": "explain",
+      "visual": "金属块、木块各自的接触温度计示例读数二十度；读数仅为示意，不作实测。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "20℃"
+    },
+    {
+      "id": "skin",
+      "start_line": 10,
+      "end_line": 13,
+      "chapter": "同温度的把手",
+      "layout": "explain",
+      "visual": "同一只手指悬在同温物体上方；标注皮肤三十余度是举例；热从高温向低温。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "手指更暖"
+    },
+    {
+      "id": "choose",
+      "start_line": 14,
+      "end_line": 16,
+      "chapter": "同温度的把手",
+      "layout": "explain",
+      "visual": "金属与木的平衡温度显示保持，角色二选一犹豫；下一镜热流揭晓。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "哪块更冰？"
+    },
+    {
+      "id": "flux",
+      "start_line": 17,
+      "end_line": 20,
+      "chapter": "热量去了哪儿",
+      "layout": "explain",
+      "visual": "两组相同手指与同温块材，橙色箭头在金属侧粗而多、木材侧细而少，方向从手向材料。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "热流"
+    },
+    {
+      "id": "wood",
+      "start_line": 21,
+      "end_line": 24,
+      "chapter": "热量去了哪儿",
+      "layout": "explain",
+      "visual": "木纹示意，接触区的一小层先升温，热往深处传较少；同温箭头对照。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "木头导热慢"
+    },
+    {
+      "id": "front",
+      "start_line": 25,
+      "end_line": 28,
+      "chapter": "热量去了哪儿",
+      "layout": "explain",
+      "visual": "同一冷块内的热影响范围用连续扩展色块示意，金属比木材扩展快；同一时间。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "热的足迹"
+    },
+    {
+      "id": "storage",
+      "start_line": 29,
+      "end_line": 32,
+      "chapter": "热量去了哪儿",
+      "layout": "explain",
+      "visual": "两组内部容积/储热图形由浅入深，画出相同体积容纳热量差异概念。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "还要能装热"
+    },
+    {
+      "id": "effusivity",
+      "start_line": 33,
+      "end_line": 36,
+      "chapter": "热量去了哪儿",
+      "layout": "explain",
+      "visual": "三个物理量 传热/密度/比热用旋转卡牌组合为热感受率，强调材料间热感差异；无数值捏造。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "吸热本领"
+    },
+    {
+      "id": "experiment",
+      "start_line": 37,
+      "end_line": 40,
+      "chapter": "手不是温度计",
+      "layout": "explain",
+      "visual": "两条指尖温度的定性曲线画出，快慢终点均为示意。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "降温速度"
+    },
+    {
+      "id": "rate",
+      "start_line": 41,
+      "end_line": 44,
+      "chapter": "手不是温度计",
+      "layout": "explain",
+      "visual": "曲线近端局部放大，标出初始斜率，结论来自2009年受控实验，不泛化阈值。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "先看降温"
+    },
+    {
+      "id": "share",
+      "start_line": 45,
+      "end_line": 46,
+      "chapter": "手不是温度计",
+      "layout": "share",
+      "visual": "可截图帧：两个同温块、同一只手、不同粗细的热流箭头；标题和转发句原话。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "同温不同感"
+    },
+    {
+      "id": "cold",
+      "start_line": 47,
+      "end_line": 50,
+      "chapter": "翻回你的生活",
+      "layout": "explain",
+      "visual": "厚金属块与薄金属片示意；初始快但薄片升温会更快，提示实际尺寸条件。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "整块在吸热"
+    },
+    {
+      "id": "surface",
+      "start_line": 51,
+      "end_line": 54,
+      "chapter": "翻回你的生活",
+      "layout": "explain",
+      "visual": "抛光平面和粗糙平面放大，接触空隙，手施压示意；材料湿度/涂层符号。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "接触面"
+    },
+    {
+      "id": "hot",
+      "start_line": 55,
+      "end_line": 58,
+      "chapter": "翻回你的生活",
+      "layout": "explain",
+      "visual": "太阳下被晒热的金属和木材，方向从热块到手的示意，警示禁止触碰高温。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "热时反过来"
+    },
+    {
+      "id": "handle",
+      "start_line": 59,
+      "end_line": 62,
+      "chapter": "翻回你的生活",
+      "layout": "explain",
+      "visual": "锅身与隔热手柄剖面对比，热路在柄处受阻；安全提示看使用说明。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "把热隔开"
+    },
+    {
+      "id": "home",
+      "start_line": 63,
+      "end_line": 66,
+      "chapter": "翻回你的生活",
+      "layout": "explain",
+      "visual": "两块干燥的木/金属材料放于同一室内，等平衡后用接触式温度计比较，动画示意。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "同温实验"
+    },
+    {
+      "id": "wrap",
+      "start_line": 67,
+      "end_line": 68,
+      "chapter": "翻回你的生活",
+      "layout": "share",
+      "visual": "再次回到门与两把手，可截图帧用同温与热流速度对照；片尾随后列来源。",
+      "actions": [
+        "show_subject",
+        "animate_mechanism",
+        "subtitle_sync"
+      ],
+      "heading": "同温不同感"
+    }
+  ]
+}
