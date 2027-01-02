@@ -2,7 +2,7 @@
 
 [中文](README.md) | **English**
 
-Production and publishing pipeline for three short-video channels. An AI (Claude) writes the scripts and animations following the rules in `skills/`; GitHub Actions synthesise the voice-over and render the videos. Publishing goes through a Bilibili workflow and through browser-automation scripts running on a local machine.
+Production and publishing pipeline for three short-video channels. Scripts and animations follow `skills/` and are not tied to one model. GitHub Actions synthesise the voice-over and render the videos. Publishing goes through a Bilibili workflow and through browser-automation scripts running on a local machine. Each series still publishes one video per day. Spec version `2027-01-02`.
 
 | Channel | Platform | Content | Format | How it is published |
 |---|---|---|---|---|

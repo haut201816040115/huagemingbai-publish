@@ -1,9 +1,26 @@
-# 制作规范（新版，2026-12-15 起）
+# 制作规范（2027-01-02 起）
 
-每日选题的定时任务从这里读规则，不再加载 claude.ai 里已保存的旧版 renji-motion-system 和 renji-hit-formula（旧版是无口播、带 AI 声明的写法）。
+每日选题和制作任务从本目录读规则。规范版本：`2027-01-02`。
 
-- renji-motion-system/SKILL.md：旁白加字幕的动画做法、时长、交付规格、发布信息字段；BGM 在私有仓库 haut201816040115/huagemingbai-assets 的 audio/remix.mp3（本仓库是公开的，不放这首歌）
-- renji-hit-formula/SKILL.md：选题、标题、逐字稿、分镜、可转发句
-- 封面仍按 claude.ai 里的 renji-cover-system
+冲突时按这个顺序，前者覆盖后者：
 
-改规则就改这里的文件，下一次定时任务自动生效。
+1. 合规规则（人工确认后才发布、不提交密钥和私有 BGM、不把私人原图写入公开仓库）
+2. 系列专项规范 `skills/series/*/SKILL.md`
+3. 公共规范 `renji-hit-formula`、`renji-motion-system`、`renji-cover-system`、`production-common`
+4. 历史样例和旧分支上的说明
+
+## 阅读顺序
+
+1. `production-common/SKILL.md`：跨模型交接、数据回流、周复盘、发布前检查
+2. `renji-hit-formula/SKILL.md`：选题评分、标题、逐字稿、互动、合规底线
+3. `renji-cover-system/SKILL.md`：封面版式、尺寸、调色板、防撞色
+4. `renji-motion-system/SKILL.md`：动画、配音、字幕、BGM、交付
+5. 对应系列：`series/huagemingbai`、`series/zaogemingbai`、`series/paigemingbai`
+
+动画套件和模板在仓库内的 `templates/`，新一期从最新 `main` 建分支并复制。不要再从 Claude Artifact 或固定本机路径取套件。
+
+三个系列维持**每天各 1 条**。只升级内容质量、规范和模板。
+
+封面规则以本仓库 `renji-cover-system` 为准。
+
+改规则就改这里的文件。合并后请把三个系列的定时任务确认指向 `main`（定时任务本身不在仓库里）。

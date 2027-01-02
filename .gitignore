@@ -4,3 +4,5 @@ src/audio/
 .assets/
 __pycache__/
 *.pyc
+src/footage/
+.footage-cache/

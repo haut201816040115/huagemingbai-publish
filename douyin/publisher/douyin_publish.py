@@ -260,7 +260,10 @@ class Job:
         self.cover_v = folder / cv if cv else None
         self.cover_h = folder / ch if ch else None
         self.collection = str(meta.get("collection") or "").strip()
-        self.ai = bool(meta.get("ai_declaration", False))   # 默认不声明，主人 2026-12-22 定
+        raw_ai = meta.get("ai_declaration", False)   # 默认不声明，主人确认维持现状
+        if not isinstance(raw_ai, bool):
+            raise ValueError(f"ai_declaration 必须是布尔值，现在是 {type(raw_ai).__name__}: {raw_ai!r}")
+        self.ai = raw_ai
         self.declaration = "内容由AI生成" if self.ai else ""
         pt = str(meta.get("publish_time") or "").strip()
         self.publish_time = (dt.datetime.strptime(pt, "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
@@ -279,6 +282,8 @@ class Job:
                 p.append(f"找不到封面 {c.name}")
         if self.publish_time and self.publish_time - now() > SCHEDULE_MAX + dt.timedelta(days=30):
             p.append("publish_time 太远，请检查年份")
+        if "ai_declaration" in self.meta and not isinstance(self.meta.get("ai_declaration"), bool):
+            p.append("ai_declaration 必须是布尔值")
         return p
 
     def plan(self) -> tuple[str, dt.datetime | None]:
@@ -517,8 +522,7 @@ def set_collection(page, name: str) -> None:
     opt = page.locator(".semi-select-option").filter(has_text=name).first
     if not opt.count():
         page.keyboard.press("Escape")
-        log.warning("抖音里还没有合集「%s」，跳过合集（先在抖音 App 里建好合集）", name)
-        return
+        raise RuntimeError(f"抖音里还没有合集「{name}」，已停止发布。请先在抖音 App 里建好同名合集。")
     opt.click()
     log.info("已加入合集：%s", name)
 
@@ -628,6 +632,13 @@ def verify_form(page, job: Job, mode: str) -> list[str]:
         bad.append(f"标题不一致：{t!r}")
     if job.declaration and not page.get_by_text(job.declaration).count():
         bad.append("AI 声明没显示")
+    if job.collection:
+        try:
+            shown = page.locator('[class*="select-collection-"]').first.inner_text(timeout=2000)
+        except Exception:
+            shown = ""
+        if job.collection not in (shown or ""):
+            bad.append(f"合集未选上：期望「{job.collection}」，页面为 {shown!r}")
     if mode == "schedule":
         v = page.locator('.semi-input[placeholder="日期和时间"]').first.input_value()
         if job.publish_time.strftime("%Y-%m-%d %H:%M") not in v:

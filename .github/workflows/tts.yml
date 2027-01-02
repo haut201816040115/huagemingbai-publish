@@ -1,7 +1,7 @@
 name: 合成配音
 
 # 读这一期分支上的逐字稿（默认 src/逐字稿.txt），用 MiniMax 合成旁白，
-# 把 vo.wav、vo.json、vo.srt、vo.js 提交回同一个分支的 src/vo/。
+# 把 vo.wav、vo.json、vo.srt、vo.js 提交回同一个分支（默认 src/vo/）。
 # 密钥在仓库 Secret：MINIMAX_API_KEY，只在这一步里用，不写进任何文件。
 on:
   workflow_dispatch:
@@ -15,9 +15,15 @@ on:
       speed:
         description: 语速（0.5–2，默认 1.0）
         default: "1.0"
+      out_dir:
+        description: 输出目录（相对分支根目录，默认 src/vo）
+        default: src/vo
+      lead:
+        description: 开头留白秒数（默认 0.4；新模板可用 0.2）
+        default: "0.4"
 
 concurrency:
-  group: tts-${{ inputs.episode }}
+  group: tts-${{ inputs.episode }}-${{ inputs.out_dir }}
   cancel-in-progress: false
 
 permissions:
@@ -49,17 +55,31 @@ jobs:
         env:
           MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
           VO_SPEED: ${{ inputs.speed }}
+          VO_LEAD: ${{ inputs.lead }}
           SCRIPT: ${{ inputs.script }}
+          OUT_DIR: ${{ inputs.out_dir }}
         run: |
-          python main/tools/vo.py "ep/$SCRIPT" ep/src/vo | tee "$RUNNER_TEMP/vo.log"
+          python3 - <<'PY'
+          import os, sys
+          out = os.environ["OUT_DIR"].strip() or "src/vo"
+          script = os.environ["SCRIPT"].strip() or "src/逐字稿.txt"
+          for p, label in ((out, "输出目录"), (script, "逐字稿")):
+              if p.startswith("/") or ".." in p.split("/"):
+                  sys.exit(f"{label} 必须是分支内的相对路径：{p}")
+          if not (out == "src/vo" or out.startswith("src/") or out.startswith("douyin/")):
+              sys.exit("输出目录只允许 src/ 或 douyin/ 下，避免互相覆盖")
+          print(out)
+          PY
+          python main/tools/vo.py "ep/$SCRIPT" "ep/$OUT_DIR" | tee "$RUNNER_TEMP/vo.log"
           tail -n 3 "$RUNNER_TEMP/vo.log" >> "$GITHUB_STEP_SUMMARY"
       - name: 提交回分支
         env:
           EPISODE: ${{ inputs.episode }}
+          OUT_DIR: ${{ inputs.out_dir }}
         run: |
           cd ep
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A src/vo
+          git add -A "$OUT_DIR"
           git commit -m "合成配音：$EPISODE" || echo "没有变化"
           git push origin HEAD:"$EPISODE"
