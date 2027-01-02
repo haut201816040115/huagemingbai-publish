@@ -1,0 +1,4 @@
+PACING:
+say lb0_headline: on screen 1.9 s < 3 s
+shot at 0.0 s holds 2.2 s < 3 s
+dur 78 leaves 1.0 s after the narration (want ≈13)

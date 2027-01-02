@@ -1,0 +1,4 @@
+cover src/snaps/cover/封面_糖瓜_3比4.png
+cover src/snaps/cover/封面_糖瓜_9比16.png
+cover src/snaps/cover/封面_糖瓜_4比3.png
+cover src/snaps/cover/封面_糖瓜_16比9.png
