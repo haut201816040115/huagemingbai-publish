@@ -8,7 +8,7 @@ set -e
 KIT=$(cd "$(dirname "$0")" && pwd); EP=$(cd "$1" && pwd); NAME=$2; DUR=${3:-184}; FPS=${FPS:-90}; BLUR=$((FPS / 30))
 BGM=${BGM:-$KIT/../audio/remix.mp3}; OUT=$EP/out; mkdir -p "$OUT"; RATIOS=${RATIOS:-169 916}
 N=$(python3 -c "import math;print(math.ceil($DUR*$FPS))"); HALF=$((N / 2))
-FADE=$(python3 -c "print(max(0,$DUR-2.8))")
+FADE=$(python3 -c "print(max(0,$DUR-1.0))")
 for R in $RATIOS; do
   [ "$SKIP_RENDER" = 1 ] && continue
   node "$KIT/render.js" "$EP" "$OUT/r${R}_a.mp4" 0 $HALF $FPS $R > "$OUT/log_${R}_a" 2>&1 &
@@ -22,7 +22,7 @@ for R in $RATIOS; do
   printf "file '%s'\nfile '%s'\n" "$OUT/r${R}_a.mp4" "$OUT/r${R}_b.mp4" > "$OUT/list_$R.txt"
   TAG=$([ $R = 169 ] && echo 横版 || echo 竖版)
   ffmpeg -v error -y -f concat -safe 0 -i "$OUT/list_$R.txt" -i "$BGM" -i "$OUT/sfx.wav" -filter_complex \
-    "[0:v]tmix=frames=$BLUR,fps=30[v];[1:a]atrim=0:$DUR[m];[2:a]volume=${SFXVOL:-0.55}[s];[m][s]amix=inputs=2:normalize=0,afade=t=out:st=$FADE:d=2.8,alimiter=limit=${LIMIT:-0.63}:level=false[a]" \
+    "[0:v]tmix=frames=$BLUR,fps=30[v];[1:a]atrim=0:$DUR,afade=t=out:st=$FADE:d=1.0[m];[2:a]volume=${SFXVOL:-0.55}[s];[m][s]amix=inputs=2:normalize=0,afade=t=out:st=$FADE:d=1.0,alimiter=limit=${LIMIT:-0.63}:level=false[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf ${CRF:-5} -pix_fmt yuv420p -profile:v high -tune animation -g 60 -keyint_min 60 -sc_threshold 0 \
     -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart "$OUT/${NAME}_${TAG}_HQ.mp4"
   python3 "$KIT/split.py" "$OUT/${NAME}_${TAG}_HQ.mp4" "$OUT/parts_$R" "${NAME}_${TAG}_原画质"

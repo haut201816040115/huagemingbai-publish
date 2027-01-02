@@ -48,7 +48,7 @@
     const K = { C, V, W, H, SAFE, warnings: [], cues: [], name: o.name || '话个明白', B };
     // ---- narration (v2): o.vo = window.VO from vo.js. Content stays above the subtitle band.
     const VO = o.vo || null; K.VO = VO;
-    const SUBY = V ? { y0: 1280, y1: 1380, fs: 48 } : { y0: 860, y1: 930, fs: 44 };
+    const SUBY = V ? { y0: 1268, y1: 1392, fs: 60 } : { y0: 848, y1: 938, fs: 52 };
     if (VO) {
       const ymax = V ? 1262 : 842;
       for (const a of Object.values(AREA)) a[3] = Math.min(a[3], ymax);
@@ -401,7 +401,9 @@
       // subtitles: ≤16 chars per cue, ≤9 chars/s, ink on the episode colour, numbers in the accent
       const subs = []; for (const x of VO.sentences) for (const c of x.subs || []) subs.push(c);
       const cx = V ? (SAFE.x0 + SAFE.x1) / 2 : W / 2;
-      K.hud.insertAdjacentHTML('beforeend', `<div id="subs" style="position:absolute;left:${cx - 520}px;width:1040px;top:${SUBY.y0}px;height:${SUBY.y1 - SUBY.y0}px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:${SUBY.fs}px;line-height:1.25;letter-spacing:.01em;color:${C.ink}"></div>`);
+      const subBg = C.ink === '#FFFFFF' || C.ink === '#F4F4F2' ? 'rgba(0,0,0,.42)' : 'rgba(255,255,255,.58)';
+      const subStroke = C.ink === '#FFFFFF' || C.ink === '#F4F4F2' ? 'rgba(0,0,0,.85)' : 'rgba(255,255,255,.9)';
+      K.hud.insertAdjacentHTML('beforeend', `<div id="subs" style="position:absolute;left:${cx - 520}px;width:1040px;top:${SUBY.y0}px;height:${SUBY.y1 - SUBY.y0}px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:${SUBY.fs}px;line-height:1.25;letter-spacing:.01em;color:${C.ink};text-shadow:0 0 3px ${subStroke},0 1px 0 ${subStroke};"><span id="subs-in" style="display:inline-block;max-width:100%;padding:6px 16px;border-radius:12px;background:${subBg}"></span></div>`);
       const subEl = $('subs'); let last = null;
       const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
       const fmt = (t) => esc(t).replace(/(\d[\d.,]*\s*(%|％)?)/g, `<span style="color:${C.acc};font-family:'Inter Display','Inter',sans-serif;font-weight:800">$1</span>`);
@@ -414,7 +416,7 @@
         let cur = null;
         for (let i = 0; i < subs.length; i++) { const c = subs[i], nx = subs[i + 1]; const until = nx && nx.s - c.e < 0.35 ? nx.s : c.e + 0.12; if (t >= c.s - 0.04 && t < until) { cur = c; break; } }
         if (cur && noSub.some(([a, b]) => t >= a && t < b)) cur = null;
-        if (cur !== last) { subEl.innerHTML = cur ? fmt(cur.t) : ''; last = cur; }
+        if (cur !== last) { const inner = document.getElementById('subs-in'); if (inner) inner.innerHTML = cur ? fmt(cur.t) : ''; last = cur; }
       });
     }
     if (o.aiVoice) {

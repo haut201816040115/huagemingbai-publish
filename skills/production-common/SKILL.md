@@ -11,8 +11,8 @@ description: "三个系列共用的制作交接、数据回流、周复盘和发
 
 1. 从最新 `main` 建分支。
 2. 复制 `templates/kit/` → `src/kit/`，`templates/svg/` → `src/ep/`，`templates/cover/cover.html` → `src/cover/`。
-3. 填写 `src/制作说明.yaml`（用 `templates/制作说明.yaml`）。其中 `hooks` 是 A/B/C 三个版本的列表，选定结果写在同级字段 `chosen_hook`。
-4. 拍个明白也可用 `templates/douyin/`，路径用相对路径，不写 `/home/user/ep1` 这类本机路径。
+3. 填写 `src/制作说明.yaml`（用 `templates/制作说明.yaml`）。其中 `hooks` 是 A/B/C 三个版本的列表，选定结果写在同级字段 `chosen_hook`。`palette` 默认留空，必须另填并写 `palette_reason`。
+4. 拍个明白：人像题可走 `templates/douyin/` 或 SVG；非人像题用公共 SVG 模板，不要套 V2 人像。路径用相对路径，不写 `/home/user/ep1` 这类本机路径。
 5. 句数和场数由逐字稿和 `scenes.json` 决定，不要写死 100 句或 25 场。
 
 发布信息模板在 `templates/publish/`，不要放进 `release/`。

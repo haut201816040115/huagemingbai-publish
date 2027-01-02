@@ -16,3 +16,5 @@ html, body { overflow: hidden; background: #000; }
 .chap .n { font-family: 'Inter Display', 'Inter', sans-serif; font-weight: 900; font-size: 34px; }
 .chap .of { opacity: .6; font-size: 22px; }
 .src { position: absolute; font-family: 'DejaVu Sans Mono', monospace; font-size: 18px; letter-spacing: .03em; opacity: .62; white-space: nowrap; }
+#subs { pointer-events: none; }
+#subs-in:empty { background: transparent !important; padding: 0 !important; }

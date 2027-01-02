@@ -4,7 +4,8 @@ series: huagemingbai   # huagemingbai | zaogemingbai | paigemingbai
 episode_id: ""
 platform: bilibili
 category: ""
-palette: pine
+palette: ""
+palette_reason: ""
 hook_type: ""
 duration_target_sec: 300
 has_live_footage: false   # 目前默认纯动画；有素材再改为 true

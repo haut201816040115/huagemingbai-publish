@@ -24,6 +24,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from episode_checks import check_copy_consistency, load_yaml  # noqa: E402
 from palette import check_contrast, collision_errors, load_palettes  # noqa: E402
 
 ABS_WORDS = re.compile(r"(最[好佳大高强]|第一|绝对|根治|包治|100%有效)")
@@ -77,19 +78,34 @@ def check_cover(folder: Path, name: str | None, report: Report) -> None:
         report.err(f"找不到封面：{name}")
 
 
-def check_palette(meta: dict, report: Report, series: str) -> None:
-    pal = meta.get("palette")
+def find_notes(folder: Path) -> Path | None:
+    for cand in (folder / "制作说明.yaml", folder.parent / "src" / "制作说明.yaml", folder.parent / "制作说明.yaml"):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def check_palette(meta: dict, report: Report, series: str, notes: dict | None = None) -> None:
+    pal = str((notes or {}).get("palette") or meta.get("palette") or "").strip()
+    reason = str((notes or {}).get("palette_reason") or meta.get("palette_reason") or "").strip()
+    spec = str((notes or {}).get("spec_version") or meta.get("spec_version") or "")
     if not pal:
+        if notes is not None or spec:
+            report.err("palette 不能为空，并须记录选色理由")
         return
+    if (notes is not None or spec) and not reason:
+        report.err("必须填写 palette_reason 选色理由")
     data = load_palettes()
     if series == "paigemingbai":
+        if pal not in data["palettes"] and pal not in ("ink",):
+            report.err(f"未知调色板：{pal}")
         return
     if pal not in data["palettes"]:
         report.err(f"未知调色板：{pal}")
         return
     for e in check_contrast(pal, data):
         report.err(e)
-    history = meta.get("palette_history") or []
+    history = meta.get("palette_history") or (notes or {}).get("palette_history") or []
     if isinstance(history, str):
         history = [x.strip() for x in history.split(",") if x.strip()]
     for e in collision_errors(list(history), pal, data):
@@ -150,7 +166,7 @@ def preflight_bilibili(folder: Path, meta: dict, report: Report) -> None:
         report.err(f"简介 {len(desc)} 字，超过 2000 字")
     check_cover(folder, meta.get("cover"), report)
     check_common_text(title, desc, report)
-    check_palette(meta, report, "huagemingbai")
+    check_palette(meta, report, "huagemingbai", meta.get("_notes"))
     check_chapters_in_desc(desc, meta.get("duration"), report)
     extra = meta.get("extra_fields")
     spec = str(meta.get("spec_version") or "")
@@ -175,7 +191,7 @@ def preflight_shipinhao(folder: Path, meta: dict, report: Report) -> None:
     check_cover(folder, meta.get("cover") or "cover_9x16.png", report)
     check_bool_field(meta, "ai_declaration", report, required=False)
     check_common_text(title, desc, report)
-    check_palette(meta, report, "zaogemingbai")
+    check_palette(meta, report, "zaogemingbai", meta.get("_notes"))
     pc = meta.get("product_category")
     if pc is not None and not isinstance(pc, str):
         report.err("product_category 必须是字符串")
@@ -200,6 +216,7 @@ def preflight_douyin(folder: Path, meta: dict, report: Report, require_collectio
     if collection and meta.get("collection_exists") is False:
         report.err(f"找不到指定合集「{collection}」，请先在抖音创建同名合集")
     check_common_text(title, desc, report)
+    check_palette(meta, report, "paigemingbai", meta.get("_notes"))
     pc = meta.get("product_category")
     if pc is not None and not isinstance(pc, str):
         report.err("product_category 必须是字符串")
@@ -212,6 +229,18 @@ def run_preflight(platform: str, folder: Path, meta_name: str, require_collectio
         report.err(f"找不到 {meta_name}")
         return report
     meta = load_meta(meta_path)
+    notes = None
+    notes_path = find_notes(folder)
+    if notes_path:
+        notes = load_yaml(notes_path)
+        meta["_notes"] = notes
+        scenes = None
+        for cand in (folder / "scenes.json", folder.parent / "src" / "ep" / "scenes.json"):
+            if cand.is_file():
+                scenes = json.loads(cand.read_text(encoding="utf-8"))
+                break
+        for e in check_copy_consistency(notes, meta, scenes):
+            report.err(e)
     if platform == "bilibili":
         preflight_bilibili(folder, meta, report)
     elif platform == "shipinhao":

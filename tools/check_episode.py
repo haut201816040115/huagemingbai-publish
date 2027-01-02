@@ -16,6 +16,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+from episode_checks import (  # noqa: E402
+    check_copy_consistency,
+    check_silence_gaps,
+    check_speech_rate,
+    load_json,
+    load_yaml,
+)
 from scenes import (  # noqa: E402
     find_hardcoded_counts,
     generate_scenes,
@@ -78,7 +85,12 @@ def main() -> int:
     ap.add_argument("--chapters", help="章节文本")
     ap.add_argument("--duration", type=float, help="成片时长（秒）")
     ap.add_argument("--timeline", action="append", default=[], help="要扫描固定句数断言的文件")
-    ap.add_argument("--pal", default="pine")
+    ap.add_argument("--pal", default="")
+    ap.add_argument("--vo", help="vo.json，用于语速和冷场检查")
+    ap.add_argument("--build", help="build.json，读取 vo_rate")
+    ap.add_argument("--format", default="169", choices=["169", "916"], help="语速口径：横版 169 / 竖版 916")
+    ap.add_argument("--notes", help="制作说明.yaml")
+    ap.add_argument("--publish", help="发布信息 yaml")
     a = ap.parse_args()
 
     if a.script:
@@ -115,6 +127,19 @@ def main() -> int:
     errs.extend(find_hardcoded_counts(scan))
     if a.chapters:
         errs.extend(check_chapters(Path(a.chapters), a.duration))
+
+    vo_rate = 1.0
+    if a.build and Path(a.build).is_file():
+        vo_rate = float(load_json(Path(a.build)).get("vo_rate") or 1)
+    if a.vo and Path(a.vo).is_file():
+        vo = load_json(Path(a.vo))
+        errs.extend(check_speech_rate(vo, a.format, vo_rate))
+        errs.extend(check_silence_gaps(vo, vo_rate))
+
+    notes = load_yaml(Path(a.notes)) if a.notes and Path(a.notes).is_file() else None
+    publish = load_yaml(Path(a.publish)) if a.publish and Path(a.publish).is_file() else None
+    if notes or publish:
+        errs.extend(check_copy_consistency(notes, publish, scenes_doc))
 
     for w in warns:
         print("⚠ " + w)

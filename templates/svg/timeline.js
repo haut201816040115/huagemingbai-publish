@@ -34,15 +34,19 @@ window.buildAll = function () {
     if (sc.chapter && !chapters.includes(sc.chapter)) chapters.push(sc.chapter);
   });
 
+  const roots = [];
   scenes.forEach((sc, nsc) => {
     const i = sc.start_line, j = sc.end_line;
-    const start = nsc === 0 ? 0 : at(i) - 0.045;
-    const stop = nsc === scenes.length - 1 ? V.dur : at(Math.min(j + 1, n - 1)) - 0.045;
+    const start = nsc === 0 ? 0 : at(i);
+    const stop = nsc === scenes.length - 1 ? V.dur : at(j + 1);
     const ox = nsc * 1520 + 1300;
     const id = 'sc_' + sc.id;
     K.svg.insertAdjacentHTML('beforeend', g(id, ox, 0, ''));
     const root = $(id);
+    roots.push(root);
     E.set(root, -10, { opacity: 0 });
+    // 先让上一场退干净，再显示本场，避免新旧标题叠在一起
+    if (nsc > 0) E.set(roots[nsc - 1], start - 0.04, { opacity: 0 });
     E.set(root, start, { opacity: 1 });
     E.set(root, stop, { opacity: 0 });
     const chapIdx = sc.chapter ? chapters.indexOf(sc.chapter) + 1 : 0;
@@ -58,6 +62,7 @@ window.buildAll = function () {
     const card = $(id + '_card');
     E.set(card, -10, { opacity: 0 });
     E.to(card, start + 0.05, 0.42, { opacity: [0, 1], scale: [0.7, 1] }, 'outBack');
+    E.set(card, stop, { opacity: 0 });
     if (sc.layout === 'hook') {
       K.char(id + '_hero', ox + 220, 520, 90, { face: 'surprised' });
     }
@@ -67,11 +72,17 @@ window.buildAll = function () {
   });
 
   const last = V.sentences[n - 1];
-  K.share(sec(Math.max(0, last.s)), sec(Math.min(V.dur, last.e + 3.2)), {
+  const share0 = Math.max(0, last.s);
+  const share1 = Math.min(V.dur, last.e + 3.2);
+  K.share(sec(share0), sec(share1), {
     hook: (spec.hook || last.text || '讲明白').slice(0, 8),
     line: spec.line || last.text,
   });
-  K.end(sec(V.dur + 0.25), {
+  const endAt = Math.max(share1 + 0.05, V.dur + 0.2);
+  // 片尾提问前先清掉所有场景和标题，避免闪回首帧
+  roots.forEach((root) => E.set(root, endAt - 0.02, { opacity: 0 }));
+  if (K.type) E.set(K.type, endAt - 0.02, { opacity: 0 });
+  K.end(sec(endAt), {
     line: spec.line || last.text,
     question: spec.question || '',
     next: spec.next || '',

@@ -1,16 +1,19 @@
 // node render.js <episode_dir> <out.mp4> <f0> <f1> <fps> <169|916>
 // Renders frames [f0,f1) at <fps>; also writes <out>.cues.json (sound cues + pacing warnings) on the first chunk.
-const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.PW || 'playwright');
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 (async () => {
   const [ep, out, s, e, fpsA, r] = process.argv.slice(2);
   const fps = +fpsA, f0 = +s, f1 = +e, V = r === '916', W = V ? 1080 : 1920, H = V ? 1920 : 1080;
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium', args: ['--allow-file-access-from-files'] });
+  const launch = { args: ['--allow-file-access-from-files'] };
+  if (process.env.CHROME) launch.executablePath = process.env.CHROME;
+  const browser = await chromium.launch(launch);
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   const errs = []; page.on('pageerror', (er) => errs.push(String(er)));
   await page.goto('file://' + path.resolve(ep, 'index.html') + '?r=' + r);
   await page.evaluate(() => window.ready);
+  await page.evaluate(() => window.renderAt(0));
   if (f0 === 0) fs.writeFileSync(out + '.cues.json', JSON.stringify(await page.evaluate(() => ({ cues: window.SFX_CUES || [], warnings: window.KIT_WARNINGS || [] })), null, 1));
   // default: lossless chain (PNG frames -> x264 qp 0 yuv444p), so the only lossy step is the final delivery encode.
   // FAST=1 keeps the old quick preview path (JPEG q94 -> crf 12 yuv420p).
