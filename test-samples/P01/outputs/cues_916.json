@@ -1,0 +1,35 @@
+{
+ "cues": [
+  {
+   "t": 0.9,
+   "name": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 15.067,
+   "name": "swish",
+   "gain": 0.6
+  },
+  {
+   "t": 16.187,
+   "name": "tick",
+   "gain": 0.35
+  },
+  {
+   "t": 24.299,
+   "name": "pop",
+   "gain": 0.25
+  },
+  {
+   "t": 43.091,
+   "name": "tick",
+   "gain": 0.3
+  },
+  {
+   "t": 46.52,
+   "name": "pop_big",
+   "gain": 0.8
+  }
+ ],
+ "warnings": []
+}

@@ -1,4 +1,4 @@
-# 独立测试制作单：不构成发布授权。
+# 仅测试，不构成发布授权。
 spec_version: '2027-01-02'
 series: zaogemingbai
 episode_id: test-Z01
@@ -40,8 +40,8 @@ footage_slots:
 - id: slot1
   start_line: 4
   end_line: 6
-  start: 0
-  end: 4
+  start: 11.345
+  end: 15.345
   file: ''
   shows: 鲜果外果皮、硬壳、果仁拆解；没有实拍，动画示意
   label: 动画示意
@@ -57,7 +57,8 @@ product:
   audience: 过年买坚果、控制咸味、日常备零食
   not_for: 对开心果过敏的人；不针对特殊饮食人群给出效果承诺
   timestamps:
-  - 选购清单（实际配音后自动生成精确时间）
+  - 57.35s：包装和日期
+  - 66.92s：配料与每百克钠
   verified_on_platform: false
   cart_status: none
   disclosure: 仅测试，未挂车；若未来挂车须人工确认商品与平台权限，并如实披露商业关系
@@ -73,3 +74,4 @@ compliance:
   human_confirmed: false
 test_preview: A（推荐：回应购买误区、好奇心强，保留用户验收选择）
 test_only: true
+duration_actual_sec: 101.1

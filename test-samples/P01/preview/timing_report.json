@@ -1,0 +1,10 @@
+{
+  "platform": "douyin",
+  "duration_sec": 57.7,
+  "sentence_count": 16,
+  "scene_count": 8,
+  "first_line_end": 2.500432975406997,
+  "chars_per_min": 223.84643200000002,
+  "vo_rate": 0.92384,
+  "test_only": true
+}

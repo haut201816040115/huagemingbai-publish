@@ -1,0 +1,1 @@
+ONLY TEST - no publishing workflow triggered, no release directory created.

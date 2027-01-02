@@ -1,0 +1,10 @@
+{
+  "platform": "bilibili",
+  "duration_sec": 249.53333333333333,
+  "sentence_count": 69,
+  "scene_count": 19,
+  "first_line_end": 1.42,
+  "chars_per_min": 259.8,
+  "vo_rate": 1.0,
+  "test_only": true
+}

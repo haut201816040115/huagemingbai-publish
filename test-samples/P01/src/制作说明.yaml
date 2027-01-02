@@ -43,7 +43,7 @@ footage_slots:
   start_line: 0
   end_line: 0
   start: 0
-  end: 3
+  end: 2.5
   file: ''
   shows: 同机位同曝光同玻璃，固定其他条件，只旋转滤镜外圈；结尾截图复用。
   label: 动画示意
@@ -56,7 +56,8 @@ product:
   - 注意进光量损失和广角画面不均等局限
   audience: 经常拍玻璃反光或水面的摄影者
   not_for: 偶尔拍摄且移动机位就能避开倒影；弱光中尤其注意损失的光量
-  timestamps: []
+  timestamps:
+  - 36.3
   verified_on_platform: false
   cart_status: none
   disclosure: 仅品类科普，本测试无挂车，无合作，无品牌推荐。
@@ -89,3 +90,5 @@ sources:
 - title: 'Nikon: A Guide to Lens Filters'
   url: https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/guide-to-lens-filters-to-improve-photography
   supports: 玻璃、水面与滤镜口径
+actual_duration_sec: 57.7
+actual_vo_rate: 0.92384

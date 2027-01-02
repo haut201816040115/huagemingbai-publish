@@ -1,0 +1,65 @@
+{
+ "cues": [
+  {
+   "t": 0,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 0.9,
+   "name": "tick",
+   "gain": 0.25
+  },
+  {
+   "t": 10.48,
+   "name": "swish",
+   "gain": 0.6
+  },
+  {
+   "t": 53.05,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 58.57,
+   "name": "tick",
+   "gain": 0.18
+  },
+  {
+   "t": 73.17,
+   "name": "tick",
+   "gain": 0.18
+  },
+  {
+   "t": 120.67,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 148.206,
+   "name": "pop_big",
+   "gain": 0.8
+  },
+  {
+   "t": 156.54,
+   "name": "tick",
+   "gain": 0.5
+  },
+  {
+   "t": 242.64,
+   "name": "whoosh_down",
+   "gain": 0.6
+  },
+  {
+   "t": 243.172,
+   "name": "whoosh_up",
+   "gain": 0.6
+  },
+  {
+   "t": 243.225,
+   "name": "pop_big",
+   "gain": 0.7
+  }
+ ],
+ "warnings": []
+}

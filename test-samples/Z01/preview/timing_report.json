@@ -1,0 +1,10 @@
+{
+  "platform": "shipinhao",
+  "duration_sec": 101.1,
+  "sentence_count": 36,
+  "scene_count": 14,
+  "first_line_end": 1.7282496403502843,
+  "chars_per_min": 274.986315,
+  "vo_rate": 1.03573,
+  "test_only": true
+}

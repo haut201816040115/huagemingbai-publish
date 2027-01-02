@@ -1,16 +1,21 @@
 title: 摸同温的金属和木头，你为啥觉得金属更凉？
 desc: '同温度的材料，为什么摸起来不一样？
 
+  00:00 同温度的把手
 
-  章节（配音生成后填充）
+  00:53 热量去了哪儿
+
+  02:00 手不是温度计
+
+  02:36 翻回你的生活
+
 
 
   参考来源：
 
   University of Illinois Physics Van: Why do Metals Feel Cold or hot to the Touch? https://van.physics.illinois.edu/ask/listing/44029
 
-  Bergmann Tiest & Kappers (2009). Tactile perception of thermal diffusivity. Perception
-  & Psychophysics 71, 481–489. https://pubmed.ncbi.nlm.nih.gov/19304639/
+  Bergmann Tiest & Kappers (2009). Tactile perception of thermal diffusivity. Perception & Psychophysics 71, 481–489. https://pubmed.ncbi.nlm.nih.gov/19304639/
 
   Engineering Evaluation of Tactile Warmth for Wood https://www.jstage.jst.go.jp/article/ijsmer1993/10/1/10_1_14/_article
 
@@ -32,3 +37,4 @@ extra_fields:
   creation_statement:
     id: 1
 test_only: true
+duration: 249.53333333333333

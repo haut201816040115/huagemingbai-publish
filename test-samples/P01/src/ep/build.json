@@ -1,10 +1,12 @@
 {
-  "name": "未命名",
-  "dur": 20,
-  "vo_rate": 1,
-  "sfx_vol": 0.11,
-  "bgm_vol": 0.24,
-  "bgm_order": "0,1,2,3,5,6",
+  "name": "P01-倒影退场-测试",
+  "dur": 57.7,
+  "vo_rate": 0.92384,
+  "sfx_vol": 0.1,
+  "bgm_vol": 0.22,
+  "bgm_order": "0,1,2",
   "lead": 0.2,
-  "spec_version": "2027-01-02"
+  "spec_version": "2027-01-02",
+  "pal": "ink",
+  "test_only": true
 }
