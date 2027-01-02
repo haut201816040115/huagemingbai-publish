@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "douyin" / "publisher"))
@@ -204,6 +206,30 @@ class VoLeadTests(unittest.TestCase):
         text = (ROOT / "tools" / "vo.py").read_text(encoding="utf-8")
         self.assertIn("VO_LEAD", text)
         self.assertIn("'0.4'", text)
+
+
+class TemplateParseTests(unittest.TestCase):
+    def test_all_template_yaml_and_json_parse(self):
+        root = ROOT / "templates"
+        files = sorted(
+            p for p in root.rglob("*")
+            if p.is_file() and p.suffix.lower() in {".yaml", ".yml", ".json"}
+        )
+        self.assertTrue(files, "templates/ 下应有 yaml/json 模板")
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(path=str(path.relative_to(ROOT))):
+                if path.suffix.lower() == ".json":
+                    json.loads(text)
+                else:
+                    yaml.safe_load(text)
+
+    def test_production_sheet_hooks_shape(self):
+        data = yaml.safe_load((ROOT / "templates" / "制作说明.yaml").read_text(encoding="utf-8"))
+        self.assertIsInstance(data["hooks"], list)
+        self.assertEqual([h["version"] for h in data["hooks"]], ["A", "B", "C"])
+        self.assertIn("chosen_hook", data)
+        self.assertNotIn("chosen", data)
 
 
 if __name__ == "__main__":

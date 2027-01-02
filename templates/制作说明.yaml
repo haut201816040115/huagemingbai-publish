@@ -33,7 +33,7 @@ hooks:
   - version: C
     title: ""
     cover_hook: ""
-  chosen: ""
+chosen_hook: ""   # 主人选定的版本：A / B / C
 
 interaction:
   mid_question: ""
