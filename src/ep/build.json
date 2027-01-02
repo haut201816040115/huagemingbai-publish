@@ -1,0 +1,10 @@
+{
+  "name": "糖瓜",
+  "dur": 78,
+  "vo_rate": 0.8,
+  "first_cut": 2.18,
+  "first_rate": 1.09,
+  "sfx_vol": 0.09,
+  "bgm_vol": 0.22,
+  "bgm_order": "1,2,3,0,4,6,7,5,8"
+}
