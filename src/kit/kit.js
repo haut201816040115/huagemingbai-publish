@@ -7,6 +7,7 @@
 
   // ---------- palettes (same as the cover system) ----------
   const PAL = {
+    memory: { bg: '#E9DDBB', ink: '#3C2A24', acc: '#A34C2D' },
     caramel: { bg: '#F6EAD4', ink: '#43291D', acc: '#B94C20' },
     cobalt: { bg: '#2447F5', ink: '#FFFFFF', acc: '#FF8A5C' },
     ink: { bg: '#0B0B0C', ink: '#F4F4F2', acc: '#FF5A36' },
