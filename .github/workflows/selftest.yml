@@ -56,6 +56,17 @@ jobs:
           ffmpeg -v error -i full.mp4 -c copy -f segment -segment_time 2 -reset_timestamps 1 seg%d.mp4
           mv seg0.mp4 自检_横版_原画质_第1段.mp4 && mv seg1.mp4 自检_横版_原画质_第2段.mp4 && rm full.mp4
           ffmpeg -v error -f lavfi -i color=c=blue:s=1280x720 -frames:v 1 cover.png
-          printf 'title: 自检视频（不会上传）\ntid: 201\ncopyright: 1\ntags: [自检]\ncover: cover.png\ndesc: 自检，本视频由 AI 辅助制作\n' > 发布信息.yaml
+          printf 'title: 自检视频（不会上传）\ntid: 201\ncopyright: 1\ntags: [自检]\ncover: cover.png\ndesc: 自检简介\nextra_fields:\n  creation_statement: {id: 1}\n' > 发布信息.yaml
           cd "$GITHUB_WORKSPACE"
+          python tools/preflight_publish.py --platform bilibili --folder "$D" --meta 发布信息.yaml
           python bili_publish.py "$D" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP"
+          python tools/preflight_publish.py --platform douyin --folder douyin/publisher/sample --meta publish.yaml
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tools")
+          from preflight_publish import run_preflight
+          from pathlib import Path
+          r = run_preflight("douyin", Path("douyin/publisher/sample"), "publish.yaml")
+          assert not r.errors, r.errors
+          print("抖音样例 ai_declaration: false 预检通过")
+          PY

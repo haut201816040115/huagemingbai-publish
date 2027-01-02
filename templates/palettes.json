@@ -1,0 +1,95 @@
+{
+  "version": "2027-01-02",
+  "source": "dot/music-memory-master:src/kit/kit.js PAL",
+  "light_group": ["caramel", "memory"],
+  "min_contrast": 4.5,
+  "palettes": {
+    "cobalt": {
+      "name": "钴蓝",
+      "bg": "#2447F5",
+      "ink": "#FFFFFF",
+      "acc": "#FF8A5C",
+      "family": "blue",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": "强调色橙字约 2.74:1，不能直接放小字；图形可保留原色。"
+    },
+    "ink": {
+      "name": "墨黑",
+      "bg": "#0B0B0C",
+      "ink": "#F4F4F2",
+      "acc": "#FF5A36",
+      "family": "dark",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": "拍个明白品牌底色。"
+    },
+    "mustard": {
+      "name": "芥黄",
+      "bg": "#F2C230",
+      "ink": "#0B0B0C",
+      "acc": "#E23D28",
+      "family": "yellow",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": "强调色红字约 2.54:1，不能直接放小字。"
+    },
+    "vermil": {
+      "name": "朱红",
+      "bg": "#E6452F",
+      "ink": "#FFFFFF",
+      "acc": "#0B0B0C",
+      "family": "red",
+      "text_on_bg": "acc",
+      "small_text": "acc",
+      "notes": "白字约 3.99:1，底上文字改用深色 acc。"
+    },
+    "pine": {
+      "name": "松绿",
+      "bg": "#0E6B4F",
+      "ink": "#FFFFFF",
+      "acc": "#FFD23F",
+      "family": "green",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": ""
+    },
+    "dusk": {
+      "name": "暮紫",
+      "bg": "#6A30CF",
+      "ink": "#FFFFFF",
+      "acc": "#FFD23F",
+      "family": "purple",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": ""
+    },
+    "caramel": {
+      "name": "焦糖",
+      "bg": "#F6EAD4",
+      "ink": "#43291D",
+      "acc": "#B94C20",
+      "family": "light",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": "与 memory 同属浅色组，不连续使用。"
+    },
+    "memory": {
+      "name": "米色",
+      "bg": "#E9DDBB",
+      "ink": "#3C2A24",
+      "acc": "#A34C2D",
+      "family": "light",
+      "text_on_bg": "ink",
+      "small_text": "ink",
+      "notes": "与 caramel 同属浅色组，不连续使用。"
+    }
+  },
+  "brand_exceptions": {
+    "paigemingbai": {
+      "palette": "ink",
+      "accent_override": "#FFC23D",
+      "note": "拍个明白固定墨黑暖金；相邻封面主视觉和构图必须不同。"
+    }
+  }
+}

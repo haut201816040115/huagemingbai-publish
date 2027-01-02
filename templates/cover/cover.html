@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>封面模板</title>
+  <style>
+    * { margin: 0; box-sizing: border-box; }
+    html, body { overflow: hidden; }
+    canvas { position: absolute; inset: 0; }
+    #kicker { position: absolute; font: 700 28px/1.2 "Noto Sans CJK SC", sans-serif; }
+    #title { position: absolute; font: 900 100px/1.12 "Noto Sans CJK SC", sans-serif; letter-spacing: -.04em; }
+    #line { position: absolute; font: 900 42px/1.3 "Noto Sans CJK SC", sans-serif; }
+  </style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="kicker"></div>
+<div id="title"></div>
+<div id="line"></div>
+<script>
+window.COVER_NAME = window.COVER_NAME || '封面';
+const Q = new URLSearchParams(location.search);
+const W = +Q.get('w') || 1080, H = +Q.get('h') || 1440, tall = H > W;
+const PAL_ID = Q.get('pal') || 'pine';
+const HOOK = Q.get('hook') || '主钩子';
+const LINE = Q.get('line') || '一行解释，最多两行';
+const KICKER = Q.get('kicker') || '';
+
+function hex2rgb(h) {
+  h = h.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+window.ready = (async () => {
+  let palettes = {};
+  try {
+    const x = new XMLHttpRequest();
+    x.open('GET', '../palettes.json', false);
+    x.send();
+    palettes = (JSON.parse(x.responseText).palettes) || {};
+  } catch (e) {
+    palettes = { pine: { bg: '#0E6B4F', ink: '#FFFFFF', acc: '#FFD23F', text_on_bg: 'ink', small_text: 'ink' } };
+  }
+  const pal = palettes[PAL_ID] || palettes.pine;
+  const bg = pal.bg, ink = pal.ink, acc = pal.acc;
+  const titleCol = pal[pal.text_on_bg || 'ink'] || ink;
+  const smallCol = pal[pal.small_text || 'ink'] || ink;
+  document.body.style.background = bg;
+  document.body.style.width = W + 'px';
+  document.body.style.height = H + 'px';
+  const cv = document.getElementById('c');
+  cv.width = W * 2; cv.height = H * 2;
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const g = cv.getContext('2d');
+  g.scale(2, 2);
+  await document.fonts.load('900 100px "Noto Sans CJK SC"', HOOK + LINE + KICKER);
+  await document.fonts.ready;
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  g.beginPath();
+  g.arc(W * 0.78, H * (tall ? 0.62 : 0.55), Math.min(W, H) * 0.28, 0, Math.PI * 2);
+  g.fillStyle = acc;
+  g.globalAlpha = 0.9;
+  g.fill();
+  g.globalAlpha = 1;
+  const kicker = document.getElementById('kicker');
+  const title = document.getElementById('title');
+  const line = document.getElementById('line');
+  kicker.textContent = KICKER;
+  kicker.style.color = smallCol;
+  kicker.style.left = W * 0.06 + 'px';
+  kicker.style.top = (tall ? H * 0.05 : H * 0.08) + 'px';
+  title.innerHTML = HOOK;
+  title.style.color = titleCol;
+  title.style.left = W * 0.06 + 'px';
+  title.style.top = (tall ? H * 0.12 : H * 0.22) + 'px';
+  title.style.fontSize = (tall ? W * 0.12 : Math.min(H * 0.16, W * 0.09)) + 'px';
+  title.style.maxWidth = (W * 0.88) + 'px';
+  line.textContent = LINE;
+  line.style.color = smallCol;
+  line.style.left = W * 0.068 + 'px';
+  line.style.top = (tall ? H * 0.36 : H * 0.68) + 'px';
+  line.style.fontSize = (tall ? W * 0.045 : Math.min(H * 0.045, W * 0.03)) + 'px';
+  line.style.maxWidth = (W * 0.7) + 'px';
+  // 16:9 右下角避开 B 站时长标记
+  if (!tall && W / H > 1.5) {
+    g.clearRect(W * 0.82, H * 0.86, W * 0.18, H * 0.14);
+    g.fillStyle = bg;
+    g.fillRect(W * 0.82, H * 0.86, W * 0.18, H * 0.14);
+  }
+  return true;
+})();
+</script>
+</body>
+</html>

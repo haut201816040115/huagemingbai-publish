@@ -2,12 +2,12 @@ name: 渲染成片
 
 # 一期的源文件在分支的 src/ 下：src/kit（动画套件）、src/ep（index.html、timeline.js、build.json）、
 # src/vo（「合成配音」的结果）、src/cover（可选，cover.html）。
-# mode=snap：横竖两版按 times 抽帧（带安全区参考线），拼联系表，连同封面提交到 src/snaps/，用来检查。
-# mode=full：分块渲染两版（90fps → 三帧合成 30fps 运动模糊），混音（旁白在前、BGM 压低、音效），
+# mode=snap：按 times 抽帧（带安全区参考线），拼联系表，连同封面提交到 src/snaps/，用来检查。
+# mode=full：分块渲染（90fps → 三帧合成 30fps 运动模糊），混音（旁白在前、BGM 压低、音效），
 #            切成每段小于 30 MiB 的原画质切片：横版进 episode/（投稿用），竖版进 deliver/。
 # mode=mux：只重新混音和编码，复用 reuse_run 那次 full 渲染好的画面。
 # BGM 不放在本仓库：混音时用 Secret ASSETS_TOKEN 从私有仓库 huagemingbai-assets 取 audio/remix.mp3。
-# 这一步不会投稿。
+# 这一步不会投稿。ratios 默认 169 916；切片可只渲 916。vo_rate 默认读 build.json，缺省为 1。
 on:
   workflow_dispatch:
     inputs:
@@ -28,6 +28,9 @@ on:
       reuse_run:
         description: mode=mux 时，复用哪次 full 运行的编号
         default: ""
+      ratios:
+        description: 渲染比例，空格分隔，默认 169 916
+        default: "169 916"
 
 concurrency:
   group: render-${{ inputs.episode }}
@@ -39,6 +42,7 @@ permissions:
 
 env:
   EPISODE: ${{ inputs.episode }}
+  RATIOS: ${{ inputs.ratios }}
 
 jobs:
   plan:
@@ -53,14 +57,18 @@ jobs:
       - id: p
         env:
           CH: ${{ inputs.chunks }}
+          RATIOS: ${{ inputs.ratios }}
         run: |
           python3 - <<'PY'
           import json, math, os
           b = json.load(open('src/ep/build.json'))
           C = int(os.environ.get('CH') or 8)
+          ratios = [r for r in (os.environ.get('RATIOS') or '169 916').split() if r in ('169', '916')]
+          if not ratios:
+              raise SystemExit('ratios 只能是 169 和/或 916')
           out = math.ceil(b['dur'] * 30)          # 30fps 成片帧数
           m = []
-          for r in ('169', '916'):
+          for r in ratios:
               for c in range(C):
                   j0 = out * c // C; j1 = out * (c + 1) // C
                   m.append({'r': r, 'c': c, 'f0': 3 * j0, 'f1': 3 * j1})
@@ -89,9 +97,10 @@ jobs:
       - name: 抽帧
         env:
           TIMES: ${{ inputs.times }}
+          RATIOS: ${{ inputs.ratios }}
         run: |
           mkdir -p src/snaps && git rm -q -r --ignore-unmatch src/snaps && mkdir -p src/snaps
-          for R in 169 916; do
+          for R in $RATIOS; do
             node src/kit/snap.js src/ep "$RUNNER_TEMP/s$R" $R guides $TIMES 2>&1 | tee "src/snaps/log_$R.txt"
             python3 src/kit/sheet.py "$RUNNER_TEMP/s$R"
             for f in "$RUNNER_TEMP/s$R"/sheet_*.png; do cp "$f" "src/snaps/${R}_$(basename "$f")"; done
@@ -150,7 +159,7 @@ jobs:
           ffmpeg -v error -y -f concat -safe 0 -i "$O/l.txt" -vf "tmix=frames=3,select='eq(mod(n\,3)\,2)',setpts=N/30/TB" -r 30 \
             -c:v libx264 -preset slow -crf 5 -pix_fmt yuv420p -profile:v high -tune animation -g 60 -keyint_min 60 -sc_threshold 0 "$OUTF"
           echo "frames in $OUTF: $(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OUTF") expected $(( (F1 - F0) / 3 ))"
-          if [ "$F0" = 0 ] && [ "$R" = 169 ]; then cp "$O/a.mp4.cues.json" "$O/up/cues.json"; fi
+          if [ "$F0" = 0 ]; then cp "$O/a.mp4.cues.json" "$O/up/cues.json"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: chunk-${{ matrix.r }}-${{ matrix.c }}
@@ -167,11 +176,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.episode }}
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _main
+          sparse-checkout: tools
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: |
-          pip install -q numpy
+          pip install -q numpy pyyaml
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: 检查 ASSETS_TOKEN
         env:
@@ -192,26 +206,35 @@ jobs:
           run-id: ${{ inputs.reuse_run || github.run_id }}
           github-token: ${{ github.token }}
       - name: 混音、合成、切片
+        env:
+          RATIOS: ${{ inputs.ratios }}
         run: |
           set -e
           CH="$RUNNER_TEMP/ch"; O="$RUNNER_TEMP/o"; mkdir -p "$O"; ls -la "$CH"
-          read NAME DUR ORDER BGMVOL SFXVOL < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b['bgm_order'],b.get('bgm_vol',0.3),b.get('sfx_vol',0.35))")
+          read NAME DUR ORDER BGMVOL SFXVOL VORATE < <(python3 -c "import json;b=json.load(open('src/ep/build.json'));print(b['name'],b['dur'],b['bgm_order'],b.get('bgm_vol',0.3),b.get('sfx_vol',0.35),b.get('vo_rate',1))")
           python3 src/kit/extend_bgm.py .assets/audio/remix.mp3 "$O/bgm.wav" "$ORDER"
           python3 src/kit/sfx.py "$CH/cues.json" $DUR "$O/sfx.wav"
           FADE=$(python3 -c "print(max(0,$DUR-2.8))")
           ffmpeg -v error -y -i src/vo/vo.wav -i "$O/bgm.wav" -i "$O/sfx.wav" -filter_complex \
-            "[0:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,asplit=2[vo][key];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$BGMVOL[bg];[bg][key]sidechaincompress=threshold=0.012:ratio=12:attack=100:release=400:knee=3[bgd];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$SFXVOL[s];[vo][bgd][s]amix=inputs=3:normalize=0,afade=t=out:st=$FADE:d=2.8,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" \
+            "[0:a]atempo=$VORATE,aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,asplit=2[vo][key];[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$BGMVOL[bg];[bg][key]sidechaincompress=threshold=0.012:ratio=12:attack=100:release=400:knee=3[bgd];[2:a]aformat=sample_rates=48000:channel_layouts=stereo,apad,atrim=0:$DUR,volume=$SFXVOL[s];[vo][bgd][s]amix=inputs=3:normalize=0,afade=t=out:st=$FADE:d=2.8,loudnorm=I=-15:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false,aresample=48000[a]" \
             -map "[a]" -c:a pcm_s16le -t $DUR "$O/mix.wav"
           mkdir -p episode deliver
-          for R in 169 916; do
+          RATIOS=${RATIOS:-169 916}
+          for R in $RATIOS; do
             if [ $R = 169 ]; then TAG=横版; DEST=episode; else TAG=竖版; DEST=deliver; fi
             ls "$CH"/chunk_${R}_*.mp4 | sort | sed "s/^/file '/;s/$/'/" > "$O/l$R.txt"
             ffmpeg -v error -y -f concat -safe 0 -i "$O/l$R.txt" -i "$O/mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t $DUR -movflags +faststart "$O/${NAME}_${TAG}_HQ.mp4"
+            if [ -f _main/tools/compose_footage.py ]; then
+              python3 _main/tools/compose_footage.py --video "$O/${NAME}_${TAG}_HQ.mp4" --slots src/制作说明.yaml --out "$O/${NAME}_${TAG}_FOOT.mp4"
+              mv "$O/${NAME}_${TAG}_FOOT.mp4" "$O/${NAME}_${TAG}_HQ.mp4"
+            fi
             find "${DEST:?}" -maxdepth 1 -name "*_${TAG:?}_原画质_第*段.mp4" -delete
             python3 src/kit/split.py "$O/${NAME}_${TAG}_HQ.mp4" "$DEST" "${NAME}_${TAG}_原画质" | tee -a "$O/report.txt"
             ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "$O/${NAME}_${TAG}_HQ.mp4" | tee -a "$O/report.txt"
           done
-          ffmpeg -hide_banner -i "$O/${NAME}_横版_HQ.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee -a "$O/report.txt"
+          if [ -f "$O/${NAME}_横版_HQ.mp4" ]; then
+            ffmpeg -hide_banner -i "$O/${NAME}_横版_HQ.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -A14 Summary | tee -a "$O/report.txt"
+          fi
           mkdir -p src/snaps && cp "$O/report.txt" src/snaps/render_report.txt
           { echo '```'; cat "$O/report.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: 提交回分支

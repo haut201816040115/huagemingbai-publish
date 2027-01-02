@@ -1,0 +1,12 @@
+# 拍个明白 · 抖音发布信息模板。确认前不要创建 release/douyin-* 。
+# ai_declaration 默认 false（主人确认维持现状）；需要声明时手动改为 true。
+title: "标题，最多 30 字"
+description: "简介正文，不带话题"
+topics: [摄影, 人像摄影, 摄影用光]
+video: video.mp4
+cover_vertical: cover_3x4.png
+cover_horizontal: cover_4x3.png
+collection: "拍个明白·用光"
+ai_declaration: false
+publish_time: "YYYY-MM-DD 20:00"
+product_category: "本期配件品类（只给主人参考，可空）"

@@ -1,0 +1,17 @@
+# 话个明白 · B 站发布信息模板。确认成片前不要投稿。
+title: "标题，最多 80 字"
+desc: |
+  一句钩子。
+  00:00 开头
+  参考来源：
+  互动问题：
+tags: [科普, 冷知识]
+cover: "cover_16x9.png"
+tid: 201
+copyright: 1
+dtime: "YYYY-MM-DD 19:00"
+palette: pine
+spec_version: "2027-01-02"
+extra_fields:
+  creation_statement: {id: 1}
+# 若未写入 extra_fields，须在制作说明里记录已在平台手动声明。

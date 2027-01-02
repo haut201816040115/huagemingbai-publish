@@ -85,9 +85,14 @@ jobs:
           printf '%s' "$COOKIES" > "$RUNNER_TEMP/cookies.json"
           python check_login.py "$RUNNER_TEMP/cookies.json"
 
-      - name: 投稿
+      - name: 统一预检
         run: |
           D="$RUNNER_TEMP/ep" && mkdir -p "$D" && cp -r epsrc/episode/. "$D/" && ls -la "$D"
+          python tools/preflight_publish.py --platform bilibili --folder "$D" --meta 发布信息.yaml
+
+      - name: 投稿
+        run: |
+          D="$RUNNER_TEMP/ep"
           if [ "${{ inputs.dry_run }}" = "true" ]; then GO=""; else GO="--go"; fi
           python bili_publish.py "$D" --cookie "$RUNNER_TEMP/cookies.json" --biliup "$BILIUP" $GO
           if [ -f "$D/投稿记录.json" ]; then cp "$D/投稿记录.json" "$RUNNER_TEMP/record.json"; fi
@@ -97,10 +102,55 @@ jobs:
         run: |
           test -f "$RUNNER_TEMP/record.json" || { echo "::warning::没有投稿记录"; exit 0; }
           mkdir -p records && cp "$RUNNER_TEMP/record.json" "records/$EPISODE.json"
+          python3 - <<'PY'
+          import csv, json, os
+          from pathlib import Path
+          ep = os.environ["EPISODE"]
+          rec = json.load(open(f"records/{ep}.json"))
+          meta = {}
+          p = Path("epsrc/episode/发布信息.yaml")
+          if p.is_file():
+              import yaml
+              meta = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+          row = {
+              "episode_id": ep,
+              "parent_episode_id": meta.get("parent_episode_id") or "",
+              "series": meta.get("series") or "huagemingbai",
+              "platform": "bilibili",
+              "format": "169",
+              "published_at": rec.get("dtime") or rec.get("time") or "",
+              "url_or_id": rec.get("bvid") or "",
+              "title": rec.get("title") or meta.get("title") or "",
+              "category": meta.get("category") or "",
+              "collection": meta.get("collection") or "",
+              "palette": meta.get("palette") or "",
+              "hook_type": meta.get("hook_type") or "",
+              "duration_sec": meta.get("duration") or "",
+              "has_live_footage": meta.get("has_live_footage") or "false",
+              "product_category": meta.get("product_category") or "",
+              "commercial": meta.get("commercial") or "false",
+              "source_commit": os.environ.get("GITHUB_SHA", ""),
+              "spec_version": meta.get("spec_version") or "",
+          }
+          Path("analytics").mkdir(exist_ok=True)
+          path = Path("analytics/episodes.csv")
+          fields = list(row)
+          exists = path.is_file() and path.stat().st_size > 0
+          with path.open("a", encoding="utf-8", newline="") as f:
+              w = csv.DictWriter(f, fieldnames=fields)
+              if not exists:
+                  w.writeheader()
+              w.writerow(row)
+          arch = Path("records/archive") / ep
+          arch.mkdir(parents=True, exist_ok=True)
+          for src in (Path("epsrc/src/ep/scenes.json"), Path("epsrc/episode/发布信息.yaml"), Path("epsrc/src/制作说明.yaml")):
+              if src.is_file():
+                  (arch / src.name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+          PY
           BV=$(python -c "import json; print(json.load(open('records/$EPISODE.json')).get('bvid') or '')")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "records/$EPISODE.json"
+          git add "records/$EPISODE.json" analytics/episodes.csv records/archive
           git commit -m "投稿记录：$EPISODE ${BV}"
           git push origin HEAD:main
           git push origin --delete "$EPISODE" || echo "::warning::分支删除失败，可手动删除"

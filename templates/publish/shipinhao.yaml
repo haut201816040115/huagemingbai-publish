@@ -1,0 +1,10 @@
+# 造个明白 · 视频号发布信息模板。确认前不要创建 release/shipin-* 。
+description: "一句问句开头，加 2–3 个 #话题"
+short_title: "短标题，6–16 字"
+cover: "cover_9x16.png"
+collection: 造个明白
+original: true
+ai_declaration: false
+location: none
+publish_time: "YYYY-MM-DD HH:MM"
+product_category: "这期对应的带货品类（只给主人参考）"

@@ -1,0 +1,24 @@
+{
+  "pal": "pine",
+  "name": "话个明白",
+  "scenes": [
+    {
+      "id": "hook",
+      "start_line": 0,
+      "end_line": 0,
+      "chapter": "开头",
+      "layout": "hook",
+      "visual": "subject",
+      "actions": ["show_subject"]
+    },
+    {
+      "id": "why",
+      "start_line": 1,
+      "end_line": 2,
+      "chapter": "为什么",
+      "layout": "explain",
+      "visual": "diagram",
+      "actions": ["explain"]
+    }
+  ]
+}

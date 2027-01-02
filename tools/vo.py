@@ -19,7 +19,8 @@ VOICE = os.environ.get('VO_VOICE', 'Chinese (Mandarin)_Sincere_Adult')
 MODEL = os.environ.get('VO_MODEL', 'speech-2.8-hd')
 SPEED = float(os.environ.get('VO_SPEED', '1.0') or 1.0)
 HOSTS = [h for h in [os.environ.get('MINIMAX_API_HOST'), 'https://api.minimax.cn', 'https://api.minimaxi.com'] if h]
-GAP, PARA, LEAD, TAIL = 0.22, 0.8, 0.4, 0.3
+GAP, PARA, TAIL = 0.22, 0.8, 0.3
+LEAD = float(os.environ.get('VO_LEAD', '0.4') or 0.4)
 SUB_MAX = 16
 
 def synth(text):
@@ -145,7 +146,7 @@ def main():
     with wave.open(os.path.join(out, 'vo.wav'), 'wb') as wv:
         wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR); wv.writeframes((y * 32767).astype(np.int16).tobytes())
     speech = sum(s['e'] - s['s'] for s in sents)
-    meta = {'voice': VOICE, 'model': MODEL, 'speed': SPEED, 'dur': round(t, 3), 'chars': chars,
+    meta = {'voice': VOICE, 'model': MODEL, 'speed': SPEED, 'lead': LEAD, 'dur': round(t, 3), 'chars': chars,
             'chars_per_min': round(chars / (t / 60), 1), 'sentences': sents}
     json.dump(meta, open(os.path.join(out, 'vo.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     open(os.path.join(out, 'vo.js'), 'w', encoding='utf-8').write('window.VO = ' + json.dumps(meta, ensure_ascii=False) + ';\n')

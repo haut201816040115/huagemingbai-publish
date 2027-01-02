@@ -1,0 +1,74 @@
+# 每期内部制作单。不放进 release/，不提交私人原图或凭据。
+spec_version: "2027-01-02"
+series: huagemingbai   # huagemingbai | zaogemingbai | paigemingbai
+episode_id: ""
+platform: bilibili
+category: ""
+palette: pine
+hook_type: ""
+duration_target_sec: 300
+has_live_footage: false   # 目前默认纯动画；有素材再改为 true
+product_category: ""
+commercial: false
+
+score:
+  emotion: 0
+  entry: 0
+  reversal: 0
+  shareability: 0
+  audience: 0
+  evidence: 0
+  history: 1
+  search: 1
+  commerce: 0
+  notes: "数据或搜索不足时 history/search 记 1 并注明未知"
+
+hooks:
+  - version: A
+    title: ""
+    cover_hook: ""
+  - version: B
+    title: ""
+    cover_hook: ""
+  - version: C
+    title: ""
+    cover_hook: ""
+  chosen: ""
+
+interaction:
+  mid_question: ""
+  end_question: ""
+  pinned_comment: |
+    {复述本期二选一问题：A 还是 B？} 我自己的情况是：{真实经历，可选}。
+    {可选：本期补充说明或勘误} 想看下一集讲哪件事，也可以告诉我。
+
+footage_slots:
+  - id: slot1
+    start_line: 0
+    end_line: 0
+    start: 0
+    end: 4
+    file: ""          # 空则自动回退动画
+    shows: ""
+    label: "动画示意"  # 无实拍时不得标成实拍
+
+product:
+  candidates: []
+  criteria: []
+  audience: ""
+  not_for: ""
+  timestamps: []
+  verified_on_platform: false
+  cart_status: none   # none / planned / verified / attached
+  disclosure: ""
+
+compliance:
+  sources_checked: false
+  medical_disclaimer: false
+  finance_disclaimer: false
+  copyright_ok: false
+  no_private_info: true
+  employer_allows_collab: false
+  platform_ai_declared: false
+  collection_created: false
+  human_confirmed: false

@@ -195,10 +195,11 @@ def check_meta(meta, folder):
     else:
         warns.append("没设封面，B站会自动截帧当封面")
 
-    if not re.search(r"AI|人工智能", desc):
-        warns.append("简介里没有 AI 声明，建议加一行「本视频由 AI 辅助制作」")
-
     extra = meta.get("extra_fields")
+    has_stmt = isinstance(extra, dict) and extra.get("creation_statement")
+    if not has_stmt and meta.get("platform_ai_declared") is not True:
+        warns.append("未写入 extra_fields.creation_statement。平台声明以创作中心为准，简介文字不能代替平台声明。")
+
     if extra is not None and not isinstance(extra, dict):
         errs.append("extra_fields 必须是键值对（会原样传给 biliup --extra-fields）")
 
@@ -297,6 +298,14 @@ def main():
         biliup = need(a.biliup, "请从 https://github.com/biliup/biliup/releases 下载，或用 --biliup 指定路径。")
 
         m, errs, warns = check_meta(meta, folder)
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+            from preflight_publish import run_preflight
+            pref = run_preflight("bilibili", folder, a.meta)
+            errs.extend(pref.errors)
+            warns.extend(pref.warnings)
+        except Exception as e:
+            warns.append(f"统一预检未能运行：{e}")
         video, how = resolve_video(folder, meta)
         w, h, dur = probe(video)
         if (w, h) != (1920, 1080):
